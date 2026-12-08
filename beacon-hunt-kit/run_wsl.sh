@@ -9,4 +9,4 @@ if ! python3 -c 'import tkinter' >/dev/null 2>&1; then
   echo 'Tkinter is required. On Ubuntu WSL: sudo apt update && sudo apt install -y python3-tk'
   exit 1
 fi
-exec python3 gui_parser.py
+exec python3 armada_dashboard.py

@@ -4,6 +4,8 @@
 
 The [`beacon-hunt-kit/`](beacon-hunt-kit/) directory contains a local Windows/WSL GUI and command-line toolkit for recursively parsing evidence, organizing token/PII findings, hunting outbound beaconing, and reviewing Python, JavaScript/TypeScript, CSS, JSON, HTML/XML, YAML, shell, SQL, and text files for syntax errors and placeholders.
 
+The primary one-click entry point is `armada_dashboard.py`, which provides pinned tasks, recent paths, adaptive quick actions, and a local activity log.
+
 Launchers:
 
 - Windows: double-click [`beacon-hunt-kit/run_windows.bat`](beacon-hunt-kit/run_windows.bat)

@@ -24,7 +24,7 @@ Copy-Item (Join-Path $Source '*.md') $InstallDir -Force -ErrorAction SilentlyCon
 if(Test-Path (Join-Path $Source 'rules')){ Copy-Item (Join-Path $Source 'rules') $InstallDir -Recurse -Force }
 Remove-Item (Join-Path $InstallDir '__pycache__') -Recurse -Force -ErrorAction SilentlyContinue
 $Launcher=Join-Path $InstallDir 'launch_gui.bat'
-@("@echo off", "cd /d `"$InstallDir`"", "if exist `"$env:LOCALAPPDATA\Programs\Python\Python312\pythonw.exe`" (", "  `"$env:LOCALAPPDATA\Programs\Python\Python312\pythonw.exe`" gui_parser.py", ") else (", "  $Python gui_parser.py", ")") | Set-Content $Launcher -Encoding ASCII
+@("@echo off", "cd /d `"$InstallDir`"", "if exist `"$env:LOCALAPPDATA\Programs\Python\Python312\pythonw.exe`" (", "  `"$env:LOCALAPPDATA\Programs\Python\Python312\pythonw.exe`" armada_dashboard.py", ") else (", "  $Python armada_dashboard.py", ")") | Set-Content $Launcher -Encoding ASCII
 if(-not $NoShortcut){
   New-Item -ItemType Directory -Force -Path $StartDir | Out-Null
   $shell=New-Object -ComObject WScript.Shell

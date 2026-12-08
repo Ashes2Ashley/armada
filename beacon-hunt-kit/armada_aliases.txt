@@ -6,7 +6,7 @@ These aliases are convenience wrappers; they do not grant authorization.
 BASH / ZSH
 ----------
 export ARMADA_HOME=/path/to/armada/beacon-hunt-kit
-alias armada-gui='python3 "$ARMADA_HOME/gui_parser.py"'
+alias armada-gui='python3 "$ARMADA_HOME/armada_dashboard.py"'
 alias armada-scan='python3 "$ARMADA_HOME/parse_evidence.py"'
 alias armada-review='python3 "$ARMADA_HOME/code_review.py"'
 alias armada-prompts='python3 "$ARMADA_HOME/ops_prompt_generator.py" --count 50 --format md --output armada-ops-prompts.md'
@@ -20,7 +20,7 @@ alias armada-tests='python3 -m unittest discover -s "$ARMADA_HOME/tests" -v'
 POWERSHELL
 ----------
 $env:ARMADA_HOME = 'C:\Path\To\armada\beacon-hunt-kit'
-function armada-gui { py -3 "$env:ARMADA_HOME\gui_parser.py" }
+function armada-gui { py -3 "$env:ARMADA_HOME\armada_dashboard.py" }
 function armada-scan { py -3 "$env:ARMADA_HOME\parse_evidence.py" @args }
 function armada-review { py -3 "$env:ARMADA_HOME\code_review.py" @args }
 function armada-prompts { py -3 "$env:ARMADA_HOME\ops_prompt_generator.py" --count 50 --format md --output armada-ops-prompts.md }

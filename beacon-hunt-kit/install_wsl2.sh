@@ -20,7 +20,7 @@ rm -rf "$INSTALL_DIR/__pycache__" "$INSTALL_DIR/tests"
 cat > "$LAUNCHER" <<EOF
 #!/usr/bin/env bash
 cd "$INSTALL_DIR"
-exec python3 "$INSTALL_DIR/gui_parser.py" "\$@"
+exec python3 "$INSTALL_DIR/armada_dashboard.py" "\$@"
 EOF
 chmod +x "$LAUNCHER"
 if [[ ":${PATH}:" != *":${BIN_DIR}:"* ]]; then
