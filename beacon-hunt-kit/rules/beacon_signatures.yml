@@ -1,0 +1,50 @@
+# Sigma-style behavioral signatures. Tune field names to your SIEM.
+---
+title: Periodic Outbound Connection From Script Interpreter
+id: 9f6c2cc5-5e6a-4a58-8a35-beacon-001
+status: experimental
+logsource:
+  category: network_connection
+detection:
+  selection:
+    InitiatingProcessFileName|endswith:
+      - 'python'
+      - 'python3'
+      - 'powershell.exe'
+      - 'wscript.exe'
+      - 'cscript.exe'
+      - 'node'
+  network:
+    DestinationPort:
+      - 80
+      - 443
+  condition: selection and network
+fields:
+  - Computer
+  - User
+  - InitiatingProcessCommandLine
+  - DestinationIp
+  - DestinationHostname
+level: medium
+
+---
+title: Suspicious Beacon Destination Or C2 Vocabulary
+id: 9f6c2cc5-5e6a-4a58-8a35-beacon-002
+status: experimental
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+      - 'beacon_interval'
+      - 'heartbeat'
+      - 'command-and-control'
+      - 'c2_endpoints'
+      - 'curl'
+      - 'wget'
+  condition: selection
+level: high
+
+# Suricata examples; deploy only at authorized monitoring points.
+# alert dns any any -> any any (msg:"Suspicious beacon C2 vocabulary in DNS query"; dns.query; pcre:"/(beacon|c2|callback|ingress|heartbeat)/i"; sid:4202801; rev:1;)
+# alert http any any -> any any (msg:"Periodic beacon-like HTTP request"; http.method; content:"POST"; http.header; content:"User-Agent|3a|"; sid:4202802; rev:1;)
