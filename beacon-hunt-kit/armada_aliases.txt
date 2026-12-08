@@ -13,6 +13,8 @@ alias armada-prompts='python3 "$ARMADA_HOME/ops_prompt_generator.py" --count 50 
 alias armada-env-init='python3 "$ARMADA_HOME/env_locker.py" init'
 alias armada-env-names='python3 "$ARMADA_HOME/env_locker.py" names'
 alias armada-env-lock='python3 "$ARMADA_HOME/env_locker.py" lock --recipient AGE_RECIPIENT'
+alias armada-set-scenarios='python3 "$ARMADA_HOME/purple_set_kit.py" scenarios'
+alias armada-set-init='python3 "$ARMADA_HOME/purple_set_kit.py" init --case-id case-001 --scenario incident-response-inject'
 alias armada-tests='python3 -m unittest discover -s "$ARMADA_HOME/tests" -v'
 
 POWERSHELL
@@ -24,6 +26,7 @@ function armada-review { py -3 "$env:ARMADA_HOME\code_review.py" @args }
 function armada-prompts { py -3 "$env:ARMADA_HOME\ops_prompt_generator.py" --count 50 --format md --output armada-ops-prompts.md }
 function armada-env-init { py -3 "$env:ARMADA_HOME\env_locker.py" init }
 function armada-env-names { py -3 "$env:ARMADA_HOME\env_locker.py" names }
+function armada-set-scenarios { py -3 "$env:ARMADA_HOME\purple_set_kit.py" scenarios }
 function armada-tests { py -3 -m unittest discover -s "$env:ARMADA_HOME\tests" -v }
 
 QUICK START

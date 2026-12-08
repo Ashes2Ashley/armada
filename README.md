@@ -22,5 +22,6 @@ Launchers:
 - Use [`armada_aliases.txt`](beacon-hunt-kit/armada_aliases.txt) for Bash/Zsh and PowerShell shortcuts.
 - Read [`RED_OPS_FUNDAMENTALS.txt`](beacon-hunt-kit/RED_OPS_FUNDAMENTALS.txt) for plain-language APT/red-ops concepts and guardrails.
 - See [`OPS_PRODUCTION.md`](beacon-hunt-kit/OPS_PRODUCTION.md) for production workflow examples.
+- Use [`PURPLE_SET_PLAYBOOK.md`](beacon-hunt-kit/PURPLE_SET_PLAYBOOK.md) and [`purple_set_kit.py`](beacon-hunt-kit/purple_set_kit.py) for safe authorized social-engineering/tabletop engagements and structured notes.
 
 The tools do not execute input files or make network connections. Token reports include raw values for the authorized personal-file recovery workflow; keep generated output folders private.

@@ -26,3 +26,14 @@ python3 env_locker.py unlock --path .env.age --identity age-identity.txt
 ```
 
 The locker uses the external `age` tool rather than custom cryptography. It refuses to claim encryption when `age` is unavailable. `.env`, `.env.age`, identities, raw token reports, and generated prompts containing sensitive context must stay out of Git.
+
+## Safe purple-team SET engagements
+
+Use [`PURPLE_SET_PLAYBOOK.md`](PURPLE_SET_PLAYBOOK.md) for authorized phishing-awareness, vishing-tabletop, smishing-simulation, helpdesk-verification, physical-tabletop, vendor-pretext-tabletop, developer-awareness, OSINT-passive, and incident-inject scenarios. Create a case with:
+
+```bash
+python3 purple_set_kit.py init --case-id case-001 --scenario phishing-simulation
+python3 purple_set_kit.py note --case engagements/case-001 --kind observation --text 'Training link remained inert.'
+```
+
+The case maker creates scope, safety gate, timeline, evidence manifest, notes, and after-action files. It does not send messages, scrape people, collect credentials, impersonate real individuals, or perform live actions. Start with [`ENGAGEMENT_NOTES_TEMPLATE.md`](ENGAGEMENT_NOTES_TEMPLATE.md) and use [`RED_OPS_FUNDAMENTALS.txt`](RED_OPS_FUNDAMENTALS.txt) for terminology.

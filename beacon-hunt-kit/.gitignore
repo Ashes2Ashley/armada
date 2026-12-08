@@ -14,6 +14,7 @@ tokens.csv
 *.jsonl
 code-review.json
 fixed-source/
+engagements/
 armada-ops-prompts.*
 
 # Python caches
