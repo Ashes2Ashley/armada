@@ -1,0 +1,99 @@
+ARMADA RED OPS / APT FUNDAMENTALS
+==================================
+Purpose: understand adversary behavior so defenders can detect, contain, and
+recover. This is an authorized defensive reference, not a permission to test
+systems you do not own or have written scope to assess.
+
+1. THE PERSPECTIVE
+------------------
+Red ops asks: “What path could create impact, and what evidence would it leave?”
+Blue ops asks: “How do we prevent, detect, contain, and recover?”
+Purple ops connects both: every emulation step must map to a control, telemetry,
+expected alert, owner, and safe rollback.
+
+Keep three labels separate:
+- Observation: directly supported by a log, file, hash, request, or configuration.
+- Hypothesis: plausible explanation that still needs validation.
+- Finding: verified condition with scope, impact, evidence, and owner.
+
+2. WHAT APT MEANS
+-----------------
+APT is a behavior-focused description of a capable, persistent threat—not proof
+that a particular actor exists or that a system is compromised. Useful questions:
+- Is access repeated, patient, targeted, or operationally disciplined?
+- Is there a chain across identity, endpoint, network, cloud, application, and data?
+- Are actions aligned to a goal such as espionage, fraud, disruption, or access?
+- What independent evidence confirms or disproves each stage?
+
+Do not attribute from a filename, IP, tool name, or single alert. Require
+multiple signals and record confidence and alternatives.
+
+3. OPERATIONAL LIFECYCLE
+------------------------
+Prepare: scope, ownership, assets, data classes, rules of engagement, contacts.
+Discover: inventory authorized assets and normal behavior.
+Access: review identity, exposed services, vendors, and control gaps.
+Execute: use synthetic accounts and reversible tests only.
+Persist: defenders should hunt for persistence; red teams must not add it unless
+explicitly approved, time-bounded, reversible, and safely emulated.
+Move: review trust boundaries and authorization; do not perform lateral movement
+outside written scope.
+Collect: minimize data; use synthetic or redacted samples.
+Command/control: hunt periodic egress, rare destinations, DNS/TLS changes, and
+script interpreters making unexpected connections.
+Impact: model business impact; never cause destructive impact during validation.
+Recover: preserve evidence, contain, rebuild, rotate, reconcile, and retest.
+
+4. RED OPS RULES OF ENGAGEMENT
+-----------------------------
+Before any active step, record:
+- Owner and written authorization.
+- Exact assets, accounts, dates, time zone, and excluded systems.
+- Allowed techniques and prohibited actions.
+- Rate, volume, data-handling, and notification limits.
+- Stop conditions and emergency contacts.
+- Evidence, cleanup, rollback, and sign-off requirements.
+
+Stop immediately for customer impact, financial changes, data exposure, service
+degradation, unexpected privilege, scope ambiguity, or loss of control.
+
+5. DEFENSIVE SIGNALS
+--------------------
+Identity: unusual login, MFA reset, new device, token after revocation,
+privilege change, impossible travel, or sensitive action after recovery.
+Endpoint: interpreter child of a web server, new executable, scheduled task,
+unsigned artifact, suspicious archive, or repeated process retry.
+Network: regular outbound intervals, new DNS/TLS destination, rare user agent,
+unexpected egress from server workloads, or host identity sent externally.
+Application: cross-account object reference, repeated idempotency key,
+conflicting state transition, debug route by ordinary user, or anomalous reward,
+wager, balance, or withdrawal event.
+Cloud/CI: new role/key, changed DNS/CDN origin, unapproved runner/artifact,
+public bucket, source-map leak, or deployment outside a change window.
+
+6. HOW TO WRITE A GOOD FINDING
+------------------------------
+Title; affected asset; observation; evidence and timestamps; confidence;
+security impact; what is not confirmed; owner; immediate containment; fix;
+validation test; detection; rollback; residual risk.
+
+7. COMMON CONFUSION TO AVOID
+-----------------------------
+- Indexed URL != vulnerability.
+- Numeric ID != IDOR without an authorization failure.
+- “Debugger” label != exposed admin console.
+- Malware-like code != proof of execution or compromise.
+- Threat-intel match != attribution.
+- Blocked attempt != successful intrusion.
+- Scanner output != confirmed finding until reviewed.
+
+8. SAFE ARMADA WORKFLOW
+-----------------------
+1. Use the GUI or parser on a copied evidence directory.
+2. Keep raw token reports private; never commit them.
+3. Run code review before importing scripts into a project.
+4. Generate an operations persona with ops_prompt_generator.py.
+5. Replace placeholders and validate scope before any active work.
+6. Prefer passive logs, synthetic data, and read-only checks.
+7. Record evidence hashes and preserve originals.
+8. Close with tests, detection coverage, owner sign-off, and lessons learned.

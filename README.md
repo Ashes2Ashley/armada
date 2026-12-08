@@ -15,4 +15,12 @@ Launchers:
 - Windows: double-click [`beacon-hunt-kit/install_windows.bat`](beacon-hunt-kit/install_windows.bat)
 - Full beginner-friendly instructions: [`beacon-hunt-kit/INSTALL.md`](beacon-hunt-kit/INSTALL.md)
 
+## Operations layer
+
+- Generate up to 50 structured authorized red/purple/blue-team personas with [`ops_prompt_generator.py`](beacon-hunt-kit/ops_prompt_generator.py).
+- Create and `age`-lock local environment files with [`env_locker.py`](beacon-hunt-kit/env_locker.py).
+- Use [`armada_aliases.txt`](beacon-hunt-kit/armada_aliases.txt) for Bash/Zsh and PowerShell shortcuts.
+- Read [`RED_OPS_FUNDAMENTALS.txt`](beacon-hunt-kit/RED_OPS_FUNDAMENTALS.txt) for plain-language APT/red-ops concepts and guardrails.
+- See [`OPS_PRODUCTION.md`](beacon-hunt-kit/OPS_PRODUCTION.md) for production workflow examples.
+
 The tools do not execute input files or make network connections. Token reports include raw values for the authorized personal-file recovery workflow; keep generated output folders private.

@@ -1,0 +1,27 @@
+# Private environment and locker material
+.env
+.env.*
+!.env.example
+*.age
+age-identity.txt
+
+# Private parser/recovery outputs
+parsed-output/
+private-output/
+raw-output/
+tokens.jsonl
+tokens.csv
+*.jsonl
+code-review.json
+fixed-source/
+armada-ops-prompts.*
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

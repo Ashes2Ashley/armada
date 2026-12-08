@@ -1,0 +1,35 @@
+ARMADA ALIASES — SAFE AUTHORIZED OPERATIONS
+============================================
+Replace /path/to/armada/beacon-hunt-kit with the real install directory.
+These aliases are convenience wrappers; they do not grant authorization.
+
+BASH / ZSH
+----------
+export ARMADA_HOME=/path/to/armada/beacon-hunt-kit
+alias armada-gui='python3 "$ARMADA_HOME/gui_parser.py"'
+alias armada-scan='python3 "$ARMADA_HOME/parse_evidence.py"'
+alias armada-review='python3 "$ARMADA_HOME/code_review.py"'
+alias armada-prompts='python3 "$ARMADA_HOME/ops_prompt_generator.py" --count 50 --format md --output armada-ops-prompts.md'
+alias armada-env-init='python3 "$ARMADA_HOME/env_locker.py" init'
+alias armada-env-names='python3 "$ARMADA_HOME/env_locker.py" names'
+alias armada-env-lock='python3 "$ARMADA_HOME/env_locker.py" lock --recipient AGE_RECIPIENT'
+alias armada-tests='python3 -m unittest discover -s "$ARMADA_HOME/tests" -v'
+
+POWERSHELL
+----------
+$env:ARMADA_HOME = 'C:\Path\To\armada\beacon-hunt-kit'
+function armada-gui { py -3 "$env:ARMADA_HOME\gui_parser.py" }
+function armada-scan { py -3 "$env:ARMADA_HOME\parse_evidence.py" @args }
+function armada-review { py -3 "$env:ARMADA_HOME\code_review.py" @args }
+function armada-prompts { py -3 "$env:ARMADA_HOME\ops_prompt_generator.py" --count 50 --format md --output armada-ops-prompts.md }
+function armada-env-init { py -3 "$env:ARMADA_HOME\env_locker.py" init }
+function armada-env-names { py -3 "$env:ARMADA_HOME\env_locker.py" names }
+function armada-tests { py -3 -m unittest discover -s "$env:ARMADA_HOME\tests" -v }
+
+QUICK START
+-----------
+1. Run armada-gui.
+2. Use Syntax / placeholders for scripts.
+3. Use armada-prompts for the 50 structured operations personas.
+4. Run armada-env-init, then use age to lock the private .env file.
+5. Never commit .env, tokens.jsonl, tokens.csv, or raw recovery output.
