@@ -1,0 +1,2379 @@
+ARMADA MASTER ANALYSIS REPORT
+=============================
+
+Generated: 2026-12-09 UTC
+Repository: Ashes2Ashley/armada
+Purpose: unified sanitized export of authorized domain findings, historical case context, dependency mapping, static JavaScript analysis, third-party provider review, and defensive follow-up.
+
+HANDLING RULES
+==============
+
+This master report combines current ARMADA repository artifacts with a user-supplied historical consolidation. Current findings and historical claims are separated by headings and evidence labels. The report does not reproduce raw passwords, session-cookie values, bearer tokens, JWTs, private keys, backup-code values, personal contact details, private origin addresses, or raw personal data.
+
+Current ARMADA network work was authorized, low-volume, unauthenticated, read-only public-edge collection. No exploit payloads, brute force, authentication bypass, uploads, state changes, WebSocket handshakes, authenticated requests, or data extraction were performed. Third-party domains outside the authorized scope were not actively tested.
+
+EVIDENCE LABELS
+===============
+
+  OBSERVED: directly recorded by current ARMADA public-edge or static evidence.
+  INFERRED: defensive interpretation based on observed relationships.
+  HISTORICAL-PROVEN: reported as established inside the attached historical evidence set.
+  CLAIMED: reported by a historical artifact without corroborating current output.
+  UNVERIFIED: lead requiring owner-approved verification.
+  PRIORITY: defensive review order, not confirmed vulnerability severity.
+
+MASTER CONTENTS
+===============
+
+  1. Current executive position.
+  2. Authorized scope and collection boundaries.
+  3. Current public-edge domain findings.
+  4. Current static JavaScript and application surface.
+  5. Current dependency and candidate lateral-route map.
+  6. Current third-party provider and supply-chain findings.
+  7. Defensive detections and safe validation plan.
+  8. Historical case-file context from the supplied consolidation.
+  9. Source index and unified final position.
+
+CURRENT EXECUTIVE POSITION
+==========================
+
+The current public-edge evidence shows nine authorized or directly referenced hosts in three Cloudflare edge groups. rh420.xyz exposes a public application shell and api.rh420.xyz exposes public JSON. ws.rh420.xyz returned a root-path 502. The runehall.com group returned Cloudflare challenge pages. The kodakgp web/API pair returned HTML and JSON directly and the API root created anonymous session state.
+
+The current static client exposes API, real-time, account, balance, reward, claim, streaming, tournament, provider, and administrative route-like strings. These are dependency and authorization-review leads. They are not proof of reachability or vulnerability.
+
+The highest current provider risks are a staging-looking sportsbook host in a production-facing bundle, external fairness-verification URLs, possible address transmission through QuickChart, browser-loaded executable assets from unpkg, and unbounded analytics or support data flows.
+
+The highest historical incident priority is the reported one-session browser implant and session capture. The historical evidence does not prove mass-victim deployment. Remediation status for historical session invalidation, credential rotation, and shared-evidence cleanup was not confirmed.
+
+
+=====================================================================
+CURRENT ARTIFACT 1 — CONCISE AUTHORIZED DOMAIN FINDINGS
+=====================================================================
+
+# Authorized red-operations domain findings
+
+Collection window: 2026-12-09 UTC
+
+This section records public-edge intelligence for the authorized scope:
+
+- `rh420.xyz`
+- `api.rh420.xyz`
+- `ws.rh420.xyz`
+- `runehall.com`
+- `api.runehall.com`
+- `cdn.runehall.com`
+- `blog.runehall.com`
+- `runehall.kodakgp.com`
+- `api.runehall.kodakgp.com`
+
+The assessment used low-volume DNS, TLS, HTTPS root, standard metadata, public-asset, and static JavaScript checks. It did not use credentials, authenticated requests, exploit payloads, brute force, endpoint fuzzing, WebSocket handshakes, uploads, state changes, or data extraction. Session-cookie values and secret-like candidates are excluded.
+
+## Red-operations view of the public attack surface
+
+The hosts form three public edge groups.
+
+`rh420.xyz`, `api.rh420.xyz`, and `ws.rh420.xyz` share the same Cloudflare IPv4 and IPv6 address sets and the same wildcard certificate family for `rh420.xyz`. `rh420.xyz` returned HTML with HTTP 200. `api.rh420.xyz` returned JSON with HTTP 200. `ws.rh420.xyz` returned HTTP 502 with the body `error code: 502`.
+
+`runehall.com`, `api.runehall.com`, `cdn.runehall.com`, and `blog.runehall.com` share the same Cloudflare address set. `runehall.com`, `api.runehall.com`, and `blog.runehall.com` use the `runehall.com` wildcard certificate. `cdn.runehall.com` uses a certificate for `cdn.runehall.com`. All four returned Cloudflare HTTP 403 challenge responses at the root path.
+
+`runehall.kodakgp.com` and `api.runehall.kodakgp.com` share a separate Cloudflare address set. They use separate certificates under the `kodakgp.com` certificate family. The web host returned HTML with HTTP 200. The API host returned JSON with HTTP 200.
+
+Shared Cloudflare addresses identify CDN edge infrastructure. They do not identify origin IPs, origin ownership, internal load balancers, or shared application hosting.
+
+## Host response matrix
+
+| Host | TLS identity | Root result | Observed edge behavior |
+|---|---|---|---|
+| `rh420.xyz` | `CN=rh420.xyz`, SAN `rh420.xyz`, `*.rh420.xyz` | 200 HTML | Cloudflare; public application page |
+| `api.rh420.xyz` | Same `rh420.xyz` wildcard family | 200 JSON | Cloudflare; public date-style response |
+| `ws.rh420.xyz` | Same `rh420.xyz` wildcard family | 502 text | Cloudflare edge reached; upstream or route health needs review |
+| `runehall.com` | `CN=runehall.com`, SAN wildcard | 403 HTML | Cloudflare challenge |
+| `api.runehall.com` | Same `runehall.com` wildcard family | 403 HTML | Cloudflare challenge |
+| `cdn.runehall.com` | `CN=cdn.runehall.com` | 403 HTML | Cloudflare challenge |
+| `blog.runehall.com` | `CN=runehall.com`, SAN wildcard | 403 HTML | Cloudflare challenge |
+| `runehall.kodakgp.com` | `CN=kodakgp.com`, SAN includes host | 200 HTML | Cloudflare; page title `murk` |
+| `api.runehall.kodakgp.com` | `CN=kodakgp.com`, SAN includes API host | 200 JSON | Cloudflare; date response and anonymous session issuance |
+
+Observed certificate dates were checked during collection. Certificate monitoring should alert before each observed expiry window.
+
+## HTTP security-policy observations
+
+### `rh420.xyz`
+
+The root response included `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1; mode=block`, and `X-Content-Type-Options: nosniff`. HSTS, CSP, Referrer-Policy, and Permissions-Policy were not observed in the selected response.
+
+The root page referenced external assets and services including unpkg nprogress CSS and JavaScript, Google Fonts, Google Tag Manager, reCAPTCHA, Cloudflare Turnstile, Intercom, and other public integrations. Review ownership, version pinning, integrity controls, and CSP compatibility.
+
+### `api.rh420.xyz`
+
+The root returned `application/json` with a small date response. It shared the `rh420.xyz` wildcard certificate and edge addresses. The API should be reviewed for intentional public health behavior, cache policy, CORS policy, rate limits, and whether an anonymous request creates state.
+
+### `ws.rh420.xyz`
+
+The root returned HTTP 502. This indicates an edge-to-upstream or route health problem at the tested root path. It does not establish a WebSocket vulnerability. Review the approved WebSocket handshake path, origin validation, channel authorization, message authorization, connection limits, and observability in staging.
+
+### `runehall.com` and `api.runehall.com`
+
+The tested root responses were Cloudflare challenge pages. The challenge responses exposed CSP, COOP, CORP, Permissions-Policy, Referrer-Policy, `X-Content-Type-Options: nosniff`, and `X-Frame-Options: SAMEORIGIN`.
+
+These headers describe the challenge response from the edge. They do not establish the security policy of the application response behind the challenge. An approved monitoring or test path is needed to verify origin behavior.
+
+### `runehall.kodakgp.com`
+
+The root returned HTTP 200 HTML and exposed `Cache-Control: no-store` and `Server: cloudflare`. HSTS, CSP, Referrer-Policy, Permissions-Policy, and browser framing controls were not observed in the selected response.
+
+The hostname should be classified as production, staging, preview, or retired. Its public page title was `murk`.
+
+### `api.runehall.kodakgp.com`
+
+The root returned HTTP 200 JSON with `Cache-Control: no-cache, private`, `Vary: Accept-Encoding, Origin`, `X-Content-Type-Options: nosniff`, and `X-Frame-Options: SAMEORIGIN`.
+
+The unauthenticated root response set an `rh_session` cookie. Observed attributes were Secure, HttpOnly, SameSite=Lax, path `/`, and a two-hour lifetime. The raw value is intentionally not stored in this repository.
+
+Review whether an anonymous API health request needs a session. Verify cache-key separation, CORS behavior, origin handling, session rotation, and token audience with synthetic accounts in staging.
+
+## Metadata and indexing findings
+
+The following paths were checked on `rh420.xyz`:
+
+- `/robots.txt` returned plain text that named `https://runehall.com` as Host and `https://runehall.com/sitemap.xml` as Sitemap.
+- `/sitemap.xml` returned XML containing `https://runehall.com` locations.
+- `/.well-known/security.txt` returned the normal HTML application page rather than a plain-text security policy.
+- `/.well-known/change-password` returned the normal HTML application page.
+- `/openapi.json` and `/swagger.json` returned the normal HTML application page.
+- `/api`, `/health`, and `/status` returned the normal HTML application page.
+
+The robots and sitemap ownership mismatch is an environment and indexing configuration issue. It may cause search and monitoring systems to associate `rh420.xyz` with `runehall.com`.
+
+A valid public `security.txt` should be served as plain text with an approved Contact and Expires policy. The same issue was observed across the tested domain group: normal application HTML, Cloudflare challenge HTML, or an application 404 was returned instead of a valid document.
+
+## Public JavaScript attack-surface inventory
+
+The public `rh420.xyz` bundle referenced these same-parent services:
+
+- `https://api.rh420.xyz`
+- `https://ws.rh420.xyz/chest-battles`
+- `https://ws.rh420.xyz/crash`
+- `https://ws.rh420.xyz/slide`
+- `https://cdn.runehall.com/gallery%2Fsports-common-2026-1.png`
+- `https://cdn.runehall.com/gallery%2Fsportsbook-widget.css`
+- `https://blog.runehall.com/`
+- `https://runehall.com/`
+
+The bundle also referenced external services including `stage.sportbook.work`, `runefair.com`, Intercom, Google services, unpkg, QuickChart, social properties, and other vendor endpoints. These external domains were recorded as dependencies and were not treated as authorized assessment targets.
+
+Route-like strings in the public bundle included:
+
+- `/admin/site-status`
+- `/login-register`
+- `/user/email-verified`
+- `/api/balance`
+- `/api/broadcasting/auth`
+- `/api/casino/chests`
+- `/api/casino/chests-battles/`
+- `/api/casino/chests-game`
+- `/api/casino/flower-poker`
+- `/api/casino/live-slots/`
+- `/api/challenge`
+- `/api/challenge/settings`
+- `/api/chest/user/favourites`
+- `/api/freespins`
+- `/api/provider-games/original`
+- `/api/provider/game/favourites`
+- `/api/provider/games`
+- `/api/providers`
+- `/api/rewards/vip-chest-game`
+- `/api/rewards/vip-chest-keys`
+- `/api/stream`, `/api/stream/start`, and `/api/stream/end`
+- `/api/streamer-refill/claim`
+- `/api/swap/balance`
+- `/api/tournaments` and `/api/tournaments/.../winners`
+- `/api/v1/advent/calendars`
+- `/api/v1/advent/calendars/.../days/.../rewards/.../claim`
+
+These strings identify possible application routes. They do not prove that a route is reachable, unauthenticated, or vulnerable. Claim, balance, transaction, stream, reward, tournament, and administrative paths require server-side authorization tests with synthetic accounts in staging.
+
+The static scan found no confirmed hardcoded secret, private-key block, or verified JWT credential. Secret-related keywords appeared in minified code and library text. Keyword or high-entropy matches are not proof of a secret. Suspected values were redacted from local reports and were not committed.
+
+## Red-team validation priorities
+
+### P0: Establish asset and environment ownership
+
+Classify every same-parent host as production, staging, preview, development, or retired. Record owner, data class, certificate, CDN policy, origin routing, monitoring path, API contract, and retirement date.
+
+### P1: Validate API and WebSocket trust boundaries
+
+Use synthetic users, synthetic tenants, disposable records, and a written request budget. Verify server-side authorization for object access, claims, balances, rewards, streams, tournaments, and administrative functions. Verify WebSocket origin, channel, message, replay, logout, and connection-limit controls.
+
+### P1: Review browser and HTTP policies
+
+Set and verify HSTS, CSP, Referrer-Policy, Permissions-Policy, frame-ancestors, MIME protection, and intentional cache behavior on application documents. Validate policies at the origin and at Cloudflare rather than relying on challenge-page headers.
+
+### P1: Correct public metadata
+
+Serve valid `security.txt` files. Correct the `rh420.xyz` robots and sitemap references if `runehall.com` is not the intended canonical site. Expose only intentional health and API metadata routes.
+
+### P2: Review cross-domain data movement
+
+Document CORS allowlists, cookie domain and SameSite behavior, token audiences, cache separation, WebSocket origin checks, and vendor request destinations. Confirm staging and vendor URLs cannot receive production credentials, tokens, personal data, or authenticated browser traffic.
+
+### P2: Monitor drift
+
+Alert on new SANs, certificate replacement, DNS address-set changes, public bundle URL changes, new route-like strings, newly exposed WebSocket services, and changes from 200 to 502 or 403 at approved health paths.
+
+## Detection opportunities
+
+- Alert when public bundles introduce a new API or WebSocket hostname.
+- Alert on unexpected certificate SAN additions or certificate-family changes.
+- Track Cloudflare 403 challenge rates separately from application 4xx and 5xx rates.
+- Alert on repeated 502 responses from `ws.rh420.xyz` and route-specific upstream failures.
+- Record anonymous session creation on API health routes.
+- Monitor CORS policy changes and `Origin` values for authenticated API traffic.
+- Detect access to administrative and claim-like routes from unexpected identities or tenants.
+- Monitor public metadata files for domain, sitemap, and canonical-host drift.
+- Track security-header regressions by host, route class, content type, and deployment version.
+
+## Evidence and limitations
+
+The evidence is public-edge intelligence collected from the authorized host set. Cloudflare addresses identify edge infrastructure and do not reveal origin systems. Cloudflare challenge pages may hide origin headers and application behavior. No authenticated route, state-changing workflow, WebSocket handshake, origin service, or production data path was tested.
+
+Store raw response captures, cookies, and any future authenticated evidence in a private access-controlled location. Do not commit session values, credentials, private keys, or raw personal data.
+
+=====================================================================
+CURRENT ARTIFACT 2 — DETAILED AUTHORIZED DOMAIN DOSSIER
+=====================================================================
+
+ARMADA RED-OPERATIONS DOMAIN INTELLIGENCE DOSSIER
+===================================================
+
+Document: RED_OPS_DOMAIN_DOSSIER.txt
+Collection window: 2026-12-09 UTC
+Repository: Ashes2Ashley/armada
+Assessment mode: authorized, external, read-only, low-volume, public-edge review
+
+PURPOSE
+-------
+
+This dossier consolidates all sanitized findings collected for the authorized domain set. It is written for defensive red-team, purple-team, blue-team, asset-management, detection-engineering, and remediation planning use.
+
+The dossier records observed public-edge facts, cross-domain relationships, HTTP and TLS behavior, standard-path behavior, public JavaScript service and route inventory, security-policy observations, operational risks, defensive detection opportunities, and a safe follow-up plan.
+
+The dossier does not contain raw session-cookie values, credentials, private keys, bearer tokens, suspected secret-like values, raw Cloudflare telemetry URLs, or private data.
+
+AUTHORIZED SCOPE
+================
+
+Primary and explicitly authorized hosts:
+
+  rh420.xyz
+  api.rh420.xyz
+  ws.rh420.xyz
+  runehall.com
+  api.runehall.com
+  cdn.runehall.com
+  blog.runehall.com
+  runehall.kodakgp.com
+  api.runehall.kodakgp.com
+
+The original authorization covered rh420.xyz, runehall.com, and api.runehall.com. Authorization was later confirmed for runehall.kodakgp.com and api.runehall.kodakgp.com. The related api.rh420.xyz, ws.rh420.xyz, cdn.runehall.com, and blog.runehall.com hosts were included in the maximum-safe public cross-correlation because they were directly identified by the authorized public application and same-parent domain relationships.
+
+EXTERNAL REFERENCES ONLY
+========================
+
+The public client referenced the following external services or domains. They were recorded as dependencies only and were not actively tested because separate authorization was not confirmed:
+
+  stage.sportbook.work
+  stage.sportbook.work/assets/sdk/init.js
+  runefair.com
+  runefair.com/verify/runehall/<client-generated-values>
+  api-iam.intercom.io
+  widget.intercom.io/widget/hjxzxj4i
+  api.klipy.com/api/v1
+  quickchart.io/qr
+  gravatar.com/profile
+  Google reCAPTCHA
+  Cloudflare Turnstile
+  Google Tag Manager
+  Google Fonts
+  unpkg nprogress
+  js.pusher.com
+  Pusher documentation and GitHub references
+  Discord, Telegram, X/Twitter, Instagram, and YouTube properties
+
+No active requests were made to stage.sportbook.work or runefair.com.
+
+COLLECTION METHOD
+=================
+
+The collection used low-volume, unauthenticated public checks:
+
+  DNS A and AAAA resolution.
+  HTTPS certificate metadata extraction.
+  HTTPS root request.
+  Final URL and redirect observation.
+  Status, content type, response size, and response timing observation.
+  Selected HTTP security-header review.
+  Public HTML link and asset inspection.
+  Standard metadata paths.
+  Download and static text review of the public JavaScript and CSS assets.
+  Cross-correlation of addresses, certificate names, status groups, server headers, and public references.
+  Inert dry-run simulation design only.
+
+The JavaScript and CSS were reviewed as downloaded static files. They were not executed or instrumented by the assessment process.
+
+A completed request never supplied credentials. No authenticated API request, WebSocket handshake, exploit payload, brute force, authentication bypass, upload, state change, persistence action, destructive request, or data extraction was performed.
+
+EXECUTIVE FINDINGS
+==================
+
+1. The nine-host public surface forms three observed Cloudflare edge groups.
+
+2. rh420.xyz, api.rh420.xyz, and ws.rh420.xyz share the same observed IPv4 and IPv6 edge addresses and the same rh420.xyz wildcard certificate family.
+
+3. runehall.com, api.runehall.com, cdn.runehall.com, and blog.runehall.com share the same observed Cloudflare address set.
+
+4. runehall.com, api.runehall.com, and blog.runehall.com share the runehall.com wildcard certificate family.
+
+5. cdn.runehall.com uses its own certificate.
+
+6. runehall.kodakgp.com and api.runehall.kodakgp.com share a separate Cloudflare edge group.
+
+7. The two kodakgp hosts use separate certificates.
+
+8. rh420.xyz returned HTML with HTTP 200.
+
+9. api.rh420.xyz returned JSON with HTTP 200.
+
+10. ws.rh420.xyz returned HTTP 502 plain text at the tested root path.
+
+11. runehall.com, api.runehall.com, cdn.runehall.com, and blog.runehall.com returned Cloudflare HTTP 403 challenge pages at their tested root paths.
+
+12. runehall.kodakgp.com returned HTML with HTTP 200 and the page title murk.
+
+13. api.runehall.kodakgp.com returned JSON with HTTP 200 and a date-style response.
+
+14. The api.runehall.kodakgp.com root response set an rh_session cookie on an unauthenticated request. Observed metadata was Secure, HttpOnly, SameSite=Lax, path /, and Max-Age 7200. The raw value is withheld.
+
+15. rh420.xyz robots.txt and sitemap.xml referred to runehall.com. This is an environment and canonical-ownership mismatch that can affect indexing, monitoring, and asset ownership assumptions.
+
+16. The public rh420.xyz application referenced api.rh420.xyz, ws.rh420.xyz, runehall.com, cdn.runehall.com, blog.runehall.com, stage.sportbook.work, runefair.com, and several vendor services.
+
+17. The public JavaScript contained route-like strings for accounts, balance, challenges, rewards, streaming, tournaments, providers, transactions, referrals, and administrative status.
+
+18. The static scan produced no confirmed hardcoded secret, private-key block, or verified JWT credential.
+
+19. Secret-related keywords appeared in minified application and library text. Keyword presence alone did not establish a secret.
+
+20. The observed security headers were stronger on the Cloudflare challenge pages than on the directly reachable application pages. Challenge-page headers do not establish origin application headers.
+
+EDGE AND DNS CORRELATION
+========================
+
+Group A: rh420.xyz service family
+
+  Shared IPv4 addresses:
+    104.21.41.70
+    172.67.189.200
+
+  Shared IPv6 addresses:
+    2606:4700:3033::6815:2946
+    2606:4700:3034::ac43:bdc8
+
+  Shared certificate family:
+    Subject CN rh420.xyz
+    SAN rh420.xyz
+    SAN *.rh420.xyz
+    Issuer Google Trust Services WE1
+    Valid from 2026-10-14 07:40:45 UTC
+    Valid until 2027-01-12 08:40:42 UTC
+
+  Members:
+    rh420.xyz
+    api.rh420.xyz
+    ws.rh420.xyz
+
+Group B: runehall.com service family
+
+  Shared IPv4 addresses:
+    104.26.8.187
+    104.26.9.187
+    172.67.75.219
+
+  Shared IPv6 addresses:
+    2606:4700:20::681a:8bb
+    2606:4700:20::681a:9bb
+    2606:4700:20::ac43:4bdb
+
+  Shared certificate family for the primary hosts:
+    Subject CN runehall.com
+    SAN runehall.com
+    SAN *.runehall.com
+    Issuer Google Trust Services WE1
+    Valid from 2026-10-22 05:43:54 UTC
+    Valid until 2027-01-20 06:43:52 UTC
+
+  Members:
+    runehall.com
+    api.runehall.com
+    cdn.runehall.com
+    blog.runehall.com
+
+  Certificate exception:
+    cdn.runehall.com uses its own certificate.
+    Subject CN cdn.runehall.com.
+    Valid from 2026-10-22 07:02:37 UTC.
+    Valid until 2027-01-20 08:02:35 UTC.
+
+Group C: kodakgp.com service family
+
+  Shared IPv4 addresses:
+    104.21.20.172
+    172.67.193.61
+
+  Shared IPv6 addresses:
+    2606:4700:3030::ac43:c13d
+    2606:4700:3037::6815:14ac
+
+  Web certificate:
+    Subject CN kodakgp.com
+    SAN kodakgp.com
+    SAN runehall.kodakgp.com
+    SAN *.runehall.kodakgp.com
+    Issuer Google Trust Services WE1
+    Valid from 2026-12-02 02:48:40 UTC
+    Valid until 2027-03-02 03:48:37 UTC
+
+  API certificate:
+    Subject CN kodakgp.com
+    SAN kodakgp.com
+    SAN api.runehall.kodakgp.com
+    SAN *.api.runehall.kodakgp.com
+    Issuer Google Trust Services WE1
+    Valid from 2026-12-02 16:21:06 UTC
+    Valid until 2027-03-02 17:21:02 UTC
+
+  Members:
+    runehall.kodakgp.com
+    api.runehall.kodakgp.com
+
+Interpretation:
+
+  All observed hosts were fronted by Cloudflare.
+  Shared Cloudflare addresses identify common edge infrastructure.
+  Shared edge addresses do not identify origin IPs.
+  Shared edge addresses do not prove shared origin hosting.
+  Certificate grouping identifies public TLS boundaries, not internal application ownership.
+  The three groups should be represented separately in the asset register until owners confirm their deployment relationship.
+
+HOST-BY-HOST PUBLIC RESPONSE MATRIX
+===================================
+
+rh420.xyz
+
+  Addresses:
+    104.21.41.70
+    172.67.189.200
+    2606:4700:3033::6815:2946
+    2606:4700:3034::ac43:bdc8
+
+  TLS:
+    Handshake successful.
+    Subject CN rh420.xyz.
+    SAN rh420.xyz and *.rh420.xyz.
+    Issuer Google Trust Services WE1.
+    Valid from 2026-10-14 07:40:45 UTC.
+    Valid until 2027-01-12 08:40:42 UTC.
+
+  HTTPS root:
+    Status 200.
+    Final URL https://rh420.xyz/.
+    Content type text/html; charset=utf-8.
+    Approximate size 8128 bytes.
+    Server cloudflare.
+    Body identified as an HTML application page.
+
+api.rh420.xyz
+
+  Addresses:
+    Same four addresses as rh420.xyz.
+
+  TLS:
+    Same rh420.xyz wildcard certificate family.
+
+  HTTPS root:
+    Status 200.
+    Final URL https://api.rh420.xyz/.
+    Content type application/json.
+    Body was a small date-style JSON response.
+    Server cloudflare.
+
+ws.rh420.xyz
+
+  Addresses:
+    Same four addresses as rh420.xyz.
+
+  TLS:
+    Same rh420.xyz wildcard certificate family.
+
+  HTTPS root:
+    Status 502.
+    Final URL https://ws.rh420.xyz/.
+    Content type text/plain; charset=UTF-8.
+    Body preview: error code: 502.
+    Server cloudflare.
+
+  Operational interpretation:
+    The root result indicates an edge-to-upstream or route health issue at the tested root path.
+    It does not establish a WebSocket vulnerability.
+    Approved WebSocket paths require an owner-approved handshake and message-authorization test.
+
+runehall.com
+
+  Addresses:
+    104.26.8.187
+    104.26.9.187
+    172.67.75.219
+    2606:4700:20::681a:8bb
+    2606:4700:20::681a:9bb
+    2606:4700:20::ac43:4bdb
+
+  TLS:
+    Subject CN runehall.com.
+    SAN runehall.com and *.runehall.com.
+    Issuer Google Trust Services WE1.
+    Valid from 2026-10-22 05:43:54 UTC.
+    Valid until 2027-01-20 06:43:52 UTC.
+
+  HTTPS root:
+    Status 403.
+    Final URL https://runehall.com/.
+    Content type text/html; charset=UTF-8.
+    Server cloudflare.
+    Body title Just a moment....
+    Response was a Cloudflare challenge page.
+
+api.runehall.com
+
+  Addresses:
+    Same IPv4 and IPv6 set as runehall.com.
+
+  TLS:
+    Same runehall.com wildcard certificate family.
+
+  HTTPS root:
+    Status 403.
+    Final URL https://api.runehall.com/.
+    Content type text/html; charset=UTF-8.
+    Server cloudflare.
+    Response was a Cloudflare challenge page.
+
+cdn.runehall.com
+
+  Addresses:
+    Same IPv4 and IPv6 set as runehall.com.
+
+  TLS:
+    Subject CN cdn.runehall.com.
+    Issuer Google Trust Services WE1.
+    Valid from 2026-10-22 07:02:37 UTC.
+    Valid until 2027-01-20 08:02:35 UTC.
+
+  HTTPS root:
+    Status 403.
+    Final URL https://cdn.runehall.com/.
+    Content type text/html; charset=UTF-8.
+    Server cloudflare.
+    Response was a Cloudflare challenge page.
+
+blog.runehall.com
+
+  Addresses:
+    Same IPv4 and IPv6 set as runehall.com.
+
+  TLS:
+    Same runehall.com wildcard certificate family.
+
+  HTTPS root:
+    Status 403.
+    Final URL https://blog.runehall.com/.
+    Content type text/html; charset=UTF-8.
+    Server cloudflare.
+    Response was a Cloudflare challenge page.
+
+runehall.kodakgp.com
+
+  Addresses:
+    104.21.20.172
+    172.67.193.61
+    2606:4700:3030::ac43:c13d
+    2606:4700:3037::6815:14ac
+
+  TLS:
+    Subject CN kodakgp.com.
+    SAN includes runehall.kodakgp.com and *.runehall.kodakgp.com.
+    Issuer Google Trust Services WE1.
+    Valid from 2026-12-02 02:48:40 UTC.
+    Valid until 2027-03-02 03:48:37 UTC.
+
+  HTTPS root:
+    Status 200.
+    Final URL https://runehall.kodakgp.com/.
+    Content type text/html;charset=utf-8.
+    Approximate size 2071 bytes.
+    Server cloudflare.
+    Cache-Control no-store.
+    Page title murk.
+
+api.runehall.kodakgp.com
+
+  Addresses:
+    Same four addresses as runehall.kodakgp.com.
+
+  TLS:
+    Subject CN kodakgp.com.
+    SAN includes api.runehall.kodakgp.com and *.api.runehall.kodakgp.com.
+    Issuer Google Trust Services WE1.
+    Valid from 2026-12-02 16:21:06 UTC.
+    Valid until 2027-03-02 17:21:02 UTC.
+
+  HTTPS root:
+    Status 200.
+    Final URL https://api.runehall.kodakgp.com/.
+    Content type application/json.
+    Body was a small date-style JSON response.
+    Server cloudflare.
+    Cache-Control no-cache, private.
+    Vary Accept-Encoding, Origin.
+    X-Content-Type-Options nosniff.
+    X-Frame-Options SAMEORIGIN.
+
+  Cookie metadata:
+    Cookie name rh_session.
+    Secure flag present.
+    HttpOnly flag present.
+    SameSite=Lax present.
+    Path /.
+    Max-Age 7200.
+    Raw cookie value excluded.
+
+HTTP SECURITY-POLICY FINDINGS
+============================
+
+rh420.xyz root headers observed:
+
+  Server: cloudflare
+  Vary: Accept-Encoding
+  X-Frame-Options: SAMEORIGIN
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Cloudflare cache-status was DYNAMIC in one response.
+  Cloudflare edge reporting metadata was present but raw reporting URLs are excluded.
+  HTTP/3 alternative service metadata was present.
+
+The following selected headers were not observed on the rh420.xyz root response:
+
+  Strict-Transport-Security
+  Content-Security-Policy
+  Referrer-Policy
+  Permissions-Policy
+
+The absence should be reviewed at both the application and CDN layers.
+
+runehall.com and api.runehall.com challenge headers observed:
+
+  Content-Security-Policy present.
+  Cross-Origin-Opener-Policy: same-origin.
+  Cross-Origin-Resource-Policy: same-origin.
+  Permissions-Policy present.
+  Referrer-Policy: same-origin.
+  X-Content-Type-Options: nosniff.
+  X-Frame-Options: SAMEORIGIN.
+
+The CSP included challenge-specific resources, a response-specific nonce, inline styles, challenge frames, form-action http and https, and base-uri self. These headers describe the Cloudflare challenge page. They do not establish the policy on the application response behind the challenge.
+
+runehall.kodakgp.com root headers observed:
+
+  Server: cloudflare.
+  Cache-Control: no-store.
+
+The following browser-facing controls were not observed in the selected root response:
+
+  Strict-Transport-Security
+  Content-Security-Policy
+  Referrer-Policy
+  Permissions-Policy
+  X-Content-Type-Options
+  X-Frame-Options
+
+api.runehall.kodakgp.com root headers observed:
+
+  Server: cloudflare.
+  Cache-Control: no-cache, private.
+  Vary: Accept-Encoding, Origin.
+  X-Content-Type-Options: nosniff.
+  X-Frame-Options: SAMEORIGIN.
+
+Review the API's cache key separation, CORS policy, Origin handling, and whether anonymous session creation is necessary.
+
+STANDARD PATH AND METADATA FINDINGS
+===================================
+
+rh420.xyz:
+
+  /robots.txt
+    Status 200.
+    Content type text/plain; charset=utf-8.
+    Host directive referred to https://runehall.com.
+    Sitemap directive referred to https://runehall.com/sitemap.xml.
+
+  /sitemap.xml
+    Status 200.
+    Content type text/xml; charset=utf-8.
+    URLs referred to runehall.com.
+    The document included older-looking last-modified metadata in the observed content.
+
+  /.well-known/security.txt
+    Status 200.
+    Content type text/html; charset=utf-8.
+    Returned the normal HTML application page.
+    Did not return a plain-text security policy.
+
+  /.well-known/change-password
+    Status 200.
+    Returned the normal HTML application page.
+
+  /openapi.json
+    Status 200.
+    Returned the normal HTML application page.
+    No OpenAPI document was observed.
+
+  /swagger.json
+    Status 200.
+    Returned the normal HTML application page.
+    No Swagger document was observed.
+
+  /api
+    Status 200.
+    Returned the normal HTML application page.
+
+  /health
+    Status 200.
+    Returned the normal HTML application page.
+
+  /status
+    Status 200.
+    Returned the normal HTML application page.
+
+runehall.com:
+
+  /.well-known/security.txt
+    Status 200.
+    Returned HTML application content.
+    Did not return a plain-text security policy.
+
+api.runehall.com:
+
+  /.well-known/security.txt
+    Status 403.
+    Returned a Cloudflare access-denied page.
+
+runehall.kodakgp.com:
+
+  /.well-known/security.txt
+    Status 200.
+    Returned the same HTML application page.
+    Did not return a plain-text security policy.
+
+api.runehall.kodakgp.com:
+
+  /.well-known/security.txt
+    Status 404.
+    Returned an application not-found page.
+
+Security.txt remediation:
+
+  Publish a static plain-text security.txt on each intended public host.
+  Include an approved Contact field.
+  Include an Expires field.
+  Ensure the file is reachable from an unauthenticated external client.
+  Ensure its content type is text/plain.
+  Ensure Cloudflare policy does not block the disclosure path.
+
+PUBLIC HTML AND STATIC ASSETS
+============================
+
+The rh420.xyz root page referenced these same-origin assets:
+
+  /apple-touch-icon.png
+  /favicon-32x32.png
+  /favicon-16x16.png
+  /favicon.ico
+  /site.webmanifest
+  /safari-pinned-tab.svg
+  /assets/index.9286c4b4.js
+  /assets/index.19892773.css
+  /assets/logo-animation.22e6a835.gif
+
+Homepage external assets and services observed:
+
+  https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+  https://fonts.googleapis.com
+  https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&family=Lunasima:wght@200;500&family=Rubik:wght@400;500;600;700&display=swap
+  https://fonts.gstatic.com
+  https://unpkg.com/nprogress@0.2.0/nprogress.css
+  https://unpkg.com/nprogress@0.2.0/nprogress.js
+  https://www.google.com/recaptcha/api.js?render=<public-site-key>
+  https://www.googletagmanager.com/gtag/js?id=G-ZP8QBZE390
+
+The visible reCAPTCHA site key is a public client identifier, not a private credential. It is not reproduced here.
+
+STATIC ASSET MEASUREMENTS
+=========================
+
+JavaScript asset:
+
+  Path: /assets/index.9286c4b4.js
+  Size: 3,701,650 bytes.
+  SHA-256: 3b0e73487c03b3c839822d30881486baf76b6486954572d6a6dab8bf9c1f9d3d.
+
+CSS asset:
+
+  Path: /assets/index.19892773.css
+  Size: 356,017 bytes.
+  SHA-256: 6f46296a54a67a71f9ab710c249c0f2aa9b45ebec523888f632117547b56650c.
+
+PUBLIC CLIENT SERVICE AND INTEGRATION URLS
+==========================================
+
+Same-parent and application-related services:
+
+  https://api.rh420.xyz
+  https://api.rh420.xyz/nova/resources/users/
+  https://ws.rh420.xyz/chest-battles
+  https://ws.rh420.xyz/crash
+  https://ws.rh420.xyz/slide
+  https://cdn.runehall.com/gallery%2Fsports-common-2026-1.png
+  https://cdn.runehall.com/gallery%2Fsportsbook-widget.css
+  https://blog.runehall.com/
+  https://runehall.com
+  https://runehall.com/
+  https://runehall.com/casino/baccarat
+  https://runehall.com/casino/games
+  https://runehall.com/casino/games/provider/Pragmatic%20Play
+  https://runehall.com/challenges
+  https://runehall.com/freespins
+  https://runehall.com/images/og/baccarat.jpg
+  https://runehall.com/poker
+  https://runehall.com/quests
+  https://runehall.com/sports
+
+External dependency and integration URLs:
+
+  https://stage.sportbook.work
+  https://stage.sportbook.work/assets/sdk/init.js
+  https://runefair.com
+  https://runefair.com/verify/runehall/<client-generated-values>
+  https://api-iam.intercom.io
+  https://widget.intercom.io/widget/hjxzxj4i
+  https://api.klipy.com/api/v1
+  https://quickchart.io/qr
+  https://gravatar.com/profile
+  https://discord.gg/CheapGP
+  https://discord.gg/sEVPmVgx7r
+  https://t.me/runehallgames
+  https://twitter.com/RuneHall
+  https://x.com/RuneHall
+  https://www.instagram.com/runehall_official/
+  https://www.youtube.com/embed/dQw4w9WgXcQ
+  https://www.google.com/recaptcha/api.js
+  https://challenges.cloudflare.com/turnstile/v0/api.js
+  https://www.googletagmanager.com/gtag/js
+  https://fonts.googleapis.com
+  https://fonts.gstatic.com
+  https://unpkg.com/nprogress@0.2.0/nprogress.css
+  https://unpkg.com/nprogress@0.2.0/nprogress.js
+  https://js.pusher.com
+
+Library and documentation references found in the bundle:
+
+  https://github.com/pusher/pusher-js
+  https://pusher.com
+  https://openexchangerates.github.io/accounting.js/
+  https://underscorejs.org/LICENSE
+  https://cli.vuejs.org/guide/webpack.html
+  https://devtools.vuejs.org/guide/installation.html
+  https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape
+  https://gsap.com
+  https://gsap.com/standard-license
+  https://lodash.com/
+  https://lodash.com/license
+  https://mathiasbynens.be/notes/css-escapes
+  https://npms.io/search?q=ponyfill
+  https://openjsf.org/
+  https://pinia.vuejs.org
+  https://router.vuejs.org
+  https://socket.io/docs/v3/migrating-from-2-x-to-3-0/
+  https://vuejs.org
+  https://oldschool.runescape.wiki/images/thumb/Abyssal_dagger_detail.png
+  https://oldschool.runescape.wiki/images/thumb/Abyssal_whip_detail.png
+  https://oldschool.runescape.wiki/images/thumb/Armadyl_godsword_detail.png
+  https://oldschool.runescape.wiki/images/thumb/Dragon_boots_detail.png
+  https://oldschool.runescape.wiki/images/thumb/Magic_shortbow_detail.png
+  https://oldschool.runescape.wiki/images/thumb/Potato_detail.png
+
+ROUTE-LIKE STRINGS FROM STATIC JAVASCRIPT
+=========================================
+
+Administrative, identity, and account routes:
+
+  /admin/site-status
+  /login-register
+  /user/email-verified
+
+API and account-state routes:
+
+  /api/balance
+  /api/broadcasting/auth
+  /api/casino/session
+  /api/challenge
+  /api/challenge/settings
+  /api/challenge?only=active
+  /api/freespins
+  /api/swap/balance
+
+Casino and game routes:
+
+  /api/casino/chests
+  /api/casino/chests-battles/
+  /api/casino/chests-game
+  /api/casino/flower-poker
+  /api/casino/flower-poker/<dynamic-id>
+  /api/casino/live-slots/
+  /api/chest/user/favourites
+  /api/chest/user/favourites/<dynamic-id>
+  /api/freespins/<dynamic-id>
+
+Provider and catalog routes:
+
+  /api/provider-games/original
+  /api/provider/game/favourites
+  /api/provider/game/favourites/<dynamic-id>
+  /api/provider/games
+  /api/provider/games/<dynamic-id>
+  /api/providers
+
+Rewards, VIP, and claim routes:
+
+  /api/rewards/vip-chest-game
+  /api/rewards/vip-chest-keys
+  /api/rewards/vip-chest-keys?type=cases
+  /api/streamer-refill/claim
+  /api/v1/advent/calendars
+  /api/v1/advent/calendars/<dynamic-id>
+  /api/v1/advent/calendars/<dynamic-id>/days/<dynamic-day>
+  /api/v1/advent/calendars/<dynamic-id>/days/<dynamic-day>/rewards/<dynamic-reward>/claim
+  /api/v1/advent/calendars/<dynamic-id>/history
+
+Streaming and real-time routes:
+
+  /api/stream
+  /api/stream/start
+  /api/stream/end
+  /ws.rh420.xyz/chest-battles
+  /ws.rh420.xyz/crash
+  /ws.rh420.xyz/slide
+
+Tournament routes:
+
+  /api/tournaments
+  /api/tournaments/<dynamic-id>
+  /api/tournaments/<dynamic-id>/winners
+
+STATIC MODULE AND FEATURE NAMES
+==============================
+
+The bundle referenced lazy or module names associated with:
+
+  Account
+  AdventCalendar
+  Baccarat
+  BattlesList
+  Blackjack
+  Casino
+  CasinoTiles
+  Challenges
+  ChestsList
+  ClaimMonthly
+  ClassicCrash
+  Crash
+  DayDetail
+  Detail
+  Dice
+  Duels
+  EmailVerified
+  FlowerPoker
+  ForgotPassword
+  FreeSpinDetails
+  FreeSpins
+  FundsVault
+  HOF
+  Hilo
+  Index
+  Keno
+  Limbo
+  LuckyWheel
+  Mines
+  MyPage
+  NineNine
+  NotFound
+  Notifications
+  Offers
+  PasswordReset
+  Play
+  Plinko
+  Poker
+  Policies
+  Programme
+  ProviderGames
+  RaffleDetail
+  RaffleTicketingTable
+  Raffles
+  Referrals
+  Rewards
+  RouletteGame
+  Slide
+  Slots
+  Sports
+  SportsBetItem
+  SportsBetResult
+  SportsRules
+  Stream
+  Tasks
+  TermsAndConditions
+  Transactions
+  VPoker
+  Vip
+  VipBoost
+
+The module names describe client features. They do not prove route reachability, server-side permission, or data exposure.
+
+STATIC SECRET AND CREDENTIAL REVIEW
+===================================
+
+The static scan searched for these keyword classes:
+
+  API key
+  Secret
+  Password
+  Authorization
+  Bearer
+  Private key
+
+The scan found keyword occurrences in minified application and library text. These terms are expected in code that implements authentication, password forms, configuration, or third-party libraries.
+
+The review established no confirmed hardcoded secret, private-key block, live bearer token, JWT credential, or usable API credential.
+
+No raw suspected value is stored in this dossier.
+
+The static scan contained many false-positive source-map-like strings caused by ordinary JavaScript .map() calls. No confirmed source-map URL was established. An explicitly referenced map file should be checked only through an approved controlled follow-up.
+
+Security review follow-up:
+
+  Review source artifacts and build outputs in a controlled repository context.
+  Use synthetic canaries for secret scanning.
+  Check CI/CD secret injection and build-time environment replacement.
+  Confirm that staging or vendor endpoints cannot receive production credentials.
+  Rotate any value if a private artifact later confirms exposure.
+
+RED-OPERATIONS EXPOSURE MAP
+===========================
+
+Trust zone 1: browser and public HTML
+
+  rh420.xyz serves the public application shell.
+  The shell references same-parent API, WebSocket, CDN, blog, and primary-domain services.
+  The shell also references vendor and external-domain services.
+  The shell exposes client route names for sensitive business functions.
+
+Trust zone 2: API services
+
+  api.rh420.xyz is exposed as a public JSON service.
+  api.runehall.kodakgp.com is exposed as a public JSON service.
+  The latter creates an anonymous rh_session cookie on the root request.
+  api.runehall.com was blocked at the edge during the tested root request.
+
+Trust zone 3: real-time services
+
+  ws.rh420.xyz exposes named chest-battles, crash, and slide service paths in the client.
+  The root path returned 502.
+  WebSocket origin, channel, message, replay, and logout controls remain untested.
+
+Trust zone 4: static and content services
+
+  cdn.runehall.com is referenced by public assets and was challenge-blocked at its root.
+  blog.runehall.com is referenced by the public application and was challenge-blocked at its root.
+  runehall.kodakgp.com serves a small HTML page titled murk.
+
+Trust zone 5: external dependencies
+
+  stage.sportbook.work and runefair.com are referenced by public client code.
+  They were not actively assessed.
+  Their ownership, data handling, credentials, and production relationship require separate review.
+
+PRIMARY DEFENSIVE RISKS TO REVIEW
+==================================
+
+Priority P0: asset ownership and environment classification
+
+  Classify each host as production, staging, preview, development, or retired.
+  Record owner, certificate, DNS, CDN policy, origin routing, data class, API role, and retirement date.
+  Remove or isolate stale public records and certificates.
+
+Priority P1: server-side authorization
+
+  Validate account, balance, reward, claim, stream, tournament, provider, referral, transaction, and administrative-status routes using synthetic users and disposable tenants.
+  Test object ownership and tenant separation.
+  Test both read and benign write operations only in a disposable environment.
+
+Priority P1: API session behavior
+
+  Determine whether anonymous root requests need to create rh_session.
+  Confirm that session creation cannot expose account state.
+  Confirm that health endpoints can be stateless when appropriate.
+  Confirm session rotation, expiry, logout revocation, and cache separation.
+
+Priority P1: CORS, Origin, and token boundaries
+
+  Document exact allowed origins for each API.
+  Confirm that production cookies are not sent to staging or vendor hosts.
+  Confirm that token audiences and issuers match the intended service.
+  Confirm that CDN and API responses are not shared across origins by cache behavior.
+
+Priority P1: WebSocket controls
+
+  Validate approved WebSocket handshakes in staging.
+  Test origin validation.
+  Test channel authorization.
+  Test message-level authorization.
+  Test replay and subscription controls.
+  Test logout and token revocation.
+  Test connection and message rate limits.
+
+Priority P1: security headers
+
+  Review HSTS, CSP, Referrer-Policy, Permissions-Policy, frame controls, MIME protection, COOP, CORP, cache policy, and cookie policy on the origin responses.
+  Verify headers on application documents rather than only Cloudflare challenge pages.
+
+Priority P1: public metadata
+
+  Correct robots.txt and sitemap.xml if rh420.xyz is independent from runehall.com.
+  Publish valid security.txt documents.
+  Prevent health, OpenAPI, Swagger, and metadata paths from returning ambiguous application HTML.
+
+Priority P2: third-party dependency control
+
+  Maintain an owner and change record for every third-party URL.
+  Pin versions.
+  Use integrity controls where supported.
+  Review CSP allowlists.
+  Remove stale, staging, or unneeded public references.
+
+Priority P2: certificate and DNS monitoring
+
+  Alert on certificate SAN additions.
+  Alert on certificate replacement.
+  Alert on certificate expiry windows.
+  Alert on DNS address-set changes.
+  Alert on new public hostnames.
+
+Priority P2: bundle drift monitoring
+
+  Hash public JavaScript and CSS builds.
+  Diff service URLs and route-like strings between releases.
+  Alert when a new API, WebSocket, administrative, staging, or vendor hostname appears.
+
+DETECTION OPPORTUNITIES
+=======================
+
+Asset and infrastructure detection:
+
+  Alert on new DNS records under the authorized parent domains.
+  Alert on new certificate SANs.
+  Alert on certificate families changing between deployments.
+  Alert on changes in the observed Cloudflare address grouping.
+  Alert when a retired hostname becomes HTTP 200 again.
+  Alert when ws.rh420.xyz changes from 502 to an unexpected status without a change record.
+
+HTTP and policy detection:
+
+  Record status, content type, cache headers, security headers, and server headers for approved health paths.
+  Alert on loss of nosniff or frame controls.
+  Alert on removal of HSTS, CSP, Referrer-Policy, or Permissions-Policy after they are deployed.
+  Alert on security.txt returning HTML, 404, or a challenge page.
+  Alert on robots or sitemap ownership changing unexpectedly.
+
+API and session detection:
+
+  Count anonymous session creation by route and source.
+  Alert on anonymous sessions reaching account, balance, claim, reward, stream, or administrative routes.
+  Alert on cross-origin requests from unapproved origins.
+  Alert on missing, invalid, or unexpected token audiences.
+  Alert on cache hits that mix Origin, identity, or tenant context.
+  Alert on repeated denied object identifiers across tenants.
+
+WebSocket detection:
+
+  Log handshake origin, user, tenant, channel, and authorization result.
+  Alert on repeated channel-denial events.
+  Alert on publish attempts outside an approved channel.
+  Alert on replay or sequence anomalies.
+  Alert on connection bursts, message bursts, and reconnect loops.
+  Correlate logout or token revocation with active WebSocket sessions.
+
+Client and dependency detection:
+
+  Diff public bundle URLs and module names.
+  Alert when stage or preview hosts are referenced in production builds.
+  Alert when new vendor hosts appear.
+  Alert when external JavaScript is loaded without a documented owner.
+  Alert on unexpected public source-map references.
+  Alert on secret-scanner hits in build output and on high-entropy values in source artifacts.
+
+SAFE VALIDATION PLAN
+====================
+
+Phase 1: ownership and asset register
+
+  Confirm written authorization for every host.
+  Classify environment and data sensitivity.
+  Identify route owners and monitoring owners.
+  Define the request budget and stop contacts.
+
+Phase 2: passive and edge validation
+
+  Repeat DNS and TLS checks from the approved monitoring source.
+  Verify certificate names and expiry.
+  Verify status, content type, cache, and security headers.
+  Verify security.txt content and reachability.
+  Verify robots and sitemap ownership.
+
+Phase 3: synthetic API validation
+
+  Use disposable accounts.
+  Use disposable tenants.
+  Use synthetic object identifiers.
+  Compare two identities against an approved access matrix.
+  Test only documented routes.
+  Stop on unexpected data, real-person data, persistent production state, or owner instruction.
+
+Phase 4: session validation
+
+  Verify login, logout, expiration, password-change revocation, concurrent-session handling, and cookie scope with synthetic identities.
+  Confirm that anonymous health routes do not create unnecessary state.
+  Confirm that tokens and cookies do not cross approved domain boundaries.
+
+Phase 5: WebSocket validation
+
+  Use a disposable channel.
+  Use synthetic messages.
+  Confirm origin, channel, message, replay, and revocation controls.
+  Apply a small connection and message budget.
+  Stop on any production impact or unexpected cross-tenant visibility.
+
+Phase 6: benign input and rate controls
+
+  Use inert unique markers only.
+  Test context-aware output encoding without script-capable payloads.
+  Use a small request budget against a test route.
+  Stop on threshold, latency increase, error spike, resource impact, or owner instruction.
+
+SAFE STOP CONDITIONS
+====================
+
+Stop immediately when any of these conditions occurs:
+
+  A request reaches an unauthorized host.
+  A response contains real personal, financial, credential, or session data.
+  A test would change persistent production state.
+  A test would send or publish a real message.
+  A test would place a real wager, transaction, claim, or reward action.
+  A test would create a real account or tenant.
+  A test would bypass authentication or edge controls.
+  A test would require brute force, endpoint fuzzing, or a payload.
+  A request budget, latency, error rate, or resource threshold is exceeded.
+  A WebSocket test would affect a non-disposable channel.
+  The owner or monitoring contact withdraws authorization.
+  The test result cannot be safely rolled back.
+
+FINDING PRIORITIZATION
+======================
+
+The following labels describe defensive review priority. They are not confirmed vulnerability severities.
+
+  High operational priority:
+    Unknown environment classification for reachable hosts.
+    API roots that create anonymous state.
+    Unverified authorization for balance, claim, reward, stream, transaction, tournament, or administrative routes.
+    WebSocket channels with unverified origin and message controls.
+    Public references to staging or external service hosts.
+    Missing security.txt on intended public hosts.
+
+  Medium configuration priority:
+    Missing HSTS, CSP, Referrer-Policy, or Permissions-Policy on directly reachable application pages.
+    robots and sitemap ownership mismatch.
+    Ambiguous application HTML returned from standard metadata routes.
+    Third-party asset loading without documented integrity and ownership controls.
+    Public route names that require bundle-drift monitoring.
+
+  Low informational priority:
+    Shared Cloudflare edge addresses.
+    Certificate grouping.
+    Normal public feature and module names.
+    Static keyword matches without a confirmed secret.
+    A 502 response at a WebSocket root path without a documented route contract.
+
+WHAT WAS NOT ESTABLISHED
+========================
+
+The collection did not establish an application vulnerability.
+
+The collection did not establish origin IPs.
+
+The collection did not establish shared origin hosting from shared Cloudflare addresses.
+
+The collection did not establish that route-like strings are reachable.
+
+The collection did not establish that route-like strings are unauthenticated.
+
+The collection did not establish an authorization failure.
+
+The collection did not establish a hardcoded secret.
+
+The collection did not establish that stage.sportbook.work or runefair.com are owned by the same operator.
+
+The collection did not execute an exploit simulation.
+
+The collection did not perform authenticated testing.
+
+EVIDENCE HANDLING
+=================
+
+Raw reports were maintained outside the repository during analysis:
+
+  /home/ubuntu/armada-domain-intelligence-consolidated.txt
+  /home/ubuntu/armada-domain-cross-correlation.txt
+  /home/ubuntu/armada-domain-cross-correlation.json
+  /home/ubuntu/rh420-vulnerability-assessment.txt
+  /home/ubuntu/rh420-vulnerability-assessment.json
+  /home/ubuntu/rh420-vulnerability-static.json
+
+This repository dossier is sanitized for source control.
+
+Do not commit:
+
+  Raw Set-Cookie values.
+  Session identifiers.
+  Bearer tokens.
+  JWTs.
+  Private keys.
+  Passwords.
+  Personal data.
+  Raw authenticated response bodies.
+  Cloudflare telemetry URLs containing response-specific values.
+  Unverified high-entropy strings.
+  Private origin addresses.
+
+CONFIDENCE LEVELS
+=================
+
+High confidence:
+
+  DNS addresses observed during collection.
+  TLS subjects, SANs, issuers, and validity windows observed during collection.
+  HTTPS status, content type, final URL, and selected headers.
+  Public HTML asset and URL references.
+  Static JavaScript hashes, sizes, and literal route-like strings.
+
+Medium confidence:
+
+  Logical grouping by shared Cloudflare edge addresses.
+  Inferred web/API split from content type and public references.
+  Operational significance of anonymous API session creation.
+  Relationship between public bundle dependencies and deployed services.
+
+Unknown until owner-approved testing:
+
+  Origin infrastructure.
+  Production or staging classification.
+  Authenticated route authorization.
+  Data sensitivity.
+  CORS allowlists.
+  Token audience and issuer behavior.
+  WebSocket handshake and message authorization.
+  Rate limits.
+  Cache-key separation.
+  Application framework and internal service relationships.
+
+FINAL DEFENSIVE POSITION
+========================
+
+The most important next action is to turn the nine-host public surface into an owner-confirmed asset register, then validate API, WebSocket, session, CORS, cache, and browser-policy controls using disposable staging identities and explicit stop conditions.
+
+The observed public exposure is suitable for defensive monitoring and purple-team planning. It should not be treated as proof of exploitability. The highest-value evidence gap is authenticated server-side authorization and trust-boundary validation, which was intentionally not performed during this read-only collection.
+
+SOURCE REPORT INDEX
+===================
+
+  armada-domain-intelligence-consolidated.txt
+    Five-host consolidated DNS, TLS, HTTP, metadata, header, and safe simulation report.
+
+  armada-domain-cross-correlation.txt
+    Nine-host DNS, TLS, HTTP, certificate-group, edge-group, and public-bundle correlation report.
+
+  rh420-vulnerability-assessment.txt
+    RH420 public response, standard path, header, dependency, and static review report.
+
+  rh420-vulnerability-static.json
+    Structured static JavaScript URL, route, module, keyword, and hash inventory.
+
+  RED_OPS_DOMAIN_FINDINGS.md
+    Repository-facing concise red-operations findings section.
+
+END OF SANITIZED DOSSIER
+
+=====================================================================
+CURRENT ARTIFACT 3 — DEPENDENCY AND LATERAL-ROUTE MAP
+=====================================================================
+
+ARMADA AUTOMATED DEPENDENCY AND LATERAL-MOVEMENT MAP
+====================================================
+
+Static evidence source: /home/ubuntu/rh420-vulnerability-static.json
+Mode: offline, read-only, static dependency analysis
+Network requests: none
+JavaScript execution: none
+Access testing: none
+
+PURPOSE
+-------
+This report maps observed browser-to-service dependencies and candidate trust-boundary paths for defensive review. The term lateral route means a possible movement or trust-boundary transition between application surfaces. It does not mean that access, authentication, authorization, or server-to-server reachability was demonstrated.
+
+OBSERVED AUTHORIZED NODES
+=========================
+  api.rh420.xyz [API service]
+  api.runehall.com [API service]
+  api.runehall.kodakgp.com [API service]
+  blog.runehall.com [content service]
+  cdn.runehall.com [CDN/static content]
+  rh420.xyz [browser application]
+  runehall.com [web application]
+  runehall.kodakgp.com [web application]
+  ws.rh420.xyz [real-time service]
+
+OBSERVED DEPENDENCY EDGES
+==========================
+  rh420.xyz -> api-iam.intercom.io [external dependency reference]
+  rh420.xyz -> api.klipy.com [external dependency reference]
+  rh420.xyz -> api.rh420.xyz [public bundle URL]
+  rh420.xyz -> blog.runehall.com [public bundle URL]
+  rh420.xyz -> cdn.jsdelivr.net [external dependency reference]
+  rh420.xyz -> cdn.runehall.com [public bundle URL]
+  rh420.xyz -> cli.vuejs.org [external dependency reference]
+  rh420.xyz -> developer.mozilla.org [external dependency reference]
+  rh420.xyz -> devtools.vuejs.org [external dependency reference]
+  rh420.xyz -> discord.gg [external dependency reference]
+  rh420.xyz -> github.com [external dependency reference]
+  rh420.xyz -> gravatar.com [external dependency reference]
+  rh420.xyz -> gsap.com [external dependency reference]
+  rh420.xyz -> js.pusher.com [external dependency reference]
+  rh420.xyz -> link.vuejs.org [external dependency reference]
+  rh420.xyz -> lodash.com [external dependency reference]
+  rh420.xyz -> mathiasbynens.be [external dependency reference]
+  rh420.xyz -> npms.io [external dependency reference]
+  rh420.xyz -> oldschool.runescape.wiki [external dependency reference]
+  rh420.xyz -> openexchangerates.github.io [external dependency reference]
+  rh420.xyz -> openjsf.org [external dependency reference]
+  rh420.xyz -> pinia.vuejs.org [external dependency reference]
+  rh420.xyz -> pusher.com [external dependency reference]
+  rh420.xyz -> quickchart.io [external dependency reference]
+  rh420.xyz -> router.vuejs.org [external dependency reference]
+  rh420.xyz -> runefair.com [external dependency reference]
+  rh420.xyz -> runehall.com [public bundle URL]
+  rh420.xyz -> socket.io [external dependency reference]
+  rh420.xyz -> stage.sportbook.work [external dependency reference]
+  rh420.xyz -> t.me [external dependency reference]
+  rh420.xyz -> twitter.com [external dependency reference]
+  rh420.xyz -> underscorejs.org [external dependency reference]
+  rh420.xyz -> widget.intercom.io [external dependency reference]
+  rh420.xyz -> ws.rh420.xyz [public bundle URL]
+  rh420.xyz -> www.instagram.com [external dependency reference]
+  rh420.xyz -> www.w3.org [external dependency reference]
+  rh420.xyz -> www.youtube.com [external dependency reference]
+  rh420.xyz -> x.com [external dependency reference]
+
+INFERRED SAME-FAMILY TRUST BOUNDARIES
+====================================
+  browser -> runehall.kodakgp.com -> api.runehall.kodakgp.com
+    Basis: matching Cloudflare edge group plus separate web and API roles.
+    Validation: synthetic web/API session, CORS, cookie scope, Origin handling, and cache separation.
+    Confidence: medium.
+
+  browser -> runehall.com -> api.runehall.com
+    Basis: shared edge group, shared wildcard certificate, and web/API naming.
+    Validation: approved monitoring path and origin policy review because root requests were challenge-blocked.
+    Confidence: medium.
+
+  browser -> rh420.xyz -> api.rh420.xyz
+    Basis: literal public bundle reference and same certificate family.
+    Validation: synthetic identity, API authorization matrix, CORS, cookie scope, and cache behavior.
+    Confidence: high for browser dependency; low for authorization outcome.
+
+  browser -> rh420.xyz -> ws.rh420.xyz
+    Basis: literal public bundle references to chest-battles, crash, and slide channels.
+    Validation: approved disposable channel, handshake origin, channel authorization, message authorization, and revocation.
+    Confidence: high for client reference; low for runtime reachability because the root returned 502 and no handshake was performed.
+
+DEFENSIVE LATERAL-ROUTE CANDIDATES
+==================================
+  L1: browser -> rh420.xyz -> api.rh420.xyz -> account/balance/reward routes
+    Control focus: Client-to-API trust boundary. Review server-side object and tenant authorization, session behavior, CORS, cache separation, and rate limits.
+    Evidence: Observed client dependency; route access not tested.
+
+  L2: browser -> rh420.xyz -> ws.rh420.xyz -> real-time channels
+    Control focus: Browser-to-real-time trust boundary. Review origin checks, channel membership, publish permissions, replay handling, logout revocation, and connection limits.
+    Evidence: Observed client dependency; no WebSocket handshake performed.
+
+  L3: browser -> rh420.xyz -> runehall.com / blog.runehall.com / cdn.runehall.com
+    Control focus: Cross-domain content and asset boundary. Review CSP, CORS, asset integrity, cookie scope, content ownership, and deployment drift.
+    Evidence: Observed public references; root responses for the runehall group were Cloudflare challenges.
+
+  L4: browser -> runehall.kodakgp.com -> api.runehall.kodakgp.com
+    Control focus: Web-to-API boundary with anonymous session creation observed on the API root. Review whether session creation is required, whether it can affect cache keys, and whether cookies or tokens cross hosts.
+    Evidence: Inferred web/API pairing; no authenticated request performed.
+
+  L5: browser -> rh420.xyz -> stage.sportbook.work
+    Control focus: External staging dependency. Review whether production bundles can send production cookies, tokens, personal data, or privileged requests to the staging host.
+    Evidence: Static reference only; host was not actively tested and separate authorization was not confirmed.
+
+  L6: browser -> rh420.xyz -> runefair.com
+    Control focus: External verification or game dependency. Review token and data handoff, redirect behavior, and production/staging separation with the owner.
+    Evidence: Static reference only; host was not actively tested and separate authorization was not confirmed.
+
+ROUTE-LIKE CAPABILITY GROUPS
+============================
+  administrative:
+    /admin/site-status
+  casino-and-games:
+    /api/casino/chests
+    /api/casino/chests-battles/
+    /api/casino/chests-game
+    /api/casino/flower-poker
+    /api/casino/flower-poker/${D}
+    /api/casino/flower-poker/${this.game.id}
+    /api/casino/live-slots/${D}
+    /api/casino/session
+    /api/freespins
+    /api/freespins/${D}
+  claims-and-rewards:
+    /api/rewards/vip-chest-game
+    /api/rewards/vip-chest-keys
+    /api/rewards/vip-chest-keys?type=cases
+    /api/streamer-refill/claim
+    /api/v1/advent/calendars
+    /api/v1/advent/calendars/${D}
+    /api/v1/advent/calendars/${D}/days/${ie}
+    /api/v1/advent/calendars/${D}/days/${ie}/rewards/${ke}/claim
+    /api/v1/advent/calendars/${D}/history
+  financial-or-balance:
+    /api/balance
+    /api/swap/balance
+  identity:
+    /api/broadcasting/auth
+    /api/chest/user/favourites
+    /api/chest/user/favourites/${D}
+    /login-register
+    /user/email-verified
+  other client route:
+    /api-iam.intercom.io
+    /api.klipy.com/api/v1
+    /api.rh420.xyz
+    /api.rh420.xyz/nova/resources/users/
+    /api/challenge
+    /api/challenge/${D}
+    /api/challenge/settings
+    /api/challenge?only=active
+    /ws.rh420.xyz/chest-battles
+    /ws.rh420.xyz/crash
+    /ws.rh420.xyz/slide
+  provider-and-catalog:
+    /api/provider-games/original
+    /api/provider/game/favourites
+    /api/provider/game/favourites/${D}
+    /api/provider/games
+    /api/provider/games/${D}
+    /api/providers
+  streaming:
+    /api/stream
+    /api/stream/end
+    /api/stream/start
+  tournaments:
+    /api/tournaments
+    /api/tournaments/${D}
+    /api/tournaments/${D}/winners
+
+EXTERNAL DEPENDENCY HOSTS
+=========================
+  api-iam.intercom.io [not tested; authorization not confirmed]
+  api.klipy.com [not tested; authorization not confirmed]
+  cdn.jsdelivr.net [not tested; authorization not confirmed]
+  cli.vuejs.org [not tested; authorization not confirmed]
+  developer.mozilla.org [not tested; authorization not confirmed]
+  devtools.vuejs.org [not tested; authorization not confirmed]
+  discord.gg [not tested; authorization not confirmed]
+  github.com [not tested; authorization not confirmed]
+  gravatar.com [not tested; authorization not confirmed]
+  gsap.com [not tested; authorization not confirmed]
+  js.pusher.com [not tested; authorization not confirmed]
+  link.vuejs.org [not tested; authorization not confirmed]
+  lodash.com [not tested; authorization not confirmed]
+  mathiasbynens.be [not tested; authorization not confirmed]
+  npms.io [not tested; authorization not confirmed]
+  oldschool.runescape.wiki [not tested; authorization not confirmed]
+  openexchangerates.github.io [not tested; authorization not confirmed]
+  openjsf.org [not tested; authorization not confirmed]
+  pinia.vuejs.org [not tested; authorization not confirmed]
+  pusher.com [not tested; authorization not confirmed]
+  quickchart.io [not tested; authorization not confirmed]
+  router.vuejs.org [not tested; authorization not confirmed]
+  runefair.com [not tested; authorization not confirmed]
+  socket.io [not tested; authorization not confirmed]
+  stage.sportbook.work [not tested; authorization not confirmed]
+  t.me [not tested; authorization not confirmed]
+  twitter.com [not tested; authorization not confirmed]
+  underscorejs.org [not tested; authorization not confirmed]
+  widget.intercom.io [not tested; authorization not confirmed]
+  www.instagram.com [not tested; authorization not confirmed]
+  www.w3.org [not tested; authorization not confirmed]
+  www.youtube.com [not tested; authorization not confirmed]
+  x.com [not tested; authorization not confirmed]
+
+EDGE CORRELATION THAT IS NOT A LATERAL ROUTE
+==============================================
+  Shared Cloudflare IP addresses group public edge infrastructure.
+  Shared edge addresses do not establish origin reachability or server-to-server movement.
+  Shared or wildcard certificates identify public TLS coverage, not application permissions.
+  The observed ws.rh420.xyz 502 is an availability or routing observation, not an access path.
+
+AUTOMATED DEFENSIVE CHECKS
+===========================
+  Alert when a production bundle introduces a new API, WebSocket, staging, or vendor hostname.
+  Alert when a cross-origin dependency changes certificate family or DNS edge group.
+  Alert when production cookies or authorization headers target an external or staging host.
+  Alert when API responses vary by Origin without a documented cache key.
+  Alert on anonymous session creation from health routes.
+  Alert on denied object access across identities or tenants.
+  Alert on WebSocket channel-denial, replay, publish, and reconnect anomalies.
+  Alert when security headers, robots ownership, or security.txt behavior changes.
+
+SAFE VALIDATION ORDER
+====================
+  1. Confirm written ownership and environment classification for every node.
+  2. Review build manifests and browser network policy without sending test payloads.
+  3. Use disposable identities and tenants in staging for API authorization tests.
+  4. Use a disposable WebSocket channel for handshake and message authorization tests.
+  5. Verify cookies, CORS, token audience, cache separation, and redirect boundaries.
+  6. Stop on real data, persistent production state, unauthorized hosts, rate-limit impact, or owner instruction.
+
+RESULT
+======
+The strongest observed dependency paths are the browser-to-api.rh420.xyz path and the browser-to-ws.rh420.xyz path. The strongest inferred trust boundary is the runehall.kodakgp.com web/API pair because the API root creates anonymous session state. The external stage.sportbook.work and runefair.com paths require separate ownership and authorization review before any active validation.
+
+END OF AUTOMATED MAP
+
+=====================================================================
+CURRENT ARTIFACT 4 — THIRD-PARTY PROVIDER ANALYSIS
+=====================================================================
+
+ARMADA THIRD-PARTY PROVIDER ANALYSIS
+====================================
+
+Collection basis: static review of the public rh420.xyz JavaScript and HTML evidence collected on 2026-12-09 UTC.
+Assessment mode: offline, read-only, dependency and trust-boundary analysis.
+Active third-party testing: none.
+
+PURPOSE
+-------
+
+This report classifies third-party providers referenced by the public client, identifies possible browser-side data flows, records supply-chain and trust-boundary findings, and prioritizes defensive follow-up.
+
+The third-party hosts in this report were not treated as authorized assessment targets. The report does not claim that any provider is vulnerable or misconfigured. It records what the public client references and what the application owner should verify through contracts, browser telemetry, build manifests, and approved staging tests.
+
+EXECUTIVE FINDINGS
+==================
+
+1. The public client references third parties for bot protection, analytics, fonts, support chat, media, QR rendering, avatars, real-time libraries, external verification, staging sports functionality, and social distribution.
+
+2. The highest-priority dependency review concerns stage.sportbook.work and runefair.com because they appear in production-facing client code while their ownership and environment classification were not confirmed.
+
+3. The QuickChart reference includes a QR endpoint whose text parameter is built from an address value in the client. The owner should confirm whether wallet, payment, or account-related addresses are sent to a third party.
+
+4. The public page loads nprogress CSS and JavaScript from unpkg. The owner should verify version pinning, integrity controls, CSP policy, and whether a local bundle is preferable.
+
+5. Intercom, Klipy, Google challenge services, Gravatar, analytics, fonts, and social integrations each create separate data, privacy, availability, or browser trust boundaries.
+
+6. Pusher and Socket.IO references appear in the bundle and should be correlated with the actual WebSocket implementation. The observed ws.rh420.xyz service paths require origin, channel, message, and revocation review.
+
+7. Static JavaScript keyword matches for API keys, secrets, passwords, authorization, and bearer tokens did not establish a third-party credential exposure.
+
+OBSERVED PROVIDER INVENTORY
+===========================
+
+Cloudflare Turnstile
+
+Observed references:
+
+  https://challenges.cloudflare.com/turnstile/v0/api.js
+  https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+
+Observed role:
+
+  Browser bot-management or challenge integration.
+
+Potential browser data flow:
+
+  Challenge state, browser signals, site identifier, and a challenge token may cross the browser boundary.
+
+Defensive review:
+
+  Confirm the token is verified server-side.
+  Confirm the token is bound to the intended hostname and action.
+  Confirm failed or expired tokens cannot be replayed.
+  Confirm production and staging site keys are separated.
+  Confirm challenge failures are visible in telemetry without logging full tokens.
+  Confirm CSP allows only the required Cloudflare resources.
+
+Google reCAPTCHA
+
+Observed reference:
+
+  https://www.google.com/recaptcha/api.js?render=<public-site-key>
+
+The site key is a public client identifier. It is not a private credential and the exact value is excluded from this report.
+
+Observed role:
+
+  Browser challenge or abuse-control integration.
+
+Potential browser data flow:
+
+  Challenge signals and action tokens may cross to Google.
+
+Defensive review:
+
+  Verify tokens server-side.
+  Bind tokens to action and hostname.
+  Reject stale, replayed, or cross-environment tokens.
+  Keep private verification credentials server-side.
+  Avoid logging full tokens.
+  Document the provider in the privacy and data-flow register.
+
+Google Tag Manager and analytics
+
+Observed reference:
+
+  https://www.googletagmanager.com/gtag/js?id=G-ZP8QBZE390
+
+Observed role:
+
+  Analytics and tag loading.
+
+Potential browser data flow:
+
+  Page location, referrer, device and browser metadata, interaction events, and application-specific analytics identifiers may be sent.
+
+Defensive review:
+
+  Inventory every tag loaded by the container.
+  Enforce an approved event schema.
+  Prevent account, wallet, payment, session, and secret values from entering analytics parameters.
+  Review consent behavior.
+  Separate production and staging measurement identifiers.
+  Monitor container changes as production code changes.
+
+Google Fonts
+
+Observed references:
+
+  https://fonts.googleapis.com
+  https://fonts.googleapis.com/css2?family=Kanit...
+  https://fonts.gstatic.com
+
+Observed role:
+
+  Browser font CSS and font files.
+
+Potential browser data flow:
+
+  Browser requests disclose page-level network metadata to a font provider. Font availability also becomes an external availability dependency.
+
+Defensive review:
+
+  Consider self-hosting fonts for privacy and availability control.
+  Pin the selected families and weights.
+  Restrict font-src and style-src in CSP.
+  Review referrer behavior.
+  Confirm staging and production use the intended font policy.
+
+unpkg nprogress
+
+Observed references:
+
+  https://unpkg.com/nprogress@0.2.0/nprogress.css
+  https://unpkg.com/nprogress@0.2.0/nprogress.js
+
+Observed role:
+
+  Page-load progress UI.
+
+Finding:
+
+  The public HTML loads executable JavaScript from a third-party package CDN.
+
+Defensive review:
+
+  Pin the exact package version, which the client currently does.
+  Add Subresource Integrity if the delivery pattern supports it.
+  Record the package checksum in the build manifest.
+  Review CSP script-src and style-src.
+  Prefer a locally built asset when availability, integrity, or privacy requirements are strict.
+  Alert when the package version or host changes.
+
+Intercom
+
+Observed references:
+
+  https://api-iam.intercom.io
+  https://widget.intercom.io/widget/hjxzxj4i
+
+Observed role:
+
+  Support chat, visitor identity, or customer messaging integration.
+
+Potential browser data flow:
+
+  Visitor identifiers, support conversation metadata, page context, browser metadata, and any explicitly configured user attributes may cross the trust boundary.
+
+Defensive review:
+
+  Confirm no session cookie, bearer token, password, payment data, wallet address, or private profile field is sent to the widget.
+  Use a dedicated anonymous visitor identifier where possible.
+  Review identity verification and logout behavior.
+  Confirm production and staging workspaces are separated.
+  Verify the widget cannot make privileged application API calls using ambient credentials.
+  Record retention, deletion, and access-control responsibilities.
+
+Klipy
+
+Observed reference:
+
+  https://api.klipy.com/api/v1
+
+Observed role:
+
+  Media, GIF, sticker, or content lookup integration.
+
+Potential browser data flow:
+
+  Search text, selected media identifiers, user interaction metadata, or API-key material may cross the boundary.
+
+Defensive review:
+
+  Confirm the API key is not embedded as a privileged secret in the client.
+  Apply a restricted public key or proxy requests through an approved backend if required.
+  Review search terms for personal or sensitive data.
+  Restrict returned media types and content origins.
+  Review response sanitization before rendering media or HTML.
+  Monitor quota, abuse, and provider availability.
+
+QuickChart
+
+Observed reference:
+
+  https://quickchart.io/qr
+  https://quickchart.io/qr?text=${this.address.address}
+
+Observed role:
+
+  QR-code rendering.
+
+Priority finding:
+
+  The static bundle contains a QR URL whose text parameter is built from an address value. The address may be a public cryptocurrency or payment address, but the application owner must confirm its sensitivity and whether sending it to QuickChart is intended.
+
+Defensive review:
+
+  Confirm the address contains no private key, session token, account identifier, or personal data.
+  Prefer local QR rendering for sensitive or regulated values.
+  URL-encode the value and enforce a length limit.
+  Prevent query-string logging from exposing the value in browser history, proxy logs, analytics, or provider logs.
+  Apply a documented privacy classification to the address.
+  Validate the rendered output as an image and do not inject provider-returned HTML.
+
+Gravatar
+
+Observed reference:
+
+  https://gravatar.com/profile
+
+Observed role:
+
+  Avatar or profile-image lookup.
+
+Potential browser data flow:
+
+  An email-derived identifier, profile identifier, or avatar request may cross the boundary.
+
+Defensive review:
+
+  Confirm the lookup does not disclose raw email addresses.
+  Prefer a one-way normalized identifier where compatible with the provider.
+  Review caching and privacy expectations.
+  Prevent user-controlled URLs from becoming arbitrary image or script sources.
+  Enforce image MIME and size restrictions.
+
+Pusher and Socket.IO ecosystem
+
+Observed references:
+
+  http://js.pusher.com
+  https://js.pusher.com
+  https://pusher.com
+  https://github.com/pusher/pusher-js/...
+  https://socket.io/docs/v3/migrating-from-2-x-to-3-0/
+
+Observed role:
+
+  Client libraries or documentation references for real-time messaging.
+
+Related first-party surface:
+
+  ws.rh420.xyz/chest-battles
+  ws.rh420.xyz/crash
+  ws.rh420.xyz/slide
+
+Defensive review:
+
+  Identify the actual runtime transport and provider.
+  Remove or upgrade any cleartext HTTP library reference if it is active rather than documentation text.
+  Confirm WebSocket origin checks.
+  Confirm channel membership and message authorization.
+  Confirm token audience, expiry, logout revocation, and replay handling.
+  Confirm connection and message rate limits.
+  Do not log full authorization tokens or message payloads.
+  Correlate browser library version changes with WebSocket server changes.
+
+stage.sportbook.work
+
+Observed references:
+
+  https://stage.sportbook.work
+  https://stage.sportbook.work/assets/sdk/init.js
+
+Observed role:
+
+  Sportsbook or widget SDK staging dependency.
+
+Priority finding:
+
+  A staging-looking host appears in public-facing application code. The public bundle may allow visitors to discover and potentially contact it through normal browser behavior.
+
+Defensive review:
+
+  Confirm ownership and separate authorization.
+  Determine whether the reference is required in production.
+  Remove the reference from production builds if it is legacy or test-only.
+  Confirm production cookies, tokens, personal data, and privileged headers cannot be sent to it.
+  Use separate SDK identifiers and credentials by environment.
+  Add build-time checks that fail production releases containing staging domains.
+
+No active requests were made to this host.
+
+runefair.com
+
+Observed references:
+
+  https://runefair.com
+  https://runefair.com/verify/runehall/<client-generated-values>
+
+The static code referenced client seed, server seed, nonce, and related generated verification values in a verification URL pattern. The exact runtime values are not included here.
+
+Observed role:
+
+  External verification, fairness, or game-integrity service.
+
+Priority finding:
+
+  The URL pattern may transmit game-verification metadata to an external domain. The owner should confirm that no session token, account identifier, private seed, or secret material is included.
+
+Defensive review:
+
+  Confirm the provider and domain are approved.
+  Confirm the verification URL contains only intended public verification inputs.
+  Keep private server-side seeds server-side.
+  Use short-lived, signed, audience-bound verification references if needed.
+  Prevent referrer leakage from pages containing verification values.
+  Avoid putting sensitive values in query strings.
+  Separate production and test verification systems.
+
+No active requests were made to this host.
+
+cdn.runehall.com and blog.runehall.com
+
+Observed references:
+
+  https://cdn.runehall.com/gallery%2Fsports-common-2026-1.png
+  https://cdn.runehall.com/gallery%2Fsportsbook-widget.css
+  https://blog.runehall.com/
+
+Observed role:
+
+  Same-ecosystem asset and content services.
+
+Observed edge behavior:
+
+  Both hosts shared the runehall.com Cloudflare edge group.
+  Both root requests returned Cloudflare HTTP 403 challenge responses during collection.
+  cdn.runehall.com used its own certificate.
+
+Defensive review:
+
+  Confirm the CDN permits only intended asset types and methods.
+  Prevent HTML or JavaScript uploads in asset paths.
+  Review cache keys and cache invalidation.
+  Apply immutable versioned assets.
+  Set correct MIME types.
+  Use CSP and SRI for executable resources.
+  Review blog links and redirects for open-redirect or trust-boundary effects.
+
+Social properties
+
+Observed references:
+
+  https://discord.gg/CheapGP
+  https://discord.gg/sEVPmVgx7r
+  https://t.me/runehallgames
+  https://twitter.com/RuneHall
+  https://x.com/RuneHall
+  https://www.instagram.com/runehall_official/
+  https://www.youtube.com/embed/dQw4w9WgXcQ
+
+Observed role:
+
+  Community, social, or promotional links.
+
+Defensive review:
+
+  Use rel=noopener on external links.
+  Confirm link destinations are owner-controlled.
+  Monitor for account takeover, impersonation, and changed invite destinations.
+  Do not include authentication state in social redirects.
+  Separate community moderation from application identity systems.
+
+Static library and documentation references
+
+The bundle also contained references to Vue, Pinia, Vue Router, Lodash, GSAP, emoji assets, OpenJS, MDN, and package documentation. These references may be embedded comments, documentation strings, or library metadata rather than active browser requests.
+
+Defensive review:
+
+  Use the lockfile and build manifest to identify active versions.
+  Generate a software bill of materials from the build pipeline.
+  Compare shipped JavaScript against source-controlled dependencies.
+  Track advisories and end-of-life status.
+  Remove documentation URLs from production output only if they create noise or disclosure risk.
+
+CROSS-PROVIDER DATA-FLOW RISKS
+==============================
+
+Browser challenge data:
+
+  Turnstile and reCAPTCHA may receive browser and challenge signals. Keep tokens out of logs and analytics.
+
+Support identity data:
+
+  Intercom may receive visitor or account metadata. Prevent ambient session credentials from crossing the widget boundary.
+
+Analytics data:
+
+  Google Tag Manager may load additional tags. Control the container and block sensitive event fields.
+
+Media and QR data:
+
+  Klipy and QuickChart may receive search terms, identifiers, addresses, or generated content. Classify each field before transmission.
+
+Verification data:
+
+  runefair.com may receive client-generated fairness values. Keep private seeds and authentication data off the client and out of URLs.
+
+Staging data:
+
+  stage.sportbook.work may become an accidental production data sink. Enforce environment-aware URL and header policies.
+
+Asset data:
+
+  unpkg, Google Fonts, CDN, and social resources create availability, integrity, and privacy dependencies. Prefer controlled local assets for high-assurance pages.
+
+SUPPLY-CHAIN FINDINGS
+=====================
+
+Third-party executable JavaScript was referenced from unpkg and challenge providers. The current evidence does not establish whether every script is protected by Subresource Integrity or CSP.
+
+The public bundle contains a large client application. The owner should generate an SBOM, pin transitive dependencies, record checksums, review lockfiles, and monitor build output for new external hosts.
+
+The owner should fail production builds when they contain stage, preview, or development domains unless an allowlisted exception exists.
+
+The owner should scan JavaScript, CSS, source maps, HTML, and generated configuration for credentials before publication. The existing static scan found no confirmed hardcoded secret.
+
+The owner should review whether any third-party provider is loaded before consent, before authentication, or on pages that display financial, account, or wallet information.
+
+DEFENSIVE DETECTION OPPORTUNITIES
+==================================
+
+  Alert when a production bundle introduces a new third-party hostname.
+  Alert when a third-party hostname changes from HTTPS to HTTP.
+  Alert when a staging or preview domain appears in a production build.
+  Alert when a public bundle adds a new query parameter containing address, seed, nonce, token, or identifier markers.
+  Alert when production cookies or authorization headers target a third-party host.
+  Alert when an external script is added without an approved owner and checksum.
+  Alert when CSP allows a new script, connect, image, font, frame, or style source.
+  Alert when analytics events contain account, wallet, payment, session, or secret-like fields.
+  Alert when QuickChart or verification URLs contain unexpected query-string fields.
+  Alert when Intercom identity attributes change or include sensitive fields.
+  Alert when WebSocket provider libraries or first-party channel URLs change.
+  Alert when a CDN asset changes MIME type or becomes executable.
+  Alert when external social links change destination or invite code.
+
+RECOMMENDED REVIEW ORDER
+========================
+
+P0: Confirm third-party ownership and data-processing agreements for stage.sportbook.work, runefair.com, Intercom, Klipy, QuickChart, challenge providers, analytics, and any active real-time provider.
+
+P1: Remove or isolate staging references from production bundles. Add a release gate for stage, preview, and development hostnames.
+
+P1: Review QuickChart QR data. Confirm that the address parameter is public, intended, and free of account or secret material. Prefer local rendering for sensitive values.
+
+P1: Validate WebSocket provider and server controls for ws.rh420.xyz.
+
+P1: Inventory every Google Tag Manager tag and block sensitive event fields.
+
+P1: Review Intercom identity and data minimization behavior.
+
+P2: Replace or integrity-protect unpkg JavaScript and CSS.
+
+P2: Generate an SBOM and compare shipped assets with the lockfile.
+
+P2: Review CDN and blog content types, cache policy, redirects, and upload controls.
+
+P2: Add browser egress monitoring for production cookies, authorization headers, seeds, nonces, and account identifiers.
+
+P3: Review social, font, documentation, and image-only dependencies for availability and privacy impact.
+
+LIMITATIONS
+===========
+
+This report is based on static URL and string evidence from the captured public bundle. It does not prove that every referenced URL was requested at runtime.
+
+Third-party domains were not actively scanned, fuzzed, authenticated to, or tested for vulnerabilities.
+
+No credentials, tokens, private seeds, private keys, session values, or raw personal data are included.
+
+The report does not establish provider ownership, contractual status, data residency, or application vulnerability status.
+
+FINAL FINDING
+=============
+
+The most urgent third-party dependency risks are environment leakage through stage.sportbook.work, possible verification-data leakage through runefair.com, possible address disclosure through QuickChart, and uncontrolled executable dependency loading through unpkg or other browser-loaded providers. Resolve ownership, data classification, credential boundaries, CSP, integrity, and production-build allowlists before performing any active third-party assessment.
+
+END OF THIRD-PARTY PROVIDER ANALYSIS
+
+
+=====================================================================
+APPENDIX A — ATTACHED HISTORICAL CASE-FILE CONTEXT
+=====================================================================
+
+Source: user-supplied pasted_content.txt, received 2026-12-09.
+Evidence handling: this appendix preserves the source report's PROVEN, CLAIMED, and UNVERIFIED distinctions. It does not upgrade historical claims into current findings. Personal emails, usernames, token values, backup-code values, session values, private identifiers, and exact suspected-origin addresses are omitted.
+
+A1. Subject and estate context
+------------------------------
+
+The attached case file identifies runehall.com as the primary online casino property, rh420.xyz as a parallel or mirror-facing property, runechat.com as a sibling chat property, and kodakgp.com as a sibling property. It also names rh420.gg as a historical variant with no DNS records at the time of that source's check.
+
+The case file states that the operator controlled the relevant Cloudflare and GitHub accounts during its historical review. The current master report does not reproduce account email addresses or account identifiers. The source itself leaves open whether the historical red-team framing reflected authorized defensive work or cover activity. That question remains outside the current public-edge assessment.
+
+A2. Historical infrastructure findings
+---------------------------------------
+
+The source reports one operator-confirmed DigitalOcean host and one directly reachable chat-side host. The source does not establish that either host currently serves the public runehall.com origin. A direct TLS check against the operator-confirmed host did not present the expected public certificates, which reduced but did not eliminate the origin hypothesis.
+
+The current nine-host ARMADA checks observed Cloudflare anycast addresses only. They did not establish an origin IP or origin server relationship.
+
+The source reports that several other addresses named in old claims were third-party infrastructure rather than operator-owned assets. This caused historical Redis-RCE and MySQL-credential claims to be downgraded from assumed compromise evidence.
+
+A3. Historical Cloudflare control-plane context
+-----------------------------------------------
+
+The source reports insufficient connector scopes for zone and Worker inventory during its historical review. No destructive Cloudflare changes were made. A Workers endpoint was reported as publicly reachable with a demo red-operations planner, but ownership was unresolved. A Cloudflare Tunnel was reported healthy with zero routes and one replica, but ownership was also unresolved.
+
+Several additional Worker names and a second tunnel identifier appeared only as strings inside an old artifact. They were not confirmed as live services. Manual review of Cloudflare members, tunnels, Workers and audit logs was listed as pending in the source.
+
+These historical control-plane leads are not part of the current authorized nine-host public-edge evidence. They require account-owner verification before any action.
+
+A4. Historical April session-capture incident
+---------------------------------------------
+
+The attached source reports a Flask command-and-control service that captured one real RuneHall browser session during April 2026. A corrected parse attributed the observed requests to one WSL gateway in a single nine-minute window. One browser on a chest-battles page contained both a local-storage beacon and a second external beacon.
+
+The source reports that the local-storage beacon persisted across page loads and sent session material rather than only a password. It treats the one-session capture and implant as proven within that historical evidence set. It does not prove mass-victim deployment or site-wide deployment. The injection root cause remains unresolved. The source identifies tag-management or third-party-script delivery as a leading hypothesis because the beacon was absent from archived application bundles, but the source does not prove that Google Tag Manager was the injection vector.
+
+Historical defensive actions listed by the source are session invalidation for the affected period and review of third-party scripts and tag-manager history. Completion was not confirmed in the attached material.
+
+A5. Historical vulnerability-register grading
+-----------------------------------------------
+
+The source contains a claims ledger with 21 historical labels. The following categories are retained without reproducing secret material or private target identifiers:
+
+  Confirmed or serious in the historical case file:
+    browser-implant session exfiltration;
+    unresolved injection vector for the historical beacon;
+    a profile-like token blob exposed in a parsed session dump;
+    a claimed known operator infrastructure address;
+    a completed session-stealing userscript aimed at players.
+
+  Confirmed but outside the serious set:
+    realtime user-channel token design exposure;
+    staging credentials touched by a token-extractor userscript;
+    subdomain sprawl and shadow-surface risk;
+    CI/CD action pinning and workflow permission concerns;
+    non-compliant security.txt behavior and availability faults;
+    a proposed API change that would weaken security.
+
+  Claimed and unverified:
+    Redis RCE shells;
+    production database credentials;
+    partially exposed bearer-token material;
+    Grafana exposure and administrator passwords;
+    IDOR or BOLA findings;
+    WebSocket game hijack;
+    Keno or crash RNG weaknesses.
+
+  Corroborated activity with success not established:
+    burst attempts against a bet API;
+    origin-hunting activity;
+    chat rendering as a possible XSS delivery surface.
+
+The source says the historical serious set contained nine items after later corrections. This is a historical case-file status, not a result of the current ARMADA read-only checks.
+
+A6. Historical API and subdomain inventory
+------------------------------------------
+
+The attached source reports an archived JavaScript mining pass over 114 files, 824 archived URLs, and 699 distinct paths for runehall.com. It reports 45 mined API surface entries, with 18 carrying parameterized identifiers. The current public ARMADA bundle confirms a subset of these routes and adds administrative status, tournament, api.rh420.xyz, and ws.rh420.xyz references.
+
+Historical route categories include balance, broadcasting authorization, casino and chest games, challenge settings, favourites, freespins, provider games, rewards, streaming, tournaments, referrals, transactions, and socket.io. Historical artifact-named routes for withdrawals, deposits, GraphQL, authentication, versioned API paths, and game seeds remain unverified against the live API.
+
+The source also reports historical subdomain enumeration across runehall.com, rh420.xyz, and runechat.com. The current master scope includes only the explicitly authorized hosts and the directly referenced same-parent services listed in the current ARMADA reports.
+
+A7. Historical passive ASM and mail findings
+--------------------------------------------
+
+The attached source reports that its historical passive checks found Cloudflare-only DNS for the primary public estate, no public origin leak from the checked DNS, no checked CNAME takeover candidates, and no wildcard DNS. It reports a DigitalOcean address in historical artifacts but not in current public DNS.
+
+The historical source reports these mail and DNS policy observations:
+
+  runehall.com used Zoho MX and had SPF and DKIM, but DMARC was absent.
+  runechat.com had DKIM and DMARC in one check, but SPF was absent in a later check.
+  kodakgp.com had SPF, DKIM and DMARC in the source's check.
+  rh420.xyz had no mail records.
+  DNSSEC and CAA were not observed for runehall.com in the historical check.
+
+These observations require fresh owner-approved verification before remediation decisions. The current master report does not represent them as current live measurements.
+
+The source reports that rh420.xyz was more reachable than runehall.com during the historical checks and calls it a softer public entry point. The current ARMADA evidence confirms that rh420.xyz returned a public application shell and api.rh420.xyz returned public JSON, while the runehall.com group returned Cloudflare challenge pages.
+
+A8. Historical assessment and artifact corpus grading
+------------------------------------------------------
+
+The attached source distinguishes defensive tools from offensive or unsafe artifacts.
+
+The defensive set included a read-only posture verifier, access-log beacon triage, and a staging-only GET-based IDOR/BOLA checker with production rejection. The source notes that some embedded watchlists and case signatures require careful handling because they include sensitive indicators or may classify operator infrastructure incorrectly.
+
+The source grades an active probing scanner as unsafe because it contained SQL-injection, traversal, CRLF, forged JWT, upload, and other live-probing behavior despite a detection-oriented label. It was not endorsed or run.
+
+The source grades several C2, exfiltration, userscript, brute-force, and kill-chain artifacts as dangerous or untrusted. None was run as part of the current ARMADA work. A resilience harness was described as mutating real state and was not run. Toolkit installers that download packages were not installed or executed.
+
+This supports the current repository policy: use bounded planners, passive checks, static analysis, synthetic staging identities, explicit authorization, evidence manifests, and stop conditions. Do not run unreviewed artifact code against production.
+
+A9. Historical credential and exposure hygiene
+-----------------------------------------------
+
+The attached source lists historical token records, backup-code material, captured endpoint scans, staging credentials, and personal documents as exposure risks. No values are reproduced in this master report.
+
+The source recommends revoking historical session and token material, regenerating backup codes, rotating any staging credentials touched by token-extractor code, reviewing notebook or collaboration-system sources for captured scans, and removing raw credential-bearing evidence from shared locations. Completion was not confirmed in the attached material.
+
+The current repository master report contains no token values, cookie values, backup-code values, raw personal data, or private credentials.
+
+A10. Historical timeline summary
+--------------------------------
+
+The source's timeline includes early reconnaissance notes, a recon pipeline, bot-login activity, an unsigned authorization memo with prompt-injection content, a claims ledger, an April bet-API burst, origin-hunting activity, the April session capture, historical scans, a chat extortion attempt, and later publication of red-team and token-extractor artifacts.
+
+The current report treats historical activity, intent, artifact presence, and successful compromise as separate evidence classes. Historical artifacts that contain attack code are not treated as proof that the code ran successfully.
+
+=====================================================================
+APPENDIX B — MASTER SOURCE INDEX
+=====================================================================
+
+Repository artifacts merged into this master report:
+
+  RED_OPS_DOMAIN_FINDINGS.md
+    Concise nine-host authorized public-edge findings and red-operations priorities.
+
+  RED_OPS_DOMAIN_DOSSIER.txt
+    Detailed nine-host DNS, TLS, HTTP, metadata, static-asset, route, detection, and validation dossier.
+
+  RED_OPS_DEPENDENCY_LATERAL_MAP.txt
+    Offline dependency graph and candidate trust-boundary paths.
+
+  THIRD_PARTY_PROVIDER_ANALYSIS.txt
+    Offline provider, browser data-flow, supply-chain, and third-party risk analysis.
+
+  dependency_lateral_map.py
+    Standard-library offline generator for the dependency and lateral-route map.
+
+User-supplied source merged as an evidence-graded appendix:
+
+  /home/ubuntu/upload/pasted_content.txt
+    Historical case consolidation containing provenance labels, passive ASM context, historical incident material, artifact grading, credential-hygiene actions, and earlier assessment notes.
+
+External working reports referenced by the repository artifacts:
+
+  /home/ubuntu/armada-domain-intelligence-consolidated.txt
+  /home/ubuntu/armada-domain-cross-correlation.txt
+  /home/ubuntu/armada-domain-cross-correlation.json
+  /home/ubuntu/rh420-vulnerability-assessment.txt
+  /home/ubuntu/rh420-vulnerability-assessment.json
+  /home/ubuntu/rh420-vulnerability-static.json
+
+=====================================================================
+APPENDIX C — UNIFIED FINAL POSITION
+=====================================================================
+
+The current public-edge evidence shows a nine-host estate grouped into three Cloudflare edge families. The most important current trust boundaries are the browser-to-api.rh420.xyz path, the browser-to-ws.rh420.xyz path, the runehall.kodakgp.com web/API pair, and the public application's external provider set.
+
+The highest-priority current reviews are environment ownership, server-side authorization, anonymous API session creation, WebSocket origin and message controls, staging-domain leakage, QuickChart address handling, runefair verification-data handling, third-party script integrity, and analytics/support data minimization.
+
+The historical case file adds a separate incident-response priority: invalidate any affected historical sessions and credentials, review tag-manager and third-party script history, inspect shared evidence stores for captured tokens or documents, and remove unsafe artifact code from operational workflows.
+
+The combined evidence does not establish a current application vulnerability across the nine-host public edge. It does establish a need for owner-approved staging validation, credential hygiene, build and dependency governance, public metadata correction, and continuous monitoring for bundle, DNS, certificate, provider, and policy drift.
+
+END OF ARMADA MASTER ANALYSIS REPORT
