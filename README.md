@@ -6,6 +6,8 @@ The [`beacon-hunt-kit/`](beacon-hunt-kit/) directory contains a local Windows/WS
 
 The primary one-click entry point is `armada_dashboard.py`, which provides pinned tasks, recent paths, adaptive quick actions, and a local activity log.
 
+The **Resilience planner** exposes 100 controlled validation and recovery capabilities. See [`RESILIENCE_OPERATIONS.md`](beacon-hunt-kit/RESILIENCE_OPERATIONS.md).
+
 Launchers:
 
 - Windows: double-click [`beacon-hunt-kit/run_windows.bat`](beacon-hunt-kit/run_windows.bat)

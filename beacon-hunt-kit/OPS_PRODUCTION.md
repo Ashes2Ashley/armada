@@ -37,3 +37,13 @@ python3 purple_set_kit.py note --case engagements/case-001 --kind observation --
 ```
 
 The case maker creates scope, safety gate, timeline, evidence manifest, notes, and after-action files. It does not send messages, scrape people, collect credentials, impersonate real individuals, or perform live actions. Start with [`ENGAGEMENT_NOTES_TEMPLATE.md`](ENGAGEMENT_NOTES_TEMPLATE.md) and use [`RED_OPS_FUNDAMENTALS.txt`](RED_OPS_FUNDAMENTALS.txt) for terminology.
+
+## 100 resilience capabilities
+
+Generate a complete resilience plan with:
+
+```bash
+python3 resilience_features.py plan --output armada-resilience-plan.md
+```
+
+The registry provides 100 selectable capabilities across governance, identity, endpoint, network, application, cloud, CI/CD, data, recovery, and detection. Use the dashboard's **Resilience planner** action or filter by category with `list --category recovery`.
