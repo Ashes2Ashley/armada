@@ -41,7 +41,7 @@ class Dashboard(tk.Tk):
         self.tasks=ttk.Treeview(left,columns=('pin','type','path'),show='headings',height=18); self.tasks.heading('pin',text='Pin'); self.tasks.heading('type',text='Task'); self.tasks.heading('path',text='Path'); self.tasks.column('pin',width=45); self.tasks.column('type',width=125); self.tasks.column('path',width=260); self.tasks.pack(fill='both',expand=True,pady=6)
         buttons=ttk.Frame(left); buttons.pack(fill='x'); ttk.Button(buttons,text='Use selected',command=self.use_selected).pack(side='left'); ttk.Button(buttons,text='Pin / unpin',command=self.toggle_pin).pack(side='left',padx=5); ttk.Button(buttons,text='Forget',command=self.forget).pack(side='left')
         ttk.Label(right,text='Quick actions',font=('TkDefaultFont',11,'bold')).pack(anchor='w')
-        cards=[('Parse evidence','Recursively parse files and separate token/PII reports.',self.parse),('Syntax / placeholders','Review Python, JS/TS, CSS, JSON, HTML, YAML, shell, SQL.',self.review),('Generate 50 ops personas','Create structured authorized red/purple/blue prompts.',self.prompts),('Resilience planner','Plan 100 controlled resilience and recovery capabilities.',self.resilience),('New purple-team case','Create scope, timeline, evidence, notes, and after-action files.',self.case),('Environment locker','Create or inspect a private .env template.',self.env_init)]
+        cards=[('Parse evidence','Recursively parse files and separate token/PII reports.',self.parse),('Syntax / placeholders','Review Python, JS/TS, CSS, JSON, HTML, YAML, shell, SQL.',self.review),('Engagement telemetry','Build local HTML/JSON/CSV reports from case folders.',self.telemetry),('Generate 50 ops personas','Create structured authorized red/purple/blue prompts.',self.prompts),('Resilience planner','Plan 100 controlled resilience and recovery capabilities.',self.resilience),('New purple-team case','Create scope, timeline, evidence, notes, and after-action files.',self.case),('Environment locker','Create or inspect a private .env template.',self.env_init)]
         for title,desc,cmd in cards:
             f=ttk.LabelFrame(right,text=title); f.pack(fill='x',pady=5); ttk.Label(f,text=desc,wraplength=500).pack(side='left',padx=8,pady=8); ttk.Button(f,text='Open',command=cmd).pack(side='right',padx=8)
         ttk.Label(right,text='Current task path').pack(anchor='w',pady=(15,2)); row=ttk.Frame(right); row.pack(fill='x'); self.path=tk.StringVar(value=self.state.get('recent_path','')); ttk.Entry(row,textvariable=self.path).pack(side='left',fill='x',expand=True); ttk.Button(row,text='Browse…',command=self.browse).pack(side='left',padx=5); ttk.Button(row,text='Save task',command=self.save_task).pack(side='left')
@@ -82,6 +82,11 @@ class Dashboard(tk.Tk):
     def review(self):
         p=self.chosen_or_browse()
         if p: self.remember('review',p); self.launch('code_review.py',p)
+    def telemetry(self):
+        root=filedialog.askdirectory(title='Choose engagements root')
+        if not root: return
+        out=filedialog.askdirectory(title='Choose report output folder')
+        if out: self.remember('telemetry',root); self.launch('engagement_telemetry.py',root,'--out',out)
     def prompts(self):
         out=filedialog.asksaveasfilename(title='Save 50 prompts',initialfile='armada-ops-prompts.md',defaultextension='.md')
         if out: self.launch('ops_prompt_generator.py','--count','50','--format','md','--output',out)

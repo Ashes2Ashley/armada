@@ -17,7 +17,10 @@ Launchers:
 
 - WSL2: run `cd beacon-hunt-kit && ./install_wsl2.sh --yes`
 - Windows: double-click [`beacon-hunt-kit/install_windows.bat`](beacon-hunt-kit/install_windows.bat)
+- One-file installer: run `python3 beacon-hunt-kit/armada_one_click.py` on WSL/Linux, or `py -3 beacon-hunt-kit/armada_one_click.py` on Windows.
 - Full beginner-friendly instructions: [`beacon-hunt-kit/INSTALL.md`](beacon-hunt-kit/INSTALL.md)
+
+The one-file installer copies the full framework into a user-owned directory and creates a launcher for the local GUI. Use `--no-launch` for installation without opening the dashboard.
 
 ## Operations layer
 
@@ -27,5 +30,6 @@ Launchers:
 - Read [`RED_OPS_FUNDAMENTALS.txt`](beacon-hunt-kit/RED_OPS_FUNDAMENTALS.txt) for plain-language APT/red-ops concepts and guardrails.
 - See [`OPS_PRODUCTION.md`](beacon-hunt-kit/OPS_PRODUCTION.md) for production workflow examples.
 - Use [`PURPLE_SET_PLAYBOOK.md`](beacon-hunt-kit/PURPLE_SET_PLAYBOOK.md) and [`purple_set_kit.py`](beacon-hunt-kit/purple_set_kit.py) for safe authorized social-engineering/tabletop engagements and structured notes.
+- Use [`engagement_telemetry.py`](beacon-hunt-kit/engagement_telemetry.py) or the GUI's **Engagement telemetry** action to create local HTML, JSON, and CSV reports from case folders. See [`TELEMETRY_REPORTING.md`](beacon-hunt-kit/TELEMETRY_REPORTING.md).
 
 The tools do not execute input files or make network connections. Token reports include raw values for the authorized personal-file recovery workflow; keep generated output folders private.

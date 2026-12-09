@@ -47,3 +47,7 @@ python3 resilience_features.py plan --output armada-resilience-plan.md
 ```
 
 The registry provides 100 selectable capabilities across governance, identity, endpoint, network, application, cloud, CI/CD, data, recovery, and detection. Use the dashboard's **Resilience planner** action or filter by category with `list --category recovery`.
+
+## Engagement telemetry
+
+Use the dashboard's **Engagement telemetry** action or run `python3 engagement_telemetry.py engagements --out engagement-report` to create local HTML, JSON, and CSV reports. The report tracks delivery, reporting, verification, detection, escalation, containment, stop events, evidence completeness, and control improvements without requiring participant names.

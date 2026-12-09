@@ -36,6 +36,7 @@ def init_case(root, case_id, scenario):
     with (case/'evidence_manifest.csv').open('w',newline='') as f: csv.writer(f).writerow(['evidence_id','description','source','hash','collected_utc','redaction','storage','owner'])
     (case/'notes.md').write_text('# Notes\n\nUse one entry per observation. Separate observation, hypothesis, and confirmed finding. Do not record unnecessary personal data.\n\n')
     (case/'after_action.md').write_text('# After-action review\n\nDetection time:\nContainment time:\nDecision quality:\nUser impact:\nTelemetry gaps:\nControl improvements:\nOwner and due date:\nLessons learned:\n')
+    (case/'metrics.json').write_text(json.dumps({'status':'planned','participants':0,'delivered':0,'opened':0,'reported':0,'verified':0,'escalated':0,'detected':0,'contained':0,'stop_events':0,'false_positives':0,'evidence_items':0,'findings':0,'controls_improved':0},indent=2)+'\n')
     print(f'Created case: {case}')
 
 def add_note(case, text, kind):
