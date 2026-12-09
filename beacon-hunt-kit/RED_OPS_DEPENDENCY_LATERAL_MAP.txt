@@ -1,0 +1,244 @@
+ARMADA AUTOMATED DEPENDENCY AND LATERAL-MOVEMENT MAP
+====================================================
+
+Static evidence source: /home/ubuntu/rh420-vulnerability-static.json
+Mode: offline, read-only, static dependency analysis
+Network requests: none
+JavaScript execution: none
+Access testing: none
+
+PURPOSE
+-------
+This report maps observed browser-to-service dependencies and candidate trust-boundary paths for defensive review. The term lateral route means a possible movement or trust-boundary transition between application surfaces. It does not mean that access, authentication, authorization, or server-to-server reachability was demonstrated.
+
+OBSERVED AUTHORIZED NODES
+=========================
+  api.rh420.xyz [API service]
+  api.runehall.com [API service]
+  api.runehall.kodakgp.com [API service]
+  blog.runehall.com [content service]
+  cdn.runehall.com [CDN/static content]
+  rh420.xyz [browser application]
+  runehall.com [web application]
+  runehall.kodakgp.com [web application]
+  ws.rh420.xyz [real-time service]
+
+OBSERVED DEPENDENCY EDGES
+==========================
+  rh420.xyz -> api-iam.intercom.io [external dependency reference]
+  rh420.xyz -> api.klipy.com [external dependency reference]
+  rh420.xyz -> api.rh420.xyz [public bundle URL]
+  rh420.xyz -> blog.runehall.com [public bundle URL]
+  rh420.xyz -> cdn.jsdelivr.net [external dependency reference]
+  rh420.xyz -> cdn.runehall.com [public bundle URL]
+  rh420.xyz -> cli.vuejs.org [external dependency reference]
+  rh420.xyz -> developer.mozilla.org [external dependency reference]
+  rh420.xyz -> devtools.vuejs.org [external dependency reference]
+  rh420.xyz -> discord.gg [external dependency reference]
+  rh420.xyz -> github.com [external dependency reference]
+  rh420.xyz -> gravatar.com [external dependency reference]
+  rh420.xyz -> gsap.com [external dependency reference]
+  rh420.xyz -> js.pusher.com [external dependency reference]
+  rh420.xyz -> link.vuejs.org [external dependency reference]
+  rh420.xyz -> lodash.com [external dependency reference]
+  rh420.xyz -> mathiasbynens.be [external dependency reference]
+  rh420.xyz -> npms.io [external dependency reference]
+  rh420.xyz -> oldschool.runescape.wiki [external dependency reference]
+  rh420.xyz -> openexchangerates.github.io [external dependency reference]
+  rh420.xyz -> openjsf.org [external dependency reference]
+  rh420.xyz -> pinia.vuejs.org [external dependency reference]
+  rh420.xyz -> pusher.com [external dependency reference]
+  rh420.xyz -> quickchart.io [external dependency reference]
+  rh420.xyz -> router.vuejs.org [external dependency reference]
+  rh420.xyz -> runefair.com [external dependency reference]
+  rh420.xyz -> runehall.com [public bundle URL]
+  rh420.xyz -> socket.io [external dependency reference]
+  rh420.xyz -> stage.sportbook.work [external dependency reference]
+  rh420.xyz -> t.me [external dependency reference]
+  rh420.xyz -> twitter.com [external dependency reference]
+  rh420.xyz -> underscorejs.org [external dependency reference]
+  rh420.xyz -> widget.intercom.io [external dependency reference]
+  rh420.xyz -> ws.rh420.xyz [public bundle URL]
+  rh420.xyz -> www.instagram.com [external dependency reference]
+  rh420.xyz -> www.w3.org [external dependency reference]
+  rh420.xyz -> www.youtube.com [external dependency reference]
+  rh420.xyz -> x.com [external dependency reference]
+
+INFERRED SAME-FAMILY TRUST BOUNDARIES
+====================================
+  browser -> runehall.kodakgp.com -> api.runehall.kodakgp.com
+    Basis: matching Cloudflare edge group plus separate web and API roles.
+    Validation: synthetic web/API session, CORS, cookie scope, Origin handling, and cache separation.
+    Confidence: medium.
+
+  browser -> runehall.com -> api.runehall.com
+    Basis: shared edge group, shared wildcard certificate, and web/API naming.
+    Validation: approved monitoring path and origin policy review because root requests were challenge-blocked.
+    Confidence: medium.
+
+  browser -> rh420.xyz -> api.rh420.xyz
+    Basis: literal public bundle reference and same certificate family.
+    Validation: synthetic identity, API authorization matrix, CORS, cookie scope, and cache behavior.
+    Confidence: high for browser dependency; low for authorization outcome.
+
+  browser -> rh420.xyz -> ws.rh420.xyz
+    Basis: literal public bundle references to chest-battles, crash, and slide channels.
+    Validation: approved disposable channel, handshake origin, channel authorization, message authorization, and revocation.
+    Confidence: high for client reference; low for runtime reachability because the root returned 502 and no handshake was performed.
+
+DEFENSIVE LATERAL-ROUTE CANDIDATES
+==================================
+  L1: browser -> rh420.xyz -> api.rh420.xyz -> account/balance/reward routes
+    Control focus: Client-to-API trust boundary. Review server-side object and tenant authorization, session behavior, CORS, cache separation, and rate limits.
+    Evidence: Observed client dependency; route access not tested.
+
+  L2: browser -> rh420.xyz -> ws.rh420.xyz -> real-time channels
+    Control focus: Browser-to-real-time trust boundary. Review origin checks, channel membership, publish permissions, replay handling, logout revocation, and connection limits.
+    Evidence: Observed client dependency; no WebSocket handshake performed.
+
+  L3: browser -> rh420.xyz -> runehall.com / blog.runehall.com / cdn.runehall.com
+    Control focus: Cross-domain content and asset boundary. Review CSP, CORS, asset integrity, cookie scope, content ownership, and deployment drift.
+    Evidence: Observed public references; root responses for the runehall group were Cloudflare challenges.
+
+  L4: browser -> runehall.kodakgp.com -> api.runehall.kodakgp.com
+    Control focus: Web-to-API boundary with anonymous session creation observed on the API root. Review whether session creation is required, whether it can affect cache keys, and whether cookies or tokens cross hosts.
+    Evidence: Inferred web/API pairing; no authenticated request performed.
+
+  L5: browser -> rh420.xyz -> stage.sportbook.work
+    Control focus: External staging dependency. Review whether production bundles can send production cookies, tokens, personal data, or privileged requests to the staging host.
+    Evidence: Static reference only; host was not actively tested and separate authorization was not confirmed.
+
+  L6: browser -> rh420.xyz -> runefair.com
+    Control focus: External verification or game dependency. Review token and data handoff, redirect behavior, and production/staging separation with the owner.
+    Evidence: Static reference only; host was not actively tested and separate authorization was not confirmed.
+
+ROUTE-LIKE CAPABILITY GROUPS
+============================
+  administrative:
+    /admin/site-status
+  casino-and-games:
+    /api/casino/chests
+    /api/casino/chests-battles/
+    /api/casino/chests-game
+    /api/casino/flower-poker
+    /api/casino/flower-poker/${D}
+    /api/casino/flower-poker/${this.game.id}
+    /api/casino/live-slots/${D}
+    /api/casino/session
+    /api/freespins
+    /api/freespins/${D}
+  claims-and-rewards:
+    /api/rewards/vip-chest-game
+    /api/rewards/vip-chest-keys
+    /api/rewards/vip-chest-keys?type=cases
+    /api/streamer-refill/claim
+    /api/v1/advent/calendars
+    /api/v1/advent/calendars/${D}
+    /api/v1/advent/calendars/${D}/days/${ie}
+    /api/v1/advent/calendars/${D}/days/${ie}/rewards/${ke}/claim
+    /api/v1/advent/calendars/${D}/history
+  financial-or-balance:
+    /api/balance
+    /api/swap/balance
+  identity:
+    /api/broadcasting/auth
+    /api/chest/user/favourites
+    /api/chest/user/favourites/${D}
+    /login-register
+    /user/email-verified
+  other client route:
+    /api-iam.intercom.io
+    /api.klipy.com/api/v1
+    /api.rh420.xyz
+    /api.rh420.xyz/nova/resources/users/
+    /api/challenge
+    /api/challenge/${D}
+    /api/challenge/settings
+    /api/challenge?only=active
+    /ws.rh420.xyz/chest-battles
+    /ws.rh420.xyz/crash
+    /ws.rh420.xyz/slide
+  provider-and-catalog:
+    /api/provider-games/original
+    /api/provider/game/favourites
+    /api/provider/game/favourites/${D}
+    /api/provider/games
+    /api/provider/games/${D}
+    /api/providers
+  streaming:
+    /api/stream
+    /api/stream/end
+    /api/stream/start
+  tournaments:
+    /api/tournaments
+    /api/tournaments/${D}
+    /api/tournaments/${D}/winners
+
+EXTERNAL DEPENDENCY HOSTS
+=========================
+  api-iam.intercom.io [not tested; authorization not confirmed]
+  api.klipy.com [not tested; authorization not confirmed]
+  cdn.jsdelivr.net [not tested; authorization not confirmed]
+  cli.vuejs.org [not tested; authorization not confirmed]
+  developer.mozilla.org [not tested; authorization not confirmed]
+  devtools.vuejs.org [not tested; authorization not confirmed]
+  discord.gg [not tested; authorization not confirmed]
+  github.com [not tested; authorization not confirmed]
+  gravatar.com [not tested; authorization not confirmed]
+  gsap.com [not tested; authorization not confirmed]
+  js.pusher.com [not tested; authorization not confirmed]
+  link.vuejs.org [not tested; authorization not confirmed]
+  lodash.com [not tested; authorization not confirmed]
+  mathiasbynens.be [not tested; authorization not confirmed]
+  npms.io [not tested; authorization not confirmed]
+  oldschool.runescape.wiki [not tested; authorization not confirmed]
+  openexchangerates.github.io [not tested; authorization not confirmed]
+  openjsf.org [not tested; authorization not confirmed]
+  pinia.vuejs.org [not tested; authorization not confirmed]
+  pusher.com [not tested; authorization not confirmed]
+  quickchart.io [not tested; authorization not confirmed]
+  router.vuejs.org [not tested; authorization not confirmed]
+  runefair.com [not tested; authorization not confirmed]
+  socket.io [not tested; authorization not confirmed]
+  stage.sportbook.work [not tested; authorization not confirmed]
+  t.me [not tested; authorization not confirmed]
+  twitter.com [not tested; authorization not confirmed]
+  underscorejs.org [not tested; authorization not confirmed]
+  widget.intercom.io [not tested; authorization not confirmed]
+  www.instagram.com [not tested; authorization not confirmed]
+  www.w3.org [not tested; authorization not confirmed]
+  www.youtube.com [not tested; authorization not confirmed]
+  x.com [not tested; authorization not confirmed]
+
+EDGE CORRELATION THAT IS NOT A LATERAL ROUTE
+==============================================
+  Shared Cloudflare IP addresses group public edge infrastructure.
+  Shared edge addresses do not establish origin reachability or server-to-server movement.
+  Shared or wildcard certificates identify public TLS coverage, not application permissions.
+  The observed ws.rh420.xyz 502 is an availability or routing observation, not an access path.
+
+AUTOMATED DEFENSIVE CHECKS
+===========================
+  Alert when a production bundle introduces a new API, WebSocket, staging, or vendor hostname.
+  Alert when a cross-origin dependency changes certificate family or DNS edge group.
+  Alert when production cookies or authorization headers target an external or staging host.
+  Alert when API responses vary by Origin without a documented cache key.
+  Alert on anonymous session creation from health routes.
+  Alert on denied object access across identities or tenants.
+  Alert on WebSocket channel-denial, replay, publish, and reconnect anomalies.
+  Alert when security headers, robots ownership, or security.txt behavior changes.
+
+SAFE VALIDATION ORDER
+====================
+  1. Confirm written ownership and environment classification for every node.
+  2. Review build manifests and browser network policy without sending test payloads.
+  3. Use disposable identities and tenants in staging for API authorization tests.
+  4. Use a disposable WebSocket channel for handshake and message authorization tests.
+  5. Verify cookies, CORS, token audience, cache separation, and redirect boundaries.
+  6. Stop on real data, persistent production state, unauthorized hosts, rate-limit impact, or owner instruction.
+
+RESULT
+======
+The strongest observed dependency paths are the browser-to-api.rh420.xyz path and the browser-to-ws.rh420.xyz path. The strongest inferred trust boundary is the runehall.kodakgp.com web/API pair because the API root creates anonymous session state. The external stage.sportbook.work and runefair.com paths require separate ownership and authorization review before any active validation.
+
+END OF AUTOMATED MAP

@@ -34,5 +34,6 @@ The one-file installer copies the full framework into a user-owned directory and
 - Use [`web_assessment_features.py`](beacon-hunt-kit/web_assessment_features.py) or the GUI's **Web assessment planner** action to plan 100 bounded, authorized web security assessment capabilities. See [`WEB_ASSESSMENT.md`](beacon-hunt-kit/WEB_ASSESSMENT.md).
 - Review the sanitized authorized domain intelligence and red-operations perspective in [`RED_OPS_DOMAIN_FINDINGS.md`](beacon-hunt-kit/RED_OPS_DOMAIN_FINDINGS.md).
 - Read the complete sanitized evidence dossier in [`RED_OPS_DOMAIN_DOSSIER.txt`](beacon-hunt-kit/RED_OPS_DOMAIN_DOSSIER.txt).
+- Generate the offline dependency and trust-boundary map with [`dependency_lateral_map.py`](beacon-hunt-kit/dependency_lateral_map.py); see [`RED_OPS_DEPENDENCY_LATERAL_MAP.txt`](beacon-hunt-kit/RED_OPS_DEPENDENCY_LATERAL_MAP.txt).
 
 The tools do not execute input files or make network connections. Token reports include raw values for the authorized personal-file recovery workflow; keep generated output folders private.

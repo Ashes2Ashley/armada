@@ -55,3 +55,11 @@ Use the dashboard's **Engagement telemetry** action or run `python3 engagement_t
 ## Domain intelligence findings
 
 The concise sanitized authorized red-operations perspective is recorded in [`RED_OPS_DOMAIN_FINDINGS.md`](RED_OPS_DOMAIN_FINDINGS.md). The complete sanitized evidence dossier is recorded in [`RED_OPS_DOMAIN_DOSSIER.txt`](RED_OPS_DOMAIN_DOSSIER.txt). Both documents exclude raw session values, credentials, private keys, and suspected secret-like values.
+
+Generate the dependency and trust-boundary map offline from a static JavaScript evidence report:
+
+```bash
+python3 dependency_lateral_map.py --static-json /path/to/rh420-vulnerability-static.json --out RED_OPS_DEPENDENCY_LATERAL_MAP.txt
+```
+
+The mapper makes no network requests and does not execute JavaScript or test access. See [`RED_OPS_DEPENDENCY_LATERAL_MAP.txt`](RED_OPS_DEPENDENCY_LATERAL_MAP.txt) for the generated route map.
