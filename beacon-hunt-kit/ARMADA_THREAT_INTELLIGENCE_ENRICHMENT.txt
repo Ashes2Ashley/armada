@@ -1,0 +1,912 @@
+ARMADA THREAT-INTELLIGENCE ENRICHMENT
+====================================
+
+Generated: 2026-12-09 (sandbox run)
+Report source: beacon-hunt-kit/ARMADA_MASTER_ANALYSIS_REPORT.txt
+Collection: passive public-source metadata only
+
+EXECUTIVE SUMMARY
+-----------------
+The master report yielded 56 syntactically valid domain indicators and 7 literal IP indicators. Every domain was queried through Google Public DNS JSON DoH for A, AAAA, CNAME, MX, NS, TXT, and CAA metadata; domains and IPs were queried through the public RDAP bootstrap service; certificate-transparency metadata was requested from crt.sh. TXT values were not retained. No login, authenticated request, port scan, exploit, payload, or active third-party service test was performed.
+
+The strongest current correlation is DNS co-location behind Cloudflare edge networks, not origin ownership. Four address families were observed: the rh420 family, the runehall.com family, the kodakgp family, and a runechat/runefair family. Shared Cloudflare addresses are anycast/shared infrastructure and must not be treated as origin attribution.
+
+Evidence handling: CURRENT labels refer to observations already documented in the master report or its nine-host scope. THIRD-PARTY labels are references only and remain outside authorization. HISTORICAL/SIBLING and REPORT REFERENCE labels preserve uncertainty rather than converting a mention into current ownership. RDAP and DNS observations are current snapshots and may change.
+
+METHOD AND AUTHORITATIVE REFERENCES
+----------------------------------
+1. ICANN RDAP overview: https://www.icann.org/rdap — RDAP is the standardized replacement for WHOIS and provides current registration data.
+2. ARIN RDAP guidance: https://www.arin.net/resources/registry/whois/rdap/ — RIR registration data, bootstrap/referral behavior, and JSON responses.
+3. Google Public DNS JSON DoH: https://developers.google.com/speed/public-dns/docs/doh/json — record-type queries, DNSSEC AD status, and response interpretation.
+4. Certificate transparency metadata: https://crt.sh/ — queried only for publicly logged certificate names; rate limits/timeouts are recorded as unavailable.
+
+PRIORITY DEFENSIVE FINDINGS
+----------------------------
+P0 — Treat the three authorized Cloudflare edge families as delivery infrastructure, not origins. Validate origin isolation, prevent direct-origin DNS exposure, and monitor for unexpected DNS changes.
+P0 — Review browser-visible references to stage.sportbook.work and runefair.com as third-party dependencies. Confirm ownership, data-processing terms, environment separation, and whether production users can send identifiers or verification values there.
+P1 — Maintain an allowlist of expected A/AAAA sets for authorized hosts and alert on changes, new CNAMEs, MX records, unexpected TXT policy changes, or certificate names outside approved scope.
+P1 — Protect the API and WebSocket trust boundaries identified in the master report with server-side authorization, origin checks, rate limits, structured audit logs, and schema validation.
+P2 — Re-run this passive snapshot on a controlled cadence and compare DNS, RDAP, and CT deltas. Treat absence from CT or an RDAP 404 as an evidence gap, not as proof that a host or certificate does not exist.
+
+CURRENT DNS CLUSTERS
+---------------------
+A set: 104.26.8.187, 104.26.9.187, 172.67.75.219
+  Names: api.runehall.com, blog.runehall.com, cdn.runehall.com, runehall.com
+  Interpretation: shared DNS answer set; ownership/origin attribution unavailable from this data.
+A set: 104.21.20.172, 172.67.193.61
+  Names: api.runehall.kodakgp.com, kodakgp.com, runehall.kodakgp.com
+  Interpretation: shared DNS answer set; ownership/origin attribution unavailable from this data.
+A set: 104.21.41.70, 172.67.189.200
+  Names: api.rh420.xyz, rh420.xyz, ws.rh420.xyz
+  Interpretation: shared DNS answer set; ownership/origin attribution unavailable from this data.
+A set: 188.114.96.6, 188.114.97.6
+  Names: runechat.com, runefair.com
+  Interpretation: shared DNS answer set; ownership/origin attribution unavailable from this data.
+
+IP INDICATORS
+--------------
+2606:4700:20::681a:8bb | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:20::681a:9bb | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:20::ac43:4bdb | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:3030::ac43:c13d | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:3033::6815:2946 | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:3034::ac43:bdc8 | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+2606:4700:3037::6815:14ac | RDAP network=CLOUDFLARENET | handle=NET6-2606-4700-1 | entities=Abuse, Admin, Cloudflare, Inc., NOC | range=2606:4700:: - 2606:4700:ffff:ffff:ffff:ffff:ffff:ffff | confidence=HIGH for allocation, LOW for origin attribution
+
+DOMAIN INDICATORS
+-----------------
+api-iam.intercom.io
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 3.234.130.248, 34.225.225.97, 18.233.210.97, 100.50.18.242, 184.195.211.96, 35.174.251.43, 100.61.43.16, 32.201.139.192
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+api.klipy.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 104.18.9.73, 104.18.8.73
+  AAAA: 2606:4700::6812:949, 2606:4700::6812:849
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+api.rh420.xyz
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 104.21.41.70, 172.67.189.200
+  AAAA: 2a06:98c1:3121::6, 2a06:98c1:3120::6
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+api.runehall.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 172.67.75.219, 104.26.9.187, 104.26.8.187
+  AAAA: 2606:4700:20::ac43:4bdb, 2606:4700:20::681a:9bb, 2606:4700:20::681a:8bb
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 404: Not Found)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+api.runehall.kodakgp.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 172.67.193.61, 104.21.20.172
+  AAAA: 2a06:98c1:3121::6, 2a06:98c1:3120::6
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+blog.runehall.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 104.26.9.187, 104.26.8.187, 172.67.75.219
+  AAAA: 2606:4700:20::681a:9bb, 2606:4700:20::681a:8bb, 2606:4700:20::ac43:4bdb
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+browser-to-api.rh420.xyz
+  Context: REPORT REFERENCE; OWNERSHIP/ROLE NOT ESTABLISHED
+  A: none observed
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+browser-to-ws.rh420.xyz
+  Context: REPORT REFERENCE; OWNERSHIP/ROLE NOT ESTABLISHED
+  A: none observed
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+cdn.jsdelivr.net
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: cdn.jsdelivr.net.cdn.cloudflare.net., 104.16.180.112, 104.16.179.112, a 13 6 300 1796940925 1796760925 34505 cloudflare.net. m1Q4sRzogJBL/Ujiy259EOYJaE84itRR/QNPXJQIX3IMlMzjQ9arHgiAwT6koMrG/n2ffBUfvCbE8DX+w37ngA==
+  AAAA: cdn.jsdelivr.net.cdn.cloudflare.net., 2606:4700::6810:b470, 2606:4700::6810:b370, aaaa 13 6 300 1796940927 1796760927 34505 cloudflare.net. fZBGa5MDk8jUnWiCL437O05uXo1D38d29VmYl2yBOo9ND7l9nuIb3hQ6e6y4FzM/JPW0D0ZYHEW6ij6Hakq5MQ==
+  CNAME: cdn.jsdelivr.net.cdn.cloudflare.net.
+  MX: cdn.jsdelivr.net.cdn.cloudflare.net.
+  NS: cdn.jsdelivr.net.cdn.cloudflare.net.
+  CAA: cdn.jsdelivr.net.cdn.cloudflare.net.
+  TXT: 1 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: 2 unique names from 168 CT rows
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+cdn.runehall.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 172.67.75.219, 104.26.8.187, 104.26.9.187
+  AAAA: 2606:4700:20::681a:9bb, 2606:4700:20::681a:8bb, 2606:4700:20::ac43:4bdb
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+challenges.cloudflare.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 104.18.94.41, 104.18.95.41, a 13 3 300 1796940927 1796760927 34505 challenges.cloudflare.com. DeKqVmwOaNqGJnUtGQmEFD/qqYqXnelFxedPXp6/D9GmV8BuHtlccrkmRlNwEOZUvHVd1yWuHxHkkVkNUoPZIA==
+  AAAA: 2606:4700::6812:5e29, 2606:4700::6812:5f29, aaaa 13 3 300 1796940929 1796760929 34505 challenges.cloudflare.com. cShebAo8BSYWAd+pbZbB/zX6aQDIbUUfFIdKM2nKZOw0jR0322PQKcmKp+54ydyPkiTB8h+1Y+tveLs1D1zKwQ==
+  CNAME: none observed
+  MX: none observed
+  NS: chuck.ns.cloudflare.com., carol.ns.cloudflare.com., ns 13 3 86400 1796940934 1796760934 34505 challenges.cloudflare.com. UQZ/Mp89Ts0pQGxZcwKDqIrHXQ4yOp+xvb+5MkW10UE22ufjiPwWOftZ3g1a3RNlI7OuRMdaReMQ/w+vI/gwYA==
+  CAA: none observed
+  TXT: 3 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+cli.vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940927 1796760927 34505 vuejs.org. KtfERM/iuVcTepwkpCkA4mMYkz5MFflye86sOEeuGard+KRa+m11wKXxOL75YM9p1EU40gzngYFM35uMYUunFg==, 15.197.167.90, 3.33.186.135
+  AAAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940928 1796760928 34505 vuejs.org. HXR2U7RVV95dHU5/oL7J4g4I0GkK4F6Ph/ctmQXiXourjBdSYSgcaQ7NmUi5K0sNzwMpbAcHobEh02Y3LzGPeQ==, 2600:1f18:16e:df01::1f6, 2600:1f18:16e:df01::1f5
+  CNAME: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940930 1796760930 34505 vuejs.org. 9UMSOQK4xGHSfNiumMj67DOj8yu18BJemd6hPcdG/wedOhZ8ruB8+YU9vySoshCt7U3ztyXBXrMK2j50sA0Sag==
+  MX: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940932 1796760932 34505 vuejs.org. nrhheUkpBEfreFJOHMhciUO32GWUQkbU4kh6o22fIT/YPE2NZNImXpmxnWOGPdMQGCvB3utj5QKkOqaVojaaEw==
+  NS: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940934 1796760934 34505 vuejs.org. DakuU7U44Xt4Cs3JzsCH/cO0m3YhMpYfEVzfuVZSIil+i3Adtiu/0y1PWvWpBam3lqXNZVAEQUn2gl1GZn5XwA==
+  CAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940934 1796760934 34505 vuejs.org. DakuU7U44Xt4Cs3JzsCH/cO0m3YhMpYfEVzfuVZSIil+i3Adtiu/0y1PWvWpBam3lqXNZVAEQUn2gl1GZn5XwA==
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+developer.mozilla.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: mozilla.map.fastly.net., 151.101.193.91, 151.101.65.91, 151.101.1.91, 151.101.129.91
+  AAAA: mozilla.map.fastly.net., 2a04:4e42:600::347, 2a04:4e42:400::347, 2a04:4e42:200::347, 2a04:4e42::347
+  CNAME: mozilla.map.fastly.net.
+  MX: mozilla.map.fastly.net.
+  NS: mozilla.map.fastly.net.
+  CAA: mozilla.map.fastly.net.
+  TXT: 1 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+devtools.vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940945 1796760945 34505 vuejs.org. F7ShWd0V6HKRRk70oE/+vxLx+qk2qDfMELu2DTDoMMOWxcaR6cM63jrtf0lKzpMT17a56osEMU2bBRee8NS3Qw==, 15.197.167.90, 3.33.186.135
+  AAAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940948 1796760948 34505 vuejs.org. GVBT9gzXodUmbhe/FPINJA5I2xZyZz1uQktLMBVOEiy10CmSHcdaz4esQe8kcPhcyUdMbF2Jz8o9HPrE4WATJA==, 2406:da11:5dd:d901::1f5
+  CNAME: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940950 1796760950 34505 vuejs.org. r1H80JVoGWijREw3hVy+tW4N0E7OxhoS+jXUgPpTxZcl8BctSfPUknpzYLIGuyt+bllatMq3P9jcn9l5YkAfMw==
+  MX: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940953 1796760953 34505 vuejs.org. bjpl0sEWpwn69oLowXTr+1nKXLNv+fGSxVQEcPkfQLpGLKlchz0ZrVUepqR3DJvEdV5Xc1jzId2gBtNUus2LLQ==
+  NS: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940954 1796760954 34505 vuejs.org. ETqahnrers6WVXpdmSqJNdNSKWduMoT0k2mT032bzkglYd5KxXdjD7HgL5GxZ/FPVjzPrmuzzTqCjI2Yts4gWQ==
+  CAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796940958 1796760958 34505 vuejs.org. dTE0+LKVeJe+agA/mqXIL8vV0CuC4o2E2gcFNvpbSvs8dww9wHYXZ+C4Ab1Wu9suFO7EjSCzAcPnL2uBJ1Qq0Q==
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+discord.gg
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 162.159.136.234, 162.159.134.234, 162.159.133.234, 162.159.130.234, 162.159.135.234
+  AAAA: none observed
+  CNAME: none observed
+  MX: 10 aspmx3.googlemail.com., 5 alt1.aspmx.l.google.com., 1 aspmx.l.google.com., 5 alt2.aspmx.l.google.com., 10 aspmx2.googlemail.com.
+  NS: gabe.ns.cloudflare.com., sima.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 4 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: 4924 unique names from 4999 CT rows
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+favicon.ico
+  Context: REPORT REFERENCE; OWNERSHIP/ROLE NOT ESTABLISHED
+  A: none observed
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 502: Bad Gateway)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+fonts.googleapis.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 142.251.37.138
+  AAAA: 2a00:1450:4019:817::200a
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+fonts.gstatic.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 172.217.30.163
+  AAAA: 2a00:1450:4019:817::2003
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+github.com
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 20.87.245.0
+  AAAA: none observed
+  CNAME: none observed
+  MX: 0 github-com.mail.protection.outlook.com.
+  NS: dns4.p08.nsone.net., ns-1707.awsdns-21.co.uk., ns-421.awsdns-52.com., ns-1283.awsdns-32.org., dns1.p08.nsone.net., ns-520.awsdns-01.net., dns2.p08.nsone.net., dns3.p08.nsone.net.
+  CAA: 0 issue "letsencrypt.org", 0 issuewild "sectigo.com", 0 issuewild "letsencrypt.org", 0 issue "sectigo.com", 0 issuewild "digicert.com", 0 issue "globalsign.com", 0 issue "digicert.com"
+  TXT: 24 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=1264983250_DOMAIN_COM-VRSN; entities=MarkMonitor Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+gravatar.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 192.0.80.240, 192.0.80.239, 192.0.80.242, 192.0.80.241
+  AAAA: none observed
+  CNAME: none observed
+  MX: 10 mx1.dfw.automattic.com., 10 mx2.ams.automattic.com.
+  NS: ns1.automattic.com., ns3.automattic.com., ns2.automattic.com.
+  CAA: 0 issue "letsencrypt.org;validationmethods=dns-01;accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/36334489"
+  TXT: 4 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=124897858_DOMAIN_COM-VRSN; entities=MarkMonitor Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+gsap.com
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 104.18.29.16, 104.18.28.16
+  AAAA: 2606:4700::6812:1d10, 2606:4700::6812:1c10
+  CNAME: none observed
+  MX: 10 _dc-mx.5f852468c1f6.gsap.com.
+  NS: jerome.ns.cloudflare.com., heidi.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 7 record(s); policy markers only: google-site-verification, v=dkim1, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=70198051_DOMAIN_COM-VRSN; entities=MarkMonitor Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+js.pusher.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: d3dy5gmtp8yhk7.cloudfront.net., 3.175.180.54
+  AAAA: d3dy5gmtp8yhk7.cloudfront.net.
+  CNAME: d3dy5gmtp8yhk7.cloudfront.net.
+  MX: d3dy5gmtp8yhk7.cloudfront.net.
+  NS: d3dy5gmtp8yhk7.cloudfront.net., ns-182.awsdns-22.com., ns-1584.awsdns-06.co.uk., ns-790.awsdns-34.net., ns-1521.awsdns-62.org.
+  CAA: d3dy5gmtp8yhk7.cloudfront.net.
+  TXT: 1 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+kodakgp.com
+  Context: HISTORICAL OR SIBLING-PROPERTY REFERENCE
+  A: 172.67.193.61, 104.21.20.172
+  AAAA: 2606:4700:3030::ac43:c13d, 2606:4700:3037::6815:14ac
+  CNAME: none observed
+  MX: 10 mx1.privateemail.com., 10 mx2.privateemail.com.
+  NS: zeus.ns.cloudflare.com., rosalyn.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 2 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=3141088260_DOMAIN_COM-VRSN; entities=NameCheap, Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+link.vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941001 1796761001 34505 vuejs.org. tElQl70j9wjQEIXt/V4P+8ijkFKExvd/PlFAEZ0vQtMV4alIrc0Fx2QTBFS2MrW/eUHJvQk8LT8UjCuu7lbZ/A==, 15.197.167.90, 3.33.186.135
+  AAAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941003 1796761003 34505 vuejs.org. MIrUpqp0cimibIlWPGh1Ss7qeVjSgnu6qrc5s3TjijUph4pWQS2xBl2ezu0og0/wJH3aolfUzm1UhonbFry6Dg==, 2406:da11:5dd:d901::1f5
+  CNAME: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941005 1796761005 34505 vuejs.org. ZQ6VFUhPkj2BdNRdlPv18MzFR7jG3C+9+1G7P9vsuNxzYGtRxBV3aPG1rlrhpx+D/tA07dX4cANSSyYImrlrog==
+  MX: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941006 1796761006 34505 vuejs.org. 9Zxu7VqynppfcBtP1HStva374lb4bnQ/AopZSuQwGkNSVKtd/8qZw0dk0eoKxBUN5ISTV2UJJvkFhiBrqcBIVw==
+  NS: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941008 1796761008 34505 vuejs.org. midJdVJQhDrojaD27DlYTCFFPNSU2FNgo3QPbg14a+mXjGkT7sTdfHQcjWJ+5ZBx7pW9NU94oe2Y6PM3Gf/GsA==
+  CAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941013 1796761013 34505 vuejs.org. sXNlTQZSDjuVbdIJVa0+qiq0Godw9BarHePAUvAZDf5Y70Gt5Tope2yool5L5xrKbjLC1LdZbMq1+N3t5nVWoA==
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+lodash.com
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 35.157.26.135, 63.176.8.218
+  AAAA: none observed
+  CNAME: none observed
+  MX: 10 mxb.mailgun.org., 10 mxa.mailgun.org.
+  NS: dns3.p04.nsone.net., dns1.p04.nsone.net., dns4.p04.nsone.net., dns2.p04.nsone.net.
+  CAA: none observed
+  TXT: 2 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=1718590288_DOMAIN_COM-VRSN; entities=NameCheap, Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+mathiasbynens.be
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 83.137.145.144
+  AAAA: 2a01:1b0:7999:402::144
+  CNAME: none observed
+  MX: 30 aspmx4.googlemail.com., 20 alt2.aspmx.l.google.com., 10 aspmx.l.google.com., 30 aspmx3.googlemail.com., 30 aspmx5.googlemail.com., 30 aspmx2.googlemail.com.
+  NS: ns2.exsilia.net., ns1.exsilia.net.
+  CAA: none observed
+  TXT: 1 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+npms.io
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 104.21.49.221, 172.67.152.251
+  AAAA: 2606:4700:3031::ac43:98fb, 2606:4700:3033::6815:31dd
+  CNAME: none observed
+  MX: 20 eforward5.registrar-servers.com., 10 eforward1.registrar-servers.com., 15 eforward4.registrar-servers.com., 10 eforward3.registrar-servers.com., 10 eforward2.registrar-servers.com.
+  NS: jake.ns.cloudflare.com., brianna.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 1 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+oldschool.runescape.wiki
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 104.20.39.105, 172.66.165.40, a 13 3 300 1796941029 1796761029 34505 runescape.wiki. fKforljAy4EPO14KNUViBB5JeEErSUHlpLDdadV7RIUeihLXhklpTvOUYhePYEJg++k/NrmtUhqYZFa5ZeSSsg==
+  AAAA: 2606:4700:10::ac42:a528, 2606:4700:10::6814:2769, aaaa 13 3 300 1796941031 1796761031 34505 runescape.wiki. Vy6ITiCHcWh6L/kqsP0rjRW+UwsBhoVmXmE+5M0K1EYFWT9wbIW2Bono9vOGp9nEig61LVlLckcP0qPx2T6CKw==
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 404: )
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+openexchangerates.github.io
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 185.199.109.153, 185.199.110.153, 185.199.108.153, 185.199.111.153
+  AAAA: 2606:50c0:8003::153, 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: 0 issue "sectigo.com", 0 issuewild "letsencrypt.org", 0 issue "letsencrypt.org", 0 issuewild "sectigo.com", 0 issuewild "digicert.com", 0 issue "digicert.com"
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+openjsf.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 76.76.21.21
+  AAAA: none observed
+  CNAME: none observed
+  MX: 10 mx1.forwardemail.net., 10 mx2.forwardemail.net.
+  NS: ns1.dnsimple-edge.com., ns3.dnsimple-edge.io., ns2.dnsimple-edge.net., ns4.dnsimple-edge.org.
+  CAA: none observed
+  TXT: 2 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: entities=1API GmbH
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+pinia.vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941036 1796761036 34505 vuejs.org. 7JaXoZir7u2r/JMy0PwBklHkNAI5dgfV8AsyKSMphVlxcnD+Tla5fX4JlTNXHr5RQsrCojaiNKOsxwsHOZNx3w==, 3.33.186.135, 15.197.167.90
+  AAAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941038 1796761038 34505 vuejs.org. x2DNtE09qtyQPvu45S52XtRGz5hRsmyur7mKnz6a4z78i3TENYiOChbbXnItefhFw6kwBTRMz1XHLjmINj6vDw==, 2406:da11:5dd:d901::1f5
+  CNAME: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941040 1796761040 34505 vuejs.org. esY+S3dEe5K2aPLmE6a44GMw9JM3t5z2kxLl4uUwCCEo789z6a67MJ0BQlBPvsmPNyw2KjHeEVEz60v1FJ8hfg==
+  MX: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941043 1796761043 34505 vuejs.org. 84h/Z1Nn9gM9iDDGyL9NISBu3NGS/1B8GoFe2MBIeqPjTRjJdkuu/y/nUEN7IGqtKJjflHEKacWfLuDt42MegQ==
+  NS: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941044 1796761044 34505 vuejs.org. BJyCNd29YytO0eOlhz2XE4gRuHRkdOQH6G2ooColYMlqciGDjLh5pM5nxqJBDQYaJ1PN2/tGzVBbjGO4GPDwVg==
+  CAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941048 1796761048 34505 vuejs.org. jh+f52GlBawvbKOZ18FeTeg41H4sPM8DmJ3THIDpWJw+iMJjzvO9HPSY8ZBUHjVfdspIVnVibvNuk5NGzm14iQ==
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+pusher.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 3.175.179.41, 3.175.179.37, 3.175.179.72, 3.175.179.26
+  AAAA: none observed
+  CNAME: none observed
+  MX: 5 aspmx2.googlemail.com., 1 aspmx.l.google.com., 5 aspmx3.googlemail.com., 3 alt2.aspmx.l.google.com., 3 alt1.aspmx.l.google.com.
+  NS: ns-703.awsdns-23.net., ns-74.awsdns-09.com., ns-1482.awsdns-57.org., ns-1878.awsdns-42.co.uk.
+  CAA: none observed
+  TXT: 10 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=4527660_DOMAIN_COM-VRSN; entities=MarkMonitor Inc.
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+quickchart.io
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 104.26.4.221, 104.26.5.221, 172.67.68.66, a 13 2 300 1796941048 1796761048 34505 quickchart.io. W/wJAloJ2f2rgOSer1tWIY7zxuh3YU9HtIxkDj2lTtN93Lt4x2SoNJgsatAEZ+kLDA5bONKWOzVK//0Oj3AWOQ==
+  AAAA: 2606:4700:20::681a:4dd, 2606:4700:20::ac43:4442, 2606:4700:20::681a:5dd, aaaa 13 2 300 1796941050 1796761050 34505 quickchart.io. NSE69xAqs3/Q66zuFUr4dW3COKUKWmDZGhPJUUlvPR9GWZYvbCXSuF6kha8TN+xsxG59BHxoJ2zkcCkXqj9jZw==
+  CNAME: none observed
+  MX: 20 mx2.improvmx.com., 19 mx1.improvmx.com., mx 13 2 300 1796941054 1796761054 34505 quickchart.io. y+9wLM/+RWzf9UojaafEocwiR7DWUmYFLyo294H4i2vC2/jah8B/X9yo9BjkaakDW7CjKot2zqomrWUGsW+Nsw==
+  NS: lily.ns.cloudflare.com., hank.ns.cloudflare.com., ns 13 2 86400 1796941057 1796761057 34505 quickchart.io. QDUZ0g5+f+i1oaWmmGhDIQ/Vwbk41kJ7G7r1S1wzVuWlofG2afsUJLe4OC+tpyb06HCgLEAaMKrQ/OWAkUh4mg==
+  CAA: none observed
+  TXT: 4 record(s); policy markers only: v=spf1, google-site-verification
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+rh420.gg
+  Context: HISTORICAL OR SIBLING-PROPERTY REFERENCE
+  A: none observed
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+rh420.xyz
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 172.67.189.200, 104.21.41.70
+  AAAA: 2606:4700:3034::ac43:bdc8, 2606:4700:3033::6815:2946
+  CNAME: none observed
+  MX: none observed
+  NS: josephine.ns.cloudflare.com., noel.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: handle=D369701358-CNIC; entities=NameCheap, Inc.
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+router.vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941062 1796761062 34505 vuejs.org. py5fr+sTqH/4pdp2ReundB5ecxNLZrNouiuqBoJDUIf/EnPqUpCRaMx+iP636YSrrUDsHeu1EEwxCOCx59pLMA==, 3.33.186.135, 15.197.167.90
+  AAAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941065 1796761065 34505 vuejs.org. +96bbb//7e+mcfOPGkQ7NYA7vsFKHTYYbED/MXvEo+b9Yqm2f/xLDoia7p1ikNbPjgCGl5EI3sOTJNizo8QngQ==, 2406:da11:5dd:d901::1f5
+  CNAME: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941068 1796761068 34505 vuejs.org. x2tmLes95l43UEKxJBxWFXfnbuuGCMVNcimLXxyyMVdX5fPJauBzT8Lr+2GjmEK+tjlw+IldirhdZpcFHjH2nQ==
+  MX: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941070 1796761070 34505 vuejs.org. C704vgm8/POY4+5zzPa3EtvSVjUw30Rmml2bVPYit5dg9kT5bd0VyyXHlr0GjWQFwp7iS/r8MZ6VoVGyQQz+Vg==
+  NS: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941062 1796761062 34505 vuejs.org. py5fr+sTqH/4pdp2ReundB5ecxNLZrNouiuqBoJDUIf/EnPqUpCRaMx+iP636YSrrUDsHeu1EEwxCOCx59pLMA==
+  CAA: vuejs.netlifyglobalcdn.com., cname 13 3 300 1796941078 1796761078 34505 vuejs.org. +NJNtiqLjL6vtWz0tvQmV4gwXQfe/TEA5vvDwxVDtBpleKC/IWw+70qJTjgH9obd4okV6kdFwUYkeAm4KBE0KQ==
+  TXT: 2 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+runechat.com
+  Context: HISTORICAL OR SIBLING-PROPERTY REFERENCE
+  A: 188.114.97.6, 188.114.96.6
+  AAAA: 2606:4700:3037::6815:51ea, 2606:4700:3033::ac43:a5c6
+  CNAME: none observed
+  MX: 0 smtp.secureserver.net., 10 mailstore1.secureserver.net.
+  NS: alexis.ns.cloudflare.com., sofia.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 3 record(s); policy markers only: google-site-verification
+  DNSSEC AD snapshot: False
+  RDAP: handle=1845587679_DOMAIN_COM-VRSN; entities=NameSilo, LLC
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+runefair.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 188.114.96.6, 188.114.97.6
+  AAAA: 2a06:98c1:3121::6, 2a06:98c1:3120::6
+  CNAME: none observed
+  MX: none observed
+  NS: frida.ns.cloudflare.com., dylan.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 1 record(s); policy markers only: google-site-verification
+  DNSSEC AD snapshot: False
+  RDAP: handle=2736812752_DOMAIN_COM-VRSN; entities=Cloudflare, Inc.
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+runehall.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 104.26.8.187, 104.26.9.187, 172.67.75.219
+  AAAA: 2606:4700:20::681a:9bb, 2606:4700:20::ac43:4bdb, 2606:4700:20::681a:8bb
+  CNAME: none observed
+  MX: 50 mx3.zoho.com., 20 mx2.zoho.com., 10 mx.zoho.com.
+  NS: josephine.ns.cloudflare.com., noel.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 3 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=2673410113_DOMAIN_COM-VRSN; entities=Internet Domain Service BS Corp
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+runehall.kodakgp.com
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 172.67.193.61, 104.21.20.172
+  AAAA: 2606:4700:3030::ac43:c13d, 2606:4700:3037::6815:14ac
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+safari-pinned-tab.svg
+  Context: REPORT REFERENCE; OWNERSHIP/ROLE NOT ESTABLISHED
+  A: none observed
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: True
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+socket.io
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 76.76.21.123, 76.76.21.98
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: ns1.automattic.com., ns3.automattic.com., ns2.automattic.com., ns4.automattic.com.
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+stage.sportbook.work
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 104.26.4.44, 172.67.70.120, 104.26.5.44
+  AAAA: 2606:4700:20::ac43:4678, 2606:4700:20::681a:52c, 2606:4700:20::681a:42c
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: )
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+t.me
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 149.154.167.99
+  AAAA: 2001:67c:4e8:f004::9
+  CNAME: none observed
+  MX: none observed
+  NS: ns-cloud-b1.googledomains.com., ns-cloud-b4.googledomains.com., ns-cloud-b3.googledomains.com., ns-cloud-b2.googledomains.com.
+  CAA: none observed
+  TXT: 1 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+twitter.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 172.66.0.227
+  AAAA: none observed
+  CNAME: none observed
+  MX: 5 alt2.aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 10 alt4.aspmx.l.google.com., 10 alt3.aspmx.l.google.com., 1 aspmx.l.google.com.
+  NS: c.r06.twtrdns.net., b.r06.twtrdns.net., b.u06.twtrdns.net., d.u06.twtrdns.net., a.u06.twtrdns.net., a.r06.twtrdns.net., d.r06.twtrdns.net., c.u06.twtrdns.net.
+  CAA: none observed
+  TXT: 24 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=18195971_DOMAIN_COM-VRSN; entities=CSC Corporate Domains, Inc.
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+underscorejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 172.67.134.18, 104.21.25.112
+  AAAA: 2606:4700:3037::6815:1970, 2606:4700:3035::ac43:8612
+  CNAME: none observed
+  MX: none observed
+  NS: logan.ns.cloudflare.com., robin.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: entities=Cloudflare, Inc.
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+unpkg.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 104.18.0.22, 104.18.1.22
+  AAAA: 2606:4700::6812:16, 2606:4700::6812:116
+  CNAME: none observed
+  MX: 1 smtp.google.com.
+  NS: alexia.ns.cloudflare.com., weston.ns.cloudflare.com.
+  CAA: none observed
+  TXT: 4 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=1992006540_DOMAIN_COM-VRSN; entities=Cloudflare, Inc.
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+vuejs.org
+  Context: LIBRARY, DOCUMENTATION, OR CODE-HOST REFERENCE
+  A: 15.197.167.90, 3.33.186.135, a 13 2 225 1796941122 1796761122 34505 vuejs.org. Fb0lHvY6C6uB+0bLysGAcgOSDOsjcKWb0iGmqrCS7yyRpTb2HZR1yCSTJ1/3JILOCkeQSQKgR7xPIIsSPkfnRQ==
+  AAAA: 2a05:d014:58f:6200::1f6, 2a05:d014:58f:6200::1f5, aaaa 13 2 20 1796941124 1796761124 34505 vuejs.org. URW5rfNVJcJh9gtL1bVxubqm1lMbGyuF4XsuLaNwE5HMoBwr67IhfSCwZYuyPIPedU/iN2T/UBovWeBD0n2qjQ==
+  CNAME: none observed
+  MX: 1 aspmx.l.google.com., 10 alt4.aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 5 alt2.aspmx.l.google.com., 10 alt3.aspmx.l.google.com., mx 13 2 3600 1796941128 1796761128 34505 vuejs.org. NMNUvSpCwb+UuWk+4+1q8w7OAYnU5hATMq8booCEauTNvh53DWVWhwdULiTMHrUm5dzrRrc1YU8LJujdOp3DyQ==
+  NS: pat.ns.cloudflare.com., lee.ns.cloudflare.com., ns 13 2 86400 1796941130 1796761130 34505 vuejs.org. J7BJQ/54v1k/DGbiBMiKK+TvyYumlCsoosgw8TwPSMGZL3z+FjqiXngM4Bwj30p/6u1ulmYKymHHRhQnt/Ya8Q==
+  CAA: none observed
+  TXT: 4 record(s); policy markers only: google-site-verification
+  DNSSEC AD snapshot: True
+  RDAP: entities=Squarespace Domains II LLC
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+widget.intercom.io
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 3.175.179.51, 3.175.179.79, 3.175.179.129, 3.175.179.78
+  AAAA: none observed
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+ws.rh420.xyz
+  Context: CURRENT / AUTHORIZED OR DIRECTLY REFERENCED SERVICE
+  A: 104.21.41.70, 172.67.189.200
+  AAAA: 2606:4700:3033::6815:2946, 2606:4700:3034::ac43:bdc8
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+www.google.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 142.251.150.119, 142.251.157.119, 142.251.152.119, 142.251.153.119, 142.251.156.119, 142.251.154.119, 142.251.151.119, 142.251.155.119
+  AAAA: 2001:4860:4826:7700::, 2001:4860:4828:7700::, 2001:4860:482d:7700::, 2001:4860:482c:7700::, 2001:4860:4829:7700::, 2001:4860:4827:7700::, 2001:4860:482b:7700::, 2001:4860:482a:7700::
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+www.googletagmanager.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 142.251.216.232
+  AAAA: 2a00:1450:4019:812::2008
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+www.instagram.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: z-p42-instagram.c10r.instagram.com., 57.144.138.34
+  AAAA: z-p42-instagram.c10r.instagram.com., 2a03:2880:f345:22:face:b00c:0:4420
+  CNAME: z-p42-instagram.c10r.instagram.com.
+  MX: z-p42-instagram.c10r.instagram.com.
+  NS: z-p42-instagram.c10r.instagram.com.
+  CAA: z-p42-instagram.c10r.instagram.com.
+  TXT: 2 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+www.w3.org
+  Context: REPORT REFERENCE; OWNERSHIP/ROLE NOT ESTABLISHED
+  A: 104.18.23.19, 104.18.22.19
+  AAAA: 2606:4700::6812:1613, 2606:4700::6812:1713
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 1 record(s); policy markers only: v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 400: Bad Request)
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+www.youtube.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 142.251.157.4, 142.251.152.4, 142.251.153.4, 142.251.156.4, 142.251.150.4, 142.251.151.4, 142.251.154.4, 142.251.155.4
+  AAAA: 2001:4860:4827:400::, 2001:4860:482a:400::, 2001:4860:482c:400::, 2001:4860:4829:400::, 2001:4860:482b:400::, 2001:4860:4828:400::, 2001:4860:4826:400::, 2001:4860:482d:400::
+  CNAME: none observed
+  MX: none observed
+  NS: none observed
+  CAA: none observed
+  TXT: 0 record(s); policy markers only: none observed
+  DNSSEC AD snapshot: False
+  RDAP: unavailable (HTTPError: HTTP 404: Not Found)
+  Certificate transparency: unavailable (HTTPError: HTTP Error 429: Too Many Requests)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+x.com
+  Context: THIRD-PARTY REFERENCE ONLY; NO SEPARATE AUTHORIZATION CONFIRMED
+  A: 162.159.140.229
+  AAAA: none observed
+  CNAME: none observed
+  MX: 10 alt3.aspmx.l.google.com., 5 alt2.aspmx.l.google.com., 1 aspmx.l.google.com., 10 alt4.aspmx.l.google.com., 5 alt1.aspmx.l.google.com.
+  NS: b.u10.twtrdns.net., d.r10.twtrdns.net., c.u10.twtrdns.net., d.u10.twtrdns.net., a.r10.twtrdns.net., c.r10.twtrdns.net., b.r10.twtrdns.net., a.u10.twtrdns.net.
+  CAA: none observed
+  TXT: 24 record(s); policy markers only: google-site-verification, v=spf1
+  DNSSEC AD snapshot: False
+  RDAP: handle=1026563_DOMAIN_COM-VRSN; entities=GoDaddy.com, LLC
+  Certificate transparency: unavailable (TimeoutError: The read operation timed out)
+  Confidence: HIGH for returned DNS/RDAP fields; MEDIUM for CT count; LOW for ownership inference when behind shared infrastructure.
+  Defensive action: compare against approved inventory; investigate unexpected record, certificate, or ownership changes.
+
+REPUTATION AND LIMITATIONS
+--------------------------
+No binary malicious/benign reputation verdict is assigned. The collection did not query credentialed commercial feeds, submit indicators to reputation services, or treat CDN/provider presence as malicious. A domain can be legitimate, compromised, parked, or simply referenced by client code; DNS and RDAP alone cannot resolve that question.
+
+Unavailable results were caused by registry/RDAP 404 responses, crt.sh rate limits, gateway errors, or timeouts. These are collection limitations. They do not establish domain inexistence, lack of certificates, or lack of ownership.
+
+DEFENSIVE CORRELATION CHECKLIST
+--------------------------------
+- Correlate DNS deltas with deployment/change tickets and Cloudflare zone ownership.
+- Alert when authorized service names resolve outside the approved provider/address families.
+- Track certificate SAN additions for authorized names and sibling properties; investigate unexpected wildcard scope.
+- Keep third-party references in a separate egress policy and prevent production secrets, session material, private seeds, or user identifiers from entering URLs or unmanaged vendors.
+- Preserve the master report’s PROVEN, CLAIMED, and UNVERIFIED distinctions when merging future enrichment.
+
+END OF REPORT

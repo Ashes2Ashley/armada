@@ -1,0 +1,5266 @@
+{
+  "counts": {
+    "domains": 56,
+    "errors": 0,
+    "ips": 7
+  },
+  "domains": [
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "api-iam.intercom.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "3.234.130.248",
+            "34.225.225.97",
+            "18.233.210.97",
+            "100.50.18.242",
+            "184.195.211.96",
+            "35.174.251.43",
+            "100.61.43.16",
+            "32.201.139.192"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "api-iam.intercom.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "api.klipy.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.18.9.73",
+            "104.18.8.73"
+          ],
+          "AAAA": [
+            "2606:4700::6812:949",
+            "2606:4700::6812:849"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "api.klipy.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "api.rh420.xyz",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.21.41.70",
+            "172.67.189.200"
+          ],
+          "AAAA": [
+            "2a06:98c1:3121::6",
+            "2a06:98c1:3120::6"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "api.rh420.xyz",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "api.runehall.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.75.219",
+            "104.26.9.187",
+            "104.26.8.187"
+          ],
+          "AAAA": [
+            "2606:4700:20::ac43:4bdb",
+            "2606:4700:20::681a:9bb",
+            "2606:4700:20::681a:8bb"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "api.runehall.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "api.runehall.kodakgp.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.193.61",
+            "104.21.20.172"
+          ],
+          "AAAA": [
+            "2a06:98c1:3121::6",
+            "2a06:98c1:3120::6"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "api.runehall.kodakgp.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "blog.runehall.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.26.9.187",
+            "104.26.8.187",
+            "172.67.75.219"
+          ],
+          "AAAA": [
+            "2606:4700:20::681a:9bb",
+            "2606:4700:20::681a:8bb",
+            "2606:4700:20::ac43:4bdb"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "blog.runehall.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "browser-to-api.rh420.xyz",
+        "errors": [],
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 3
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 3
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 3
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 3
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 3
+          }
+        }
+      },
+      "indicator": "browser-to-api.rh420.xyz",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "browser-to-ws.rh420.xyz",
+        "errors": [],
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 3
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 3
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 3
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 3
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 3
+          }
+        }
+      },
+      "indicator": "browser-to-ws.rh420.xyz",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "http": 200,
+        "rows": 168,
+        "unique_name_count": 2,
+        "unique_names": [
+          "cdn.jsdelivr.net",
+          "www.cdn.jsdelivr.net"
+        ],
+        "url": "https://crt.sh/?q=%25.cdn.jsdelivr.net&output=json"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "cdn.jsdelivr.net",
+        "errors": [],
+        "records": {
+          "A": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net.",
+            "104.16.180.112",
+            "104.16.179.112",
+            "a 13 6 300 1796940925 1796760925 34505 cloudflare.net. m1Q4sRzogJBL/Ujiy259EOYJaE84itRR/QNPXJQIX3IMlMzjQ9arHgiAwT6koMrG/n2ffBUfvCbE8DX+w37ngA=="
+          ],
+          "AAAA": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net.",
+            "2606:4700::6810:b470",
+            "2606:4700::6810:b370",
+            "aaaa 13 6 300 1796940927 1796760927 34505 cloudflare.net. fZBGa5MDk8jUnWiCL437O05uXo1D38d29VmYl2yBOo9ND7l9nuIb3hQ6e6y4FzM/JPW0D0ZYHEW6ij6Hakq5MQ=="
+          ],
+          "CAA": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net."
+          ],
+          "CNAME": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net."
+          ],
+          "MX": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net."
+          ],
+          "NS": [
+            "cdn.jsdelivr.net.cdn.cloudflare.net."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "cdn.jsdelivr.net",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "cdn.runehall.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.75.219",
+            "104.26.8.187",
+            "104.26.9.187"
+          ],
+          "AAAA": [
+            "2606:4700:20::681a:9bb",
+            "2606:4700:20::681a:8bb",
+            "2606:4700:20::ac43:4bdb"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "cdn.runehall.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "challenges.cloudflare.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.18.94.41",
+            "104.18.95.41",
+            "a 13 3 300 1796940927 1796760927 34505 challenges.cloudflare.com. DeKqVmwOaNqGJnUtGQmEFD/qqYqXnelFxedPXp6/D9GmV8BuHtlccrkmRlNwEOZUvHVd1yWuHxHkkVkNUoPZIA=="
+          ],
+          "AAAA": [
+            "2606:4700::6812:5e29",
+            "2606:4700::6812:5f29",
+            "aaaa 13 3 300 1796940929 1796760929 34505 challenges.cloudflare.com. cShebAo8BSYWAd+pbZbB/zX6aQDIbUUfFIdKM2nKZOw0jR0322PQKcmKp+54ydyPkiTB8h+1Y+tveLs1D1zKwQ=="
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "chuck.ns.cloudflare.com.",
+            "carol.ns.cloudflare.com.",
+            "ns 13 3 86400 1796940934 1796760934 34505 challenges.cloudflare.com. UQZ/Mp89Ts0pQGxZcwKDqIrHXQ4yOp+xvb+5MkW10UE22ufjiPwWOftZ3g1a3RNlI7OuRMdaReMQ/w+vI/gwYA=="
+          ],
+          "TXT": {
+            "count": 3,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "challenges.cloudflare.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "cli.vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940927 1796760927 34505 vuejs.org. KtfERM/iuVcTepwkpCkA4mMYkz5MFflye86sOEeuGard+KRa+m11wKXxOL75YM9p1EU40gzngYFM35uMYUunFg==",
+            "15.197.167.90",
+            "3.33.186.135"
+          ],
+          "AAAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940928 1796760928 34505 vuejs.org. HXR2U7RVV95dHU5/oL7J4g4I0GkK4F6Ph/ctmQXiXourjBdSYSgcaQ7NmUi5K0sNzwMpbAcHobEh02Y3LzGPeQ==",
+            "2600:1f18:16e:df01::1f6",
+            "2600:1f18:16e:df01::1f5"
+          ],
+          "CAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940934 1796760934 34505 vuejs.org. DakuU7U44Xt4Cs3JzsCH/cO0m3YhMpYfEVzfuVZSIil+i3Adtiu/0y1PWvWpBam3lqXNZVAEQUn2gl1GZn5XwA=="
+          ],
+          "CNAME": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940930 1796760930 34505 vuejs.org. 9UMSOQK4xGHSfNiumMj67DOj8yu18BJemd6hPcdG/wedOhZ8ruB8+YU9vySoshCt7U3ztyXBXrMK2j50sA0Sag=="
+          ],
+          "MX": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940932 1796760932 34505 vuejs.org. nrhheUkpBEfreFJOHMhciUO32GWUQkbU4kh6o22fIT/YPE2NZNImXpmxnWOGPdMQGCvB3utj5QKkOqaVojaaEw=="
+          ],
+          "NS": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940934 1796760934 34505 vuejs.org. DakuU7U44Xt4Cs3JzsCH/cO0m3YhMpYfEVzfuVZSIil+i3Adtiu/0y1PWvWpBam3lqXNZVAEQUn2gl1GZn5XwA=="
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "cli.vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "developer.mozilla.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "mozilla.map.fastly.net.",
+            "151.101.193.91",
+            "151.101.65.91",
+            "151.101.1.91",
+            "151.101.129.91"
+          ],
+          "AAAA": [
+            "mozilla.map.fastly.net.",
+            "2a04:4e42:600::347",
+            "2a04:4e42:400::347",
+            "2a04:4e42:200::347",
+            "2a04:4e42::347"
+          ],
+          "CAA": [
+            "mozilla.map.fastly.net."
+          ],
+          "CNAME": [
+            "mozilla.map.fastly.net."
+          ],
+          "MX": [
+            "mozilla.map.fastly.net."
+          ],
+          "NS": [
+            "mozilla.map.fastly.net."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "developer.mozilla.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "devtools.vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940945 1796760945 34505 vuejs.org. F7ShWd0V6HKRRk70oE/+vxLx+qk2qDfMELu2DTDoMMOWxcaR6cM63jrtf0lKzpMT17a56osEMU2bBRee8NS3Qw==",
+            "15.197.167.90",
+            "3.33.186.135"
+          ],
+          "AAAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940948 1796760948 34505 vuejs.org. GVBT9gzXodUmbhe/FPINJA5I2xZyZz1uQktLMBVOEiy10CmSHcdaz4esQe8kcPhcyUdMbF2Jz8o9HPrE4WATJA==",
+            "2406:da11:5dd:d901::1f5"
+          ],
+          "CAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940958 1796760958 34505 vuejs.org. dTE0+LKVeJe+agA/mqXIL8vV0CuC4o2E2gcFNvpbSvs8dww9wHYXZ+C4Ab1Wu9suFO7EjSCzAcPnL2uBJ1Qq0Q=="
+          ],
+          "CNAME": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940950 1796760950 34505 vuejs.org. r1H80JVoGWijREw3hVy+tW4N0E7OxhoS+jXUgPpTxZcl8BctSfPUknpzYLIGuyt+bllatMq3P9jcn9l5YkAfMw=="
+          ],
+          "MX": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940953 1796760953 34505 vuejs.org. bjpl0sEWpwn69oLowXTr+1nKXLNv+fGSxVQEcPkfQLpGLKlchz0ZrVUepqR3DJvEdV5Xc1jzId2gBtNUus2LLQ=="
+          ],
+          "NS": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796940954 1796760954 34505 vuejs.org. ETqahnrers6WVXpdmSqJNdNSKWduMoT0k2mT032bzkglYd5KxXdjD7HgL5GxZ/FPVjzPrmuzzTqCjI2Yts4gWQ=="
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "devtools.vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "http": 200,
+        "rows": 4999,
+        "unique_name_count": 4924,
+        "unique_names": [
+          "*.discord.gg",
+          "atlanta1052.discord.gg",
+          "atlanta1096.discord.gg",
+          "atlanta118.discord.gg",
+          "atlanta1247.discord.gg",
+          "atlanta1254.discord.gg",
+          "atlanta1358.discord.gg",
+          "atlanta1362.discord.gg",
+          "atlanta1373.discord.gg",
+          "atlanta1431.discord.gg",
+          "atlanta1459.discord.gg",
+          "atlanta1508.discord.gg",
+          "atlanta1512.discord.gg",
+          "atlanta1514.discord.gg",
+          "atlanta1528.discord.gg",
+          "atlanta1575.discord.gg",
+          "atlanta1584.discord.gg",
+          "atlanta1646.discord.gg",
+          "atlanta1673.discord.gg",
+          "atlanta1706.discord.gg",
+          "atlanta172.discord.gg",
+          "atlanta1751.discord.gg",
+          "atlanta177.discord.gg",
+          "atlanta1786.discord.gg",
+          "atlanta1802.discord.gg",
+          "atlanta1817.discord.gg",
+          "atlanta1948.discord.gg",
+          "atlanta1959.discord.gg",
+          "atlanta2069.discord.gg",
+          "atlanta2239.discord.gg",
+          "atlanta2393.discord.gg",
+          "atlanta2421.discord.gg",
+          "atlanta2500.discord.gg",
+          "atlanta2520.discord.gg",
+          "atlanta258.discord.gg",
+          "atlanta2585.discord.gg",
+          "atlanta2606.discord.gg",
+          "atlanta2625.discord.gg",
+          "atlanta2734.discord.gg",
+          "atlanta278.discord.gg",
+          "atlanta2832.discord.gg",
+          "atlanta2833.discord.gg",
+          "atlanta2840.discord.gg",
+          "atlanta2848.discord.gg",
+          "atlanta2888.discord.gg",
+          "atlanta3073.discord.gg",
+          "atlanta3091.discord.gg",
+          "atlanta3114.discord.gg",
+          "atlanta3128.discord.gg",
+          "atlanta3137.discord.gg",
+          "atlanta3175.discord.gg",
+          "atlanta3200.discord.gg",
+          "atlanta329.discord.gg",
+          "atlanta3313.discord.gg",
+          "atlanta3365.discord.gg",
+          "atlanta3372.discord.gg",
+          "atlanta3381.discord.gg",
+          "atlanta3382.discord.gg",
+          "atlanta3549.discord.gg",
+          "atlanta3733.discord.gg",
+          "atlanta3763.discord.gg",
+          "atlanta3818.discord.gg",
+          "atlanta3846.discord.gg",
+          "atlanta3860.discord.gg",
+          "atlanta3873.discord.gg",
+          "atlanta3889.discord.gg",
+          "atlanta3904.discord.gg",
+          "atlanta3987.discord.gg",
+          "atlanta4017.discord.gg",
+          "atlanta4024.discord.gg",
+          "atlanta4070.discord.gg",
+          "atlanta4089.discord.gg",
+          "atlanta4136.discord.gg",
+          "atlanta4262.discord.gg",
+          "atlanta4270.discord.gg",
+          "atlanta430.discord.gg",
+          "atlanta4310.discord.gg",
+          "atlanta4320.discord.gg",
+          "atlanta4325.discord.gg",
+          "atlanta4392.discord.gg",
+          "atlanta4407.discord.gg",
+          "atlanta4417.discord.gg",
+          "atlanta4422.discord.gg",
+          "atlanta4471.discord.gg",
+          "atlanta4526.discord.gg",
+          "atlanta4543.discord.gg",
+          "atlanta4565.discord.gg",
+          "atlanta4571.discord.gg",
+          "atlanta4628.discord.gg",
+          "atlanta4715.discord.gg",
+          "atlanta474.discord.gg",
+          "atlanta4808.discord.gg",
+          "atlanta4826.discord.gg",
+          "atlanta4913.discord.gg",
+          "atlanta4920.discord.gg",
+          "atlanta4936.discord.gg",
+          "atlanta4942.discord.gg",
+          "atlanta5004.discord.gg",
+          "atlanta5121.discord.gg",
+          "atlanta5271.discord.gg",
+          "atlanta5363.discord.gg",
+          "atlanta5431.discord.gg",
+          "atlanta5617.discord.gg",
+          "atlanta5633.discord.gg",
+          "atlanta5661.discord.gg",
+          "atlanta5684.discord.gg",
+          "atlanta5708.discord.gg",
+          "atlanta5761.discord.gg",
+          "atlanta5768.discord.gg",
+          "atlanta5867.discord.gg",
+          "atlanta588.discord.gg",
+          "atlanta5896.discord.gg",
+          "atlanta5939.discord.gg",
+          "atlanta5983.discord.gg",
+          "atlanta5997.discord.gg",
+          "atlanta6046.discord.gg",
+          "atlanta6070.discord.gg",
+          "atlanta6075.discord.gg",
+          "atlanta6095.discord.gg",
+          "atlanta6147.discord.gg",
+          "atlanta6198.discord.gg",
+          "atlanta6199.discord.gg",
+          "atlanta6201.discord.gg",
+          "atlanta6208.discord.gg",
+          "atlanta6380.discord.gg",
+          "atlanta6406.discord.gg",
+          "atlanta6408.discord.gg",
+          "atlanta6481.discord.gg",
+          "atlanta6482.discord.gg",
+          "atlanta6553.discord.gg",
+          "atlanta6582.discord.gg",
+          "atlanta660.discord.gg",
+          "atlanta6657.discord.gg",
+          "atlanta6665.discord.gg",
+          "atlanta6692.discord.gg",
+          "atlanta6748.discord.gg",
+          "atlanta6758.discord.gg",
+          "atlanta6790.discord.gg",
+          "atlanta689.discord.gg",
+          "atlanta7132.discord.gg",
+          "atlanta7192.discord.gg",
+          "atlanta7196.discord.gg",
+          "atlanta7249.discord.gg",
+          "atlanta7282.discord.gg",
+          "atlanta7294.discord.gg",
+          "atlanta7297.discord.gg",
+          "atlanta7301.discord.gg",
+          "atlanta7313.discord.gg",
+          "atlanta7321.discord.gg",
+          "atlanta733.discord.gg",
+          "atlanta7369.discord.gg",
+          "atlanta7377.discord.gg",
+          "atlanta7420.discord.gg",
+          "atlanta7440.discord.gg",
+          "atlanta7480.discord.gg",
+          "atlanta7484.discord.gg",
+          "atlanta7554.discord.gg",
+          "atlanta7620.discord.gg",
+          "atlanta7634.discord.gg",
+          "atlanta7641.discord.gg",
+          "atlanta7669.discord.gg",
+          "atlanta7670.discord.gg",
+          "atlanta7761.discord.gg",
+          "atlanta7762.discord.gg",
+          "atlanta791.discord.gg",
+          "atlanta7947.discord.gg",
+          "atlanta7961.discord.gg",
+          "atlanta7978.discord.gg",
+          "atlanta8045.discord.gg",
+          "atlanta8059.discord.gg",
+          "atlanta8061.discord.gg",
+          "atlanta8097.discord.gg",
+          "atlanta810.discord.gg",
+          "atlanta8123.discord.gg",
+          "atlanta8164.discord.gg",
+          "atlanta8219.discord.gg",
+          "atlanta8297.discord.gg",
+          "atlanta8375.discord.gg",
+          "atlanta8393.discord.gg",
+          "atlanta8477.discord.gg",
+          "atlanta8483.discord.gg",
+          "atlanta8500.discord.gg",
+          "atlanta8510.discord.gg",
+          "atlanta8629.discord.gg",
+          "atlanta8640.discord.gg",
+          "atlanta8696.discord.gg",
+          "atlanta8700.discord.gg",
+          "atlanta8709.discord.gg",
+          "atlanta8711.discord.gg",
+          "atlanta9003.discord.gg",
+          "atlanta9056.discord.gg",
+          "atlanta909.discord.gg",
+          "atlanta915.discord.gg",
+          "atlanta919.discord.gg",
+          "atlanta9251.discord.gg",
+          "atlanta935.discord.gg",
+          "atlanta9375.discord.gg",
+          "atlanta9408.discord.gg",
+          "atlanta9446.discord.gg",
+          "atlanta9486.discord.gg",
+          "atlanta9495.discord.gg",
+          "atlanta9511.discord.gg",
+          "atlanta9635.discord.gg",
+          "atlanta9681.discord.gg",
+          "atlanta9686.discord.gg",
+          "atlanta9727.discord.gg",
+          "atlanta9754.discord.gg",
+          "atlanta9778.discord.gg",
+          "atlanta9792.discord.gg",
+          "atlanta9870.discord.gg",
+          "atlanta9934.discord.gg",
+          "atlanta9961.discord.gg",
+          "brazil10000.discord.gg",
+          "brazil10001.discord.gg",
+          "brazil10002.discord.gg",
+          "brazil10003.discord.gg",
+          "brazil10004.discord.gg",
+          "brazil10005.discord.gg",
+          "brazil104.discord.gg",
+          "brazil1049.discord.gg",
+          "brazil1069.discord.gg",
+          "brazil1093.discord.gg",
+          "brazil1099.discord.gg",
+          "brazil1102.discord.gg",
+          "brazil1165.discord.gg",
+          "brazil1177.discord.gg",
+          "brazil119.discord.gg",
+          "brazil1204.discord.gg",
+          "brazil1228.discord.gg",
+          "brazil1230.discord.gg",
+          "brazil1245.discord.gg",
+          "brazil1256.discord.gg",
+          "brazil134.discord.gg",
+          "brazil1363.discord.gg",
+          "brazil1458.discord.gg",
+          "brazil1539.discord.gg",
+          "brazil1545.discord.gg",
+          "brazil1546.discord.gg",
+          "brazil1573.discord.gg",
+          "brazil1614.discord.gg",
+          "brazil1621.discord.gg",
+          "brazil1628.discord.gg",
+          "brazil1762.discord.gg",
+          "brazil1781.discord.gg",
+          "brazil1835.discord.gg",
+          "brazil1880.discord.gg",
+          "brazil1902.discord.gg",
+          "brazil2054.discord.gg",
+          "brazil2061.discord.gg",
+          "brazil2078.discord.gg",
+          "brazil2123.discord.gg",
+          "brazil2132.discord.gg",
+          "brazil2202.discord.gg",
+          "brazil2211.discord.gg",
+          "brazil222.discord.gg",
+          "brazil2256.discord.gg",
+          "brazil2257.discord.gg",
+          "brazil226.discord.gg",
+          "brazil2270.discord.gg",
+          "brazil2272.discord.gg",
+          "brazil2296.discord.gg",
+          "brazil2298.discord.gg",
+          "brazil2332.discord.gg",
+          "brazil2353.discord.gg",
+          "brazil2393.discord.gg",
+          "brazil2535.discord.gg",
+          "brazil2606.discord.gg",
+          "brazil2610.discord.gg",
+          "brazil2634.discord.gg",
+          "brazil2637.discord.gg",
+          "brazil2659.discord.gg",
+          "brazil2667.discord.gg",
+          "brazil2679.discord.gg",
+          "brazil2767.discord.gg",
+          "brazil2775.discord.gg",
+          "brazil2788.discord.gg",
+          "brazil2803.discord.gg",
+          "brazil2846.discord.gg",
+          "brazil2884.discord.gg",
+          "brazil2923.discord.gg",
+          "brazil2958.discord.gg",
+          "brazil2977.discord.gg",
+          "brazil2984.discord.gg",
+          "brazil3028.discord.gg",
+          "brazil3042.discord.gg",
+          "brazil3050.discord.gg",
+          "brazil3089.discord.gg",
+          "brazil3102.discord.gg",
+          "brazil3118.discord.gg",
+          "brazil3206.discord.gg",
+          "brazil324.discord.gg",
+          "brazil3249.discord.gg",
+          "brazil328.discord.gg",
+          "brazil3282.discord.gg",
+          "brazil3316.discord.gg",
+          "brazil3326.discord.gg",
+          "brazil3338.discord.gg",
+          "brazil3345.discord.gg",
+          "brazil3405.discord.gg",
+          "brazil3422.discord.gg",
+          "brazil3442.discord.gg",
+          "brazil3450.discord.gg",
+          "brazil3453.discord.gg",
+          "brazil3500.discord.gg",
+          "brazil3512.discord.gg",
+          "brazil3564.discord.gg",
+          "brazil3582.discord.gg",
+          "brazil3587.discord.gg",
+          "brazil362.discord.gg",
+          "brazil3652.discord.gg",
+          "brazil3683.discord.gg",
+          "brazil3707.discord.gg",
+          "brazil3731.discord.gg",
+          "brazil3764.discord.gg",
+          "brazil3786.discord.gg",
+          "brazil3812.discord.gg",
+          "brazil3842.discord.gg",
+          "brazil3923.discord.gg",
+          "brazil3948.discord.gg",
+          "brazil4011.discord.gg",
+          "brazil4023.discord.gg",
+          "brazil4061.discord.gg",
+          "brazil4088.discord.gg",
+          "brazil41.discord.gg",
+          "brazil4110.discord.gg",
+          "brazil4145.discord.gg",
+          "brazil4234.discord.gg",
+          "brazil4282.discord.gg",
+          "brazil4320.discord.gg",
+          "brazil4339.discord.gg",
+          "brazil4386.discord.gg",
+          "brazil4454.discord.gg",
+          "brazil4486.discord.gg",
+          "brazil4526.discord.gg",
+          "brazil4548.discord.gg",
+          "brazil4578.discord.gg",
+          "brazil4618.discord.gg",
+          "brazil4635.discord.gg",
+          "brazil4664.discord.gg",
+          "brazil4682.discord.gg",
+          "brazil4693.discord.gg",
+          "brazil4705.discord.gg",
+          "brazil4706.discord.gg",
+          "brazil4716.discord.gg",
+          "brazil4731.discord.gg",
+          "brazil4770.discord.gg",
+          "brazil4777.discord.gg",
+          "brazil4790.discord.gg",
+          "brazil4796.discord.gg",
+          "brazil481.discord.gg",
+          "brazil4822.discord.gg",
+          "brazil4869.discord.gg",
+          "brazil487.discord.gg",
+          "brazil4891.discord.gg",
+          "brazil4918.discord.gg",
+          "brazil4920.discord.gg",
+          "brazil4961.discord.gg",
+          "brazil4962.discord.gg",
+          "brazil4985.discord.gg",
+          "brazil4995.discord.gg",
+          "brazil5008.discord.gg",
+          "brazil5009.discord.gg",
+          "brazil5040.discord.gg",
+          "brazil5041.discord.gg",
+          "brazil5052.discord.gg",
+          "brazil5058.discord.gg",
+          "brazil5065.discord.gg",
+          "brazil5071.discord.gg",
+          "brazil5108.discord.gg",
+          "brazil5146.discord.gg",
+          "brazil515.discord.gg",
+          "brazil5196.discord.gg",
+          "brazil5203.discord.gg",
+          "brazil5231.discord.gg",
+          "brazil5267.discord.gg",
+          "brazil5339.discord.gg",
+          "brazil5383.discord.gg",
+          "brazil5475.discord.gg",
+          "brazil5478.discord.gg",
+          "brazil5494.discord.gg",
+          "brazil5495.discord.gg",
+          "brazil5507.discord.gg",
+          "brazil5539.discord.gg",
+          "brazil5555.discord.gg",
+          "brazil5593.discord.gg",
+          "brazil5615.discord.gg",
+          "brazil5617.discord.gg",
+          "brazil565.discord.gg",
+          "brazil5665.discord.gg",
+          "brazil5776.discord.gg",
+          "brazil5893.discord.gg",
+          "brazil5947.discord.gg",
+          "brazil5949.discord.gg",
+          "brazil5994.discord.gg",
+          "brazil6068.discord.gg",
+          "brazil6089.discord.gg",
+          "brazil6126.discord.gg",
+          "brazil6165.discord.gg",
+          "brazil6178.discord.gg",
+          "brazil6189.discord.gg",
+          "brazil6215.discord.gg",
+          "brazil6275.discord.gg",
+          "brazil6306.discord.gg",
+          "brazil6354.discord.gg",
+          "brazil6405.discord.gg",
+          "brazil6449.discord.gg",
+          "brazil6501.discord.gg",
+          "brazil653.discord.gg",
+          "brazil6561.discord.gg",
+          "brazil6607.discord.gg",
+          "brazil6658.discord.gg",
+          "brazil6677.discord.gg",
+          "brazil6688.discord.gg",
+          "brazil6702.discord.gg",
+          "brazil671.discord.gg",
+          "brazil6745.discord.gg",
+          "brazil6753.discord.gg",
+          "brazil6766.discord.gg",
+          "brazil6780.discord.gg",
+          "brazil679.discord.gg",
+          "brazil6821.discord.gg",
+          "brazil6835.discord.gg",
+          "brazil6845.discord.gg",
+          "brazil6902.discord.gg",
+          "brazil6942.discord.gg",
+          "brazil6948.discord.gg",
+          "brazil6973.discord.gg",
+          "brazil6998.discord.gg",
+          "brazil7033.discord.gg",
+          "brazil707.discord.gg",
+          "brazil7076.discord.gg",
+          "brazil7102.discord.gg",
+          "brazil7126.discord.gg",
+          "brazil7143.discord.gg",
+          "brazil7157.discord.gg",
+          "brazil7182.discord.gg",
+          "brazil7183.discord.gg",
+          "brazil7196.discord.gg",
+          "brazil732.discord.gg",
+          "brazil7351.discord.gg",
+          "brazil7373.discord.gg",
+          "brazil7474.discord.gg",
+          "brazil7507.discord.gg",
+          "brazil7535.discord.gg",
+          "brazil7546.discord.gg",
+          "brazil7610.discord.gg",
+          "brazil7651.discord.gg",
+          "brazil7660.discord.gg",
+          "brazil7690.discord.gg",
+          "brazil7724.discord.gg",
+          "brazil7727.discord.gg",
+          "brazil7775.discord.gg",
+          "brazil7780.discord.gg",
+          "brazil7785.discord.gg",
+          "brazil780.discord.gg",
+          "brazil7852.discord.gg",
+          "brazil786.discord.gg",
+          "brazil7863.discord.gg",
+          "brazil7875.discord.gg",
+          "brazil7901.discord.gg",
+          "brazil7955.discord.gg",
+          "brazil8006.discord.gg",
+          "brazil8050.discord.gg",
+          "brazil8060.discord.gg",
+          "brazil8070.discord.gg",
+          "brazil8110.discord.gg",
+          "brazil816.discord.gg",
+          "brazil8167.discord.gg",
+          "brazil8171.discord.gg",
+          "brazil8222.discord.gg",
+          "brazil824.discord.gg",
+          "brazil8270.discord.gg",
+          "brazil8272.discord.gg",
+          "brazil8273.discord.gg",
+          "brazil8276.discord.gg",
+          "brazil8296.discord.gg",
+          "brazil8343.discord.gg",
+          "brazil8351.discord.gg",
+          "brazil8366.discord.gg",
+          "brazil8381.discord.gg",
+          "brazil8400.discord.gg",
+          "brazil8427.discord.gg",
+          "brazil8459.discord.gg",
+          "brazil8532.discord.gg",
+          "brazil8534.discord.gg",
+          "brazil8560.discord.gg",
+          "brazil8562.discord.gg",
+          "brazil8567.discord.gg",
+          "brazil8609.discord.gg",
+          "brazil8629.discord.gg",
+          "brazil8686.discord.gg",
+          "brazil8692.discord.gg",
+          "brazil8710.discord.gg",
+          "brazil8730.discord.gg",
+          "brazil8766.discord.gg",
+          "brazil883.discord.gg",
+          "brazil8841.discord.gg",
+          "brazil8858.discord.gg",
+          "brazil8869.discord.gg",
+          "brazil8894.discord.gg"
+        ],
+        "url": "https://crt.sh/?q=%25.discord.gg&output=json"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "discord.gg",
+        "errors": [],
+        "records": {
+          "A": [
+            "162.159.136.234",
+            "162.159.134.234",
+            "162.159.133.234",
+            "162.159.130.234",
+            "162.159.135.234"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 aspmx3.googlemail.com.",
+            "5 alt1.aspmx.l.google.com.",
+            "1 aspmx.l.google.com.",
+            "5 alt2.aspmx.l.google.com.",
+            "10 aspmx2.googlemail.com."
+          ],
+          "NS": [
+            "gabe.ns.cloudflare.com.",
+            "sima.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 4,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "discord.gg",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 502: Bad Gateway"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "favicon.ico",
+        "errors": [],
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 3
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 3
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 3
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 3
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 3
+          }
+        }
+      },
+      "indicator": "favicon.ico",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "fonts.googleapis.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "142.251.37.138"
+          ],
+          "AAAA": [
+            "2a00:1450:4019:817::200a"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "fonts.googleapis.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "fonts.gstatic.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.217.30.163"
+          ],
+          "AAAA": [
+            "2a00:1450:4019:817::2003"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "fonts.gstatic.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "github.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "20.87.245.0"
+          ],
+          "AAAA": [],
+          "CAA": [
+            "0 issue \"letsencrypt.org\"",
+            "0 issuewild \"sectigo.com\"",
+            "0 issuewild \"letsencrypt.org\"",
+            "0 issue \"sectigo.com\"",
+            "0 issuewild \"digicert.com\"",
+            "0 issue \"globalsign.com\"",
+            "0 issue \"digicert.com\""
+          ],
+          "CNAME": [],
+          "MX": [
+            "0 github-com.mail.protection.outlook.com."
+          ],
+          "NS": [
+            "dns4.p08.nsone.net.",
+            "ns-1707.awsdns-21.co.uk.",
+            "ns-421.awsdns-52.com.",
+            "ns-1283.awsdns-32.org.",
+            "dns1.p08.nsone.net.",
+            "ns-520.awsdns-01.net.",
+            "dns2.p08.nsone.net.",
+            "dns3.p08.nsone.net."
+          ],
+          "TXT": {
+            "count": 24,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "github.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "MarkMonitor Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2007-10-09T18:20:50Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2028-10-09T18:20:50Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-09-07T09:22:52Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:16:14Z"
+          }
+        ],
+        "handle": "1264983250_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/github.com",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "gravatar.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "192.0.80.240",
+            "192.0.80.239",
+            "192.0.80.242",
+            "192.0.80.241"
+          ],
+          "AAAA": [],
+          "CAA": [
+            "0 issue \"letsencrypt.org;validationmethods=dns-01;accounturi=https://acme-v02.api.letsencrypt.org/acme/acct/36334489\""
+          ],
+          "CNAME": [],
+          "MX": [
+            "10 mx1.dfw.automattic.com.",
+            "10 mx2.ams.automattic.com."
+          ],
+          "NS": [
+            "ns1.automattic.com.",
+            "ns3.automattic.com.",
+            "ns2.automattic.com."
+          ],
+          "TXT": {
+            "count": 4,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "gravatar.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "MarkMonitor Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2004-07-15T20:57:48Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-07-15T20:57:48Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2025-06-13T09:59:00Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:16:14Z"
+          }
+        ],
+        "handle": "124897858_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/gravatar.com",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "gsap.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.18.29.16",
+            "104.18.28.16"
+          ],
+          "AAAA": [
+            "2606:4700::6812:1d10",
+            "2606:4700::6812:1c10"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 _dc-mx.5f852468c1f6.gsap.com."
+          ],
+          "NS": [
+            "jerome.ns.cloudflare.com.",
+            "heidi.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 7,
+            "policy_markers": [
+              "google-site-verification",
+              "v=dkim1",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "gsap.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "MarkMonitor Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2001-05-02T07:01:46Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-08-21T08:29:25Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2025-07-31T21:18:35Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:16:29Z"
+          }
+        ],
+        "handle": "70198051_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/gsap.com",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "js.pusher.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "d3dy5gmtp8yhk7.cloudfront.net.",
+            "3.175.180.54"
+          ],
+          "AAAA": [
+            "d3dy5gmtp8yhk7.cloudfront.net."
+          ],
+          "CAA": [
+            "d3dy5gmtp8yhk7.cloudfront.net."
+          ],
+          "CNAME": [
+            "d3dy5gmtp8yhk7.cloudfront.net."
+          ],
+          "MX": [
+            "d3dy5gmtp8yhk7.cloudfront.net."
+          ],
+          "NS": [
+            "d3dy5gmtp8yhk7.cloudfront.net.",
+            "ns-182.awsdns-22.com.",
+            "ns-1584.awsdns-06.co.uk.",
+            "ns-790.awsdns-34.net.",
+            "ns-1521.awsdns-62.org."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "js.pusher.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "kodakgp.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.193.61",
+            "104.21.20.172"
+          ],
+          "AAAA": [
+            "2606:4700:3030::ac43:c13d",
+            "2606:4700:3037::6815:14ac"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 mx1.privateemail.com.",
+            "10 mx2.privateemail.com."
+          ],
+          "NS": [
+            "zeus.ns.cloudflare.com.",
+            "rosalyn.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "kodakgp.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "NameCheap, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2026-09-10T12:33:06Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-09-10T12:33:06Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-09-11T17:36:42Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:16:44Z"
+          }
+        ],
+        "handle": "3141088260_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/kodakgp.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "link.vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941001 1796761001 34505 vuejs.org. tElQl70j9wjQEIXt/V4P+8ijkFKExvd/PlFAEZ0vQtMV4alIrc0Fx2QTBFS2MrW/eUHJvQk8LT8UjCuu7lbZ/A==",
+            "15.197.167.90",
+            "3.33.186.135"
+          ],
+          "AAAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941003 1796761003 34505 vuejs.org. MIrUpqp0cimibIlWPGh1Ss7qeVjSgnu6qrc5s3TjijUph4pWQS2xBl2ezu0og0/wJH3aolfUzm1UhonbFry6Dg==",
+            "2406:da11:5dd:d901::1f5"
+          ],
+          "CAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941013 1796761013 34505 vuejs.org. sXNlTQZSDjuVbdIJVa0+qiq0Godw9BarHePAUvAZDf5Y70Gt5Tope2yool5L5xrKbjLC1LdZbMq1+N3t5nVWoA=="
+          ],
+          "CNAME": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941005 1796761005 34505 vuejs.org. ZQ6VFUhPkj2BdNRdlPv18MzFR7jG3C+9+1G7P9vsuNxzYGtRxBV3aPG1rlrhpx+D/tA07dX4cANSSyYImrlrog=="
+          ],
+          "MX": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941006 1796761006 34505 vuejs.org. 9Zxu7VqynppfcBtP1HStva374lb4bnQ/AopZSuQwGkNSVKtd/8qZw0dk0eoKxBUN5ISTV2UJJvkFhiBrqcBIVw=="
+          ],
+          "NS": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941008 1796761008 34505 vuejs.org. midJdVJQhDrojaD27DlYTCFFPNSU2FNgo3QPbg14a+mXjGkT7sTdfHQcjWJ+5ZBx7pW9NU94oe2Y6PM3Gf/GsA=="
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "link.vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "lodash.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "35.157.26.135",
+            "63.176.8.218"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 mxb.mailgun.org.",
+            "10 mxa.mailgun.org."
+          ],
+          "NS": [
+            "dns3.p04.nsone.net.",
+            "dns1.p04.nsone.net.",
+            "dns4.p04.nsone.net.",
+            "dns2.p04.nsone.net."
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "lodash.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "NameCheap, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2012-05-07T05:52:08Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2029-05-07T05:52:08Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-04-12T14:44:30Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:16:44Z"
+          }
+        ],
+        "handle": "1718590288_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/lodash.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "mathiasbynens.be",
+        "errors": [],
+        "records": {
+          "A": [
+            "83.137.145.144"
+          ],
+          "AAAA": [
+            "2a01:1b0:7999:402::144"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "30 aspmx4.googlemail.com.",
+            "20 alt2.aspmx.l.google.com.",
+            "10 aspmx.l.google.com.",
+            "30 aspmx3.googlemail.com.",
+            "30 aspmx5.googlemail.com.",
+            "30 aspmx2.googlemail.com."
+          ],
+          "NS": [
+            "ns2.exsilia.net.",
+            "ns1.exsilia.net."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "mathiasbynens.be",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "npms.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.21.49.221",
+            "172.67.152.251"
+          ],
+          "AAAA": [
+            "2606:4700:3031::ac43:98fb",
+            "2606:4700:3033::6815:31dd"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "20 eforward5.registrar-servers.com.",
+            "10 eforward1.registrar-servers.com.",
+            "15 eforward4.registrar-servers.com.",
+            "10 eforward3.registrar-servers.com.",
+            "10 eforward2.registrar-servers.com."
+          ],
+          "NS": [
+            "jake.ns.cloudflare.com.",
+            "brianna.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "npms.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "oldschool.runescape.wiki",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.20.39.105",
+            "172.66.165.40",
+            "a 13 3 300 1796941029 1796761029 34505 runescape.wiki. fKforljAy4EPO14KNUViBB5JeEErSUHlpLDdadV7RIUeihLXhklpTvOUYhePYEJg++k/NrmtUhqYZFa5ZeSSsg=="
+          ],
+          "AAAA": [
+            "2606:4700:10::ac42:a528",
+            "2606:4700:10::6814:2769",
+            "aaaa 13 3 300 1796941031 1796761031 34505 runescape.wiki. Vy6ITiCHcWh6L/kqsP0rjRW+UwsBhoVmXmE+5M0K1EYFWT9wbIW2Bono9vOGp9nEig61LVlLckcP0qPx2T6CKw=="
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "oldschool.runescape.wiki",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: "
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "openexchangerates.github.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "185.199.109.153",
+            "185.199.110.153",
+            "185.199.108.153",
+            "185.199.111.153"
+          ],
+          "AAAA": [
+            "2606:50c0:8003::153",
+            "2606:50c0:8000::153",
+            "2606:50c0:8001::153",
+            "2606:50c0:8002::153"
+          ],
+          "CAA": [
+            "0 issue \"sectigo.com\"",
+            "0 issuewild \"letsencrypt.org\"",
+            "0 issue \"letsencrypt.org\"",
+            "0 issuewild \"sectigo.com\"",
+            "0 issuewild \"digicert.com\"",
+            "0 issue \"digicert.com\""
+          ],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "openexchangerates.github.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "openjsf.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "76.76.21.21"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 mx1.forwardemail.net.",
+            "10 mx2.forwardemail.net."
+          ],
+          "NS": [
+            "ns1.dnsimple-edge.com.",
+            "ns3.dnsimple-edge.io.",
+            "ns2.dnsimple-edge.net.",
+            "ns4.dnsimple-edge.org."
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "openjsf.org",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "1API GmbH"
+        ],
+        "events": [
+          {
+            "action": "transfer",
+            "date": "2022-02-21T02:41:39.673Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-02-22T18:33:59.823Z"
+          },
+          {
+            "action": "registration",
+            "date": "2019-02-22T18:33:59.823Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-08-12T03:25:11.584Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:34.032Z"
+          }
+        ],
+        "handle": null,
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_response_profile_1",
+          "icann_rdap_technical_implementation_guide_1",
+          "redacted"
+        ],
+        "rdap_url": "https://rdap.publicinterestregistry.org/rdap/domain/openjsf.org",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "pinia.vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941036 1796761036 34505 vuejs.org. 7JaXoZir7u2r/JMy0PwBklHkNAI5dgfV8AsyKSMphVlxcnD+Tla5fX4JlTNXHr5RQsrCojaiNKOsxwsHOZNx3w==",
+            "3.33.186.135",
+            "15.197.167.90"
+          ],
+          "AAAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941038 1796761038 34505 vuejs.org. x2DNtE09qtyQPvu45S52XtRGz5hRsmyur7mKnz6a4z78i3TENYiOChbbXnItefhFw6kwBTRMz1XHLjmINj6vDw==",
+            "2406:da11:5dd:d901::1f5"
+          ],
+          "CAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941048 1796761048 34505 vuejs.org. jh+f52GlBawvbKOZ18FeTeg41H4sPM8DmJ3THIDpWJw+iMJjzvO9HPSY8ZBUHjVfdspIVnVibvNuk5NGzm14iQ=="
+          ],
+          "CNAME": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941040 1796761040 34505 vuejs.org. esY+S3dEe5K2aPLmE6a44GMw9JM3t5z2kxLl4uUwCCEo789z6a67MJ0BQlBPvsmPNyw2KjHeEVEz60v1FJ8hfg=="
+          ],
+          "MX": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941043 1796761043 34505 vuejs.org. 84h/Z1Nn9gM9iDDGyL9NISBu3NGS/1B8GoFe2MBIeqPjTRjJdkuu/y/nUEN7IGqtKJjflHEKacWfLuDt42MegQ=="
+          ],
+          "NS": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941044 1796761044 34505 vuejs.org. BJyCNd29YytO0eOlhz2XE4gRuHRkdOQH6G2ooColYMlqciGDjLh5pM5nxqJBDQYaJ1PN2/tGzVBbjGO4GPDwVg=="
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "pinia.vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "pusher.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "3.175.179.41",
+            "3.175.179.37",
+            "3.175.179.72",
+            "3.175.179.26"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "5 aspmx2.googlemail.com.",
+            "1 aspmx.l.google.com.",
+            "5 aspmx3.googlemail.com.",
+            "3 alt2.aspmx.l.google.com.",
+            "3 alt1.aspmx.l.google.com."
+          ],
+          "NS": [
+            "ns-703.awsdns-23.net.",
+            "ns-74.awsdns-09.com.",
+            "ns-1482.awsdns-57.org.",
+            "ns-1878.awsdns-42.co.uk."
+          ],
+          "TXT": {
+            "count": 10,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "pusher.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "MarkMonitor Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "1997-06-03T04:00:00Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2032-06-02T04:00:00Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2025-05-01T11:50:32Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:29Z"
+          }
+        ],
+        "handle": "4527660_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/pusher.com",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited",
+          "client update prohibited",
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "quickchart.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.26.4.221",
+            "104.26.5.221",
+            "172.67.68.66",
+            "a 13 2 300 1796941048 1796761048 34505 quickchart.io. W/wJAloJ2f2rgOSer1tWIY7zxuh3YU9HtIxkDj2lTtN93Lt4x2SoNJgsatAEZ+kLDA5bONKWOzVK//0Oj3AWOQ=="
+          ],
+          "AAAA": [
+            "2606:4700:20::681a:4dd",
+            "2606:4700:20::ac43:4442",
+            "2606:4700:20::681a:5dd",
+            "aaaa 13 2 300 1796941050 1796761050 34505 quickchart.io. NSE69xAqs3/Q66zuFUr4dW3COKUKWmDZGhPJUUlvPR9GWZYvbCXSuF6kha8TN+xsxG59BHxoJ2zkcCkXqj9jZw=="
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "20 mx2.improvmx.com.",
+            "19 mx1.improvmx.com.",
+            "mx 13 2 300 1796941054 1796761054 34505 quickchart.io. y+9wLM/+RWzf9UojaafEocwiR7DWUmYFLyo294H4i2vC2/jah8B/X9yo9BjkaakDW7CjKot2zqomrWUGsW+Nsw=="
+          ],
+          "NS": [
+            "lily.ns.cloudflare.com.",
+            "hank.ns.cloudflare.com.",
+            "ns 13 2 86400 1796941057 1796761057 34505 quickchart.io. QDUZ0g5+f+i1oaWmmGhDIQ/Vwbk41kJ7G7r1S1wzVuWlofG2afsUJLe4OC+tpyb06HCgLEAaMKrQ/OWAkUh4mg=="
+          ],
+          "TXT": {
+            "count": 4,
+            "policy_markers": [
+              "v=spf1",
+              "google-site-verification"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "quickchart.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "rh420.gg",
+        "errors": [],
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 3
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 3
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 3
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 3
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 3
+          }
+        }
+      },
+      "indicator": "rh420.gg",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "rh420.xyz",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.189.200",
+            "104.21.41.70"
+          ],
+          "AAAA": [
+            "2606:4700:3034::ac43:bdc8",
+            "2606:4700:3033::6815:2946"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "josephine.ns.cloudflare.com.",
+            "noel.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "rh420.xyz",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "NameCheap, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2023-05-23T06:32:32.0Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-05-23T23:59:59.0Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:56.0Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-08-01T08:11:45.0Z"
+          }
+        ],
+        "handle": "D369701358-CNIC",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "icann_rdap_response_profile_1",
+          "icann_rdap_technical_implementation_guide_1",
+          "rdap_level_0"
+        ],
+        "rdap_url": "https://rdap.centralnic.com/xyz/domain/rh420.xyz",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "router.vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941062 1796761062 34505 vuejs.org. py5fr+sTqH/4pdp2ReundB5ecxNLZrNouiuqBoJDUIf/EnPqUpCRaMx+iP636YSrrUDsHeu1EEwxCOCx59pLMA==",
+            "3.33.186.135",
+            "15.197.167.90"
+          ],
+          "AAAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941065 1796761065 34505 vuejs.org. +96bbb//7e+mcfOPGkQ7NYA7vsFKHTYYbED/MXvEo+b9Yqm2f/xLDoia7p1ikNbPjgCGl5EI3sOTJNizo8QngQ==",
+            "2406:da11:5dd:d901::1f5"
+          ],
+          "CAA": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941078 1796761078 34505 vuejs.org. +NJNtiqLjL6vtWz0tvQmV4gwXQfe/TEA5vvDwxVDtBpleKC/IWw+70qJTjgH9obd4okV6kdFwUYkeAm4KBE0KQ=="
+          ],
+          "CNAME": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941068 1796761068 34505 vuejs.org. x2tmLes95l43UEKxJBxWFXfnbuuGCMVNcimLXxyyMVdX5fPJauBzT8Lr+2GjmEK+tjlw+IldirhdZpcFHjH2nQ=="
+          ],
+          "MX": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941070 1796761070 34505 vuejs.org. C704vgm8/POY4+5zzPa3EtvSVjUw30Rmml2bVPYit5dg9kT5bd0VyyXHlr0GjWQFwp7iS/r8MZ6VoVGyQQz+Vg=="
+          ],
+          "NS": [
+            "vuejs.netlifyglobalcdn.com.",
+            "cname 13 3 300 1796941062 1796761062 34505 vuejs.org. py5fr+sTqH/4pdp2ReundB5ecxNLZrNouiuqBoJDUIf/EnPqUpCRaMx+iP636YSrrUDsHeu1EEwxCOCx59pLMA=="
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "router.vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "runechat.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "188.114.97.6",
+            "188.114.96.6"
+          ],
+          "AAAA": [
+            "2606:4700:3037::6815:51ea",
+            "2606:4700:3033::ac43:a5c6"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "0 smtp.secureserver.net.",
+            "10 mailstore1.secureserver.net."
+          ],
+          "NS": [
+            "alexis.ns.cloudflare.com.",
+            "sofia.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 3,
+            "policy_markers": [
+              "google-site-verification"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "runechat.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "NameSilo, LLC"
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2014-02-06T10:46:40Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-02-06T10:46:40Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-01-30T10:55:50Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:59Z"
+          }
+        ],
+        "handle": "1845587679_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/runechat.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "runefair.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "188.114.96.6",
+            "188.114.97.6"
+          ],
+          "AAAA": [
+            "2a06:98c1:3121::6",
+            "2a06:98c1:3120::6"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "frida.ns.cloudflare.com.",
+            "dylan.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": [
+              "google-site-verification"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "runefair.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "Cloudflare, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2022-11-06T13:48:12Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-11-06T13:48:12Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-10-14T17:24:32Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:59Z"
+          }
+        ],
+        "handle": "2736812752_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/runefair.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "runehall.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.26.8.187",
+            "104.26.9.187",
+            "172.67.75.219"
+          ],
+          "AAAA": [
+            "2606:4700:20::681a:9bb",
+            "2606:4700:20::ac43:4bdb",
+            "2606:4700:20::681a:8bb"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "50 mx3.zoho.com.",
+            "20 mx2.zoho.com.",
+            "10 mx.zoho.com."
+          ],
+          "NS": [
+            "josephine.ns.cloudflare.com.",
+            "noel.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 3,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "runehall.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "Internet Domain Service BS Corp"
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2022-02-06T20:46:31Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-02-06T20:46:31Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2025-11-24T23:23:49Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:17:59Z"
+          }
+        ],
+        "handle": "2673410113_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/runehall.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "runehall.kodakgp.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.193.61",
+            "104.21.20.172"
+          ],
+          "AAAA": [
+            "2606:4700:3030::ac43:c13d",
+            "2606:4700:3037::6815:14ac"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "runehall.kodakgp.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "safari-pinned-tab.svg",
+        "errors": [],
+        "records": {
+          "A": [],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 3
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 3
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 3
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 3
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 3
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 3
+          }
+        }
+      },
+      "indicator": "safari-pinned-tab.svg",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "socket.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "76.76.21.123",
+            "76.76.21.98"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "ns1.automattic.com.",
+            "ns3.automattic.com.",
+            "ns2.automattic.com.",
+            "ns4.automattic.com."
+          ],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "socket.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "stage.sportbook.work",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.26.4.44",
+            "172.67.70.120",
+            "104.26.5.44"
+          ],
+          "AAAA": [
+            "2606:4700:20::ac43:4678",
+            "2606:4700:20::681a:52c",
+            "2606:4700:20::681a:42c"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "stage.sportbook.work",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: "
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "t.me",
+        "errors": [],
+        "records": {
+          "A": [
+            "149.154.167.99"
+          ],
+          "AAAA": [
+            "2001:67c:4e8:f004::9"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "ns-cloud-b1.googledomains.com.",
+            "ns-cloud-b4.googledomains.com.",
+            "ns-cloud-b3.googledomains.com.",
+            "ns-cloud-b2.googledomains.com."
+          ],
+          "TXT": {
+            "count": 1,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "t.me",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "twitter.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.66.0.227"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "5 alt2.aspmx.l.google.com.",
+            "5 alt1.aspmx.l.google.com.",
+            "10 alt4.aspmx.l.google.com.",
+            "10 alt3.aspmx.l.google.com.",
+            "1 aspmx.l.google.com."
+          ],
+          "NS": [
+            "c.r06.twtrdns.net.",
+            "b.r06.twtrdns.net.",
+            "b.u06.twtrdns.net.",
+            "d.u06.twtrdns.net.",
+            "a.u06.twtrdns.net.",
+            "a.r06.twtrdns.net.",
+            "d.r06.twtrdns.net.",
+            "c.u06.twtrdns.net."
+          ],
+          "TXT": {
+            "count": 24,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "twitter.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "CSC Corporate Domains, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2000-01-21T16:28:17Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-01-21T16:28:17Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-01-17T06:05:11Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:18:29Z"
+          }
+        ],
+        "handle": "18195971_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/twitter.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited",
+          "server delete prohibited",
+          "server transfer prohibited",
+          "server update prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "underscorejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "172.67.134.18",
+            "104.21.25.112"
+          ],
+          "AAAA": [
+            "2606:4700:3037::6815:1970",
+            "2606:4700:3035::ac43:8612"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [
+            "logan.ns.cloudflare.com.",
+            "robin.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "underscorejs.org",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "Cloudflare, Inc."
+        ],
+        "events": [
+          {
+            "action": "transfer",
+            "date": "2019-04-29T02:40:30.71Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2028-01-05T01:21:24.519Z"
+          },
+          {
+            "action": "registration",
+            "date": "2012-01-05T01:21:24.519Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-12-06T04:09:50.405Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:18:51.228Z"
+          }
+        ],
+        "handle": null,
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_response_profile_1",
+          "icann_rdap_technical_implementation_guide_1",
+          "redacted"
+        ],
+        "rdap_url": "https://rdap.publicinterestregistry.org/rdap/domain/underscorejs.org",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited",
+          "renew period"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "unpkg.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.18.0.22",
+            "104.18.1.22"
+          ],
+          "AAAA": [
+            "2606:4700::6812:16",
+            "2606:4700::6812:116"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "1 smtp.google.com."
+          ],
+          "NS": [
+            "alexia.ns.cloudflare.com.",
+            "weston.ns.cloudflare.com."
+          ],
+          "TXT": {
+            "count": 4,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "unpkg.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "Cloudflare, Inc."
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "2016-01-06T07:21:51Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2028-01-06T07:21:51Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-12-07T04:29:03Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:18:44Z"
+          }
+        ],
+        "handle": "1992006540_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/unpkg.com",
+        "start_address": null,
+        "status": [
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": true,
+        "domain": "vuejs.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "15.197.167.90",
+            "3.33.186.135",
+            "a 13 2 225 1796941122 1796761122 34505 vuejs.org. Fb0lHvY6C6uB+0bLysGAcgOSDOsjcKWb0iGmqrCS7yyRpTb2HZR1yCSTJ1/3JILOCkeQSQKgR7xPIIsSPkfnRQ=="
+          ],
+          "AAAA": [
+            "2a05:d014:58f:6200::1f6",
+            "2a05:d014:58f:6200::1f5",
+            "aaaa 13 2 20 1796941124 1796761124 34505 vuejs.org. URW5rfNVJcJh9gtL1bVxubqm1lMbGyuF4XsuLaNwE5HMoBwr67IhfSCwZYuyPIPedU/iN2T/UBovWeBD0n2qjQ=="
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "1 aspmx.l.google.com.",
+            "10 alt4.aspmx.l.google.com.",
+            "5 alt1.aspmx.l.google.com.",
+            "5 alt2.aspmx.l.google.com.",
+            "10 alt3.aspmx.l.google.com.",
+            "mx 13 2 3600 1796941128 1796761128 34505 vuejs.org. NMNUvSpCwb+UuWk+4+1q8w7OAYnU5hATMq8booCEauTNvh53DWVWhwdULiTMHrUm5dzrRrc1YU8LJujdOp3DyQ=="
+          ],
+          "NS": [
+            "pat.ns.cloudflare.com.",
+            "lee.ns.cloudflare.com.",
+            "ns 13 2 86400 1796941130 1796761130 34505 vuejs.org. J7BJQ/54v1k/DGbiBMiKK+TvyYumlCsoosgw8TwPSMGZL3z+FjqiXngM4Bwj30p/6u1ulmYKymHHRhQnt/Ya8Q=="
+          ],
+          "TXT": {
+            "count": 4,
+            "policy_markers": [
+              "google-site-verification"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "vuejs.org",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "Squarespace Domains II LLC"
+        ],
+        "events": [
+          {
+            "action": "transfer",
+            "date": "2023-03-14T06:37:00.605Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2027-12-07T23:13:02.685Z"
+          },
+          {
+            "action": "registration",
+            "date": "2013-12-07T23:13:02.685Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2026-11-28T06:09:28.708Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:18:58.899Z"
+          }
+        ],
+        "handle": null,
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_response_profile_1",
+          "icann_rdap_technical_implementation_guide_1",
+          "redacted"
+        ],
+        "rdap_url": "https://rdap.publicinterestregistry.org/rdap/domain/vuejs.org",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client transfer prohibited"
+        ]
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "widget.intercom.io",
+        "errors": [],
+        "records": {
+          "A": [
+            "3.175.179.51",
+            "3.175.179.79",
+            "3.175.179.129",
+            "3.175.179.78"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "widget.intercom.io",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "ws.rh420.xyz",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.21.41.70",
+            "172.67.189.200"
+          ],
+          "AAAA": [
+            "2606:4700:3033::6815:2946",
+            "2606:4700:3034::ac43:bdc8"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "ws.rh420.xyz",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "www.google.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "142.251.150.119",
+            "142.251.157.119",
+            "142.251.152.119",
+            "142.251.153.119",
+            "142.251.156.119",
+            "142.251.154.119",
+            "142.251.151.119",
+            "142.251.155.119"
+          ],
+          "AAAA": [
+            "2001:4860:4826:7700::",
+            "2001:4860:4828:7700::",
+            "2001:4860:482d:7700::",
+            "2001:4860:482c:7700::",
+            "2001:4860:4829:7700::",
+            "2001:4860:4827:7700::",
+            "2001:4860:482b:7700::",
+            "2001:4860:482a:7700::"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "www.google.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "www.googletagmanager.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "142.251.216.232"
+          ],
+          "AAAA": [
+            "2a00:1450:4019:812::2008"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "www.googletagmanager.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "www.instagram.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "z-p42-instagram.c10r.instagram.com.",
+            "57.144.138.34"
+          ],
+          "AAAA": [
+            "z-p42-instagram.c10r.instagram.com.",
+            "2a03:2880:f345:22:face:b00c:0:4420"
+          ],
+          "CAA": [
+            "z-p42-instagram.c10r.instagram.com."
+          ],
+          "CNAME": [
+            "z-p42-instagram.c10r.instagram.com."
+          ],
+          "MX": [
+            "z-p42-instagram.c10r.instagram.com."
+          ],
+          "NS": [
+            "z-p42-instagram.c10r.instagram.com."
+          ],
+          "TXT": {
+            "count": 2,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "www.instagram.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "www.w3.org",
+        "errors": [],
+        "records": {
+          "A": [
+            "104.18.23.19",
+            "104.18.22.19"
+          ],
+          "AAAA": [
+            "2606:4700::6812:1613",
+            "2606:4700::6812:1713"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 1,
+            "policy_markers": [
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "www.w3.org",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 400: Bad Request"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "www.youtube.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "142.251.157.4",
+            "142.251.152.4",
+            "142.251.153.4",
+            "142.251.156.4",
+            "142.251.150.4",
+            "142.251.151.4",
+            "142.251.154.4",
+            "142.251.155.4"
+          ],
+          "AAAA": [
+            "2001:4860:4827:400::",
+            "2001:4860:482a:400::",
+            "2001:4860:482c:400::",
+            "2001:4860:4829:400::",
+            "2001:4860:482b:400::",
+            "2001:4860:4828:400::",
+            "2001:4860:4826:400::",
+            "2001:4860:482d:400::"
+          ],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [],
+          "NS": [],
+          "TXT": {
+            "count": 0,
+            "policy_markers": []
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "www.youtube.com",
+      "kind": "domain",
+      "rdap": {
+        "error": "HTTPError: HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "certificate_transparency": {
+        "error": "TimeoutError: The read operation timed out"
+      },
+      "dns": {
+        "dnssec_validated": false,
+        "domain": "x.com",
+        "errors": [],
+        "records": {
+          "A": [
+            "162.159.140.229"
+          ],
+          "AAAA": [],
+          "CAA": [],
+          "CNAME": [],
+          "MX": [
+            "10 alt3.aspmx.l.google.com.",
+            "5 alt2.aspmx.l.google.com.",
+            "1 aspmx.l.google.com.",
+            "10 alt4.aspmx.l.google.com.",
+            "5 alt1.aspmx.l.google.com."
+          ],
+          "NS": [
+            "b.u10.twtrdns.net.",
+            "d.r10.twtrdns.net.",
+            "c.u10.twtrdns.net.",
+            "d.u10.twtrdns.net.",
+            "a.r10.twtrdns.net.",
+            "c.r10.twtrdns.net.",
+            "b.r10.twtrdns.net.",
+            "a.u10.twtrdns.net."
+          ],
+          "TXT": {
+            "count": 24,
+            "policy_markers": [
+              "google-site-verification",
+              "v=spf1"
+            ]
+          }
+        },
+        "statuses": {
+          "A": {
+            "http": 200,
+            "rcode": 0
+          },
+          "AAAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CAA": {
+            "http": 200,
+            "rcode": 0
+          },
+          "CNAME": {
+            "http": 200,
+            "rcode": 0
+          },
+          "MX": {
+            "http": 200,
+            "rcode": 0
+          },
+          "NS": {
+            "http": 200,
+            "rcode": 0
+          },
+          "TXT": {
+            "http": 200,
+            "rcode": 0
+          }
+        }
+      },
+      "indicator": "x.com",
+      "kind": "domain",
+      "rdap": {
+        "end_address": null,
+        "entities": [
+          "GoDaddy.com, LLC"
+        ],
+        "events": [
+          {
+            "action": "registration",
+            "date": "1993-04-02T05:00:00Z"
+          },
+          {
+            "action": "expiration",
+            "date": "2034-10-20T19:56:17Z"
+          },
+          {
+            "action": "last changed",
+            "date": "2024-12-03T21:03:37Z"
+          },
+          {
+            "action": "last update of RDAP database",
+            "date": "2026-12-09T21:19:29Z"
+          }
+        ],
+        "handle": "1026563_DOMAIN_COM-VRSN",
+        "http": 200,
+        "ip_version": null,
+        "name": null,
+        "rdap_conformance": [
+          "rdap_level_0",
+          "icann_rdap_technical_implementation_guide_1",
+          "icann_rdap_response_profile_1"
+        ],
+        "rdap_url": "https://rdap.verisign.com/com/v1/domain/x.com",
+        "start_address": null,
+        "status": [
+          "client delete prohibited",
+          "client renew prohibited",
+          "client transfer prohibited",
+          "client update prohibited"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "generated_from": "beacon-hunt-kit/ARMADA_MASTER_ANALYSIS_REPORT.txt",
+  "ips": [
+    {
+      "indicator": "2606:4700:20::681a:8bb",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:20::681a:8bb",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:20::681a:9bb",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:20::681a:9bb",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:20::ac43:4bdb",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:20::ac43:4bdb",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:3030::ac43:c13d",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:3030::ac43:c13d",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:3033::6815:2946",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:3033::6815:2946",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:3034::ac43:bdc8",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:3034::ac43:bdc8",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    },
+    {
+      "indicator": "2606:4700:3037::6815:14ac",
+      "kind": "ip",
+      "rdap": {
+        "end_address": "2606:4700:ffff:ffff:ffff:ffff:ffff:ffff",
+        "entities": [
+          "Abuse",
+          "Admin",
+          "Cloudflare, Inc.",
+          "NOC"
+        ],
+        "events": [
+          {
+            "action": "last changed",
+            "date": "2024-09-04T07:55:39-04:00"
+          },
+          {
+            "action": "registration",
+            "date": "2011-11-01T15:59:58-04:00"
+          }
+        ],
+        "handle": "NET6-2606-4700-1",
+        "http": 200,
+        "ip_version": "v6",
+        "name": "CLOUDFLARENET",
+        "rdap_conformance": [
+          "nro_rdap_profile_0",
+          "rdap_level_0",
+          "cidr0",
+          "arin_originas0"
+        ],
+        "rdap_url": "https://rdap.arin.net/registry/ip/2606:4700:3037::6815:14ac",
+        "start_address": "2606:4700::",
+        "status": [
+          "active"
+        ]
+      }
+    }
+  ],
+  "method": "passive RDAP, Google DoH, crt.sh CT metadata"
+}

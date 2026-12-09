@@ -67,3 +67,7 @@ The mapper makes no network requests and does not execute JavaScript or test acc
 The third-party provider, browser data-flow, supply-chain, and external dependency review is recorded in [`THIRD_PARTY_PROVIDER_ANALYSIS.txt`](THIRD_PARTY_PROVIDER_ANALYSIS.txt). It is based on offline static evidence and does not actively test unconfirmed third-party hosts.
 
 Use [`ARMADA_MASTER_ANALYSIS_REPORT.txt`](ARMADA_MASTER_ANALYSIS_REPORT.txt) for the single unified export. It combines the current authorized findings with the attached historical case context and preserves evidence grades, limitations, remediation priorities, and source traceability.
+
+## Passive threat-intelligence enrichment
+
+Use [`threat_intel_enrich.py`](threat_intel_enrich.py) to collect passive RDAP, Google DNS-over-HTTPS, and certificate-transparency metadata from the master report. The sanitized outputs are [`ARMADA_THREAT_INTELLIGENCE_ENRICHMENT.txt`](ARMADA_THREAT_INTELLIGENCE_ENRICHMENT.txt) and [`ARMADA_THREAT_INTELLIGENCE_ENRICHMENT.json`](ARMADA_THREAT_INTELLIGENCE_ENRICHMENT.json). The collector does not authenticate, scan ports, execute payloads, retain TXT values, or actively test unconfirmed third-party services.
