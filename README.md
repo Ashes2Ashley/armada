@@ -32,5 +32,7 @@ The one-file installer copies the full framework into a user-owned directory and
 - Use [`PURPLE_SET_PLAYBOOK.md`](beacon-hunt-kit/PURPLE_SET_PLAYBOOK.md) and [`purple_set_kit.py`](beacon-hunt-kit/purple_set_kit.py) for safe authorized social-engineering/tabletop engagements and structured notes.
 - Use [`engagement_telemetry.py`](beacon-hunt-kit/engagement_telemetry.py) or the GUI's **Engagement telemetry** action to create local HTML, JSON, and CSV reports from case folders. See [`TELEMETRY_REPORTING.md`](beacon-hunt-kit/TELEMETRY_REPORTING.md).
 - Use [`web_assessment_features.py`](beacon-hunt-kit/web_assessment_features.py) or the GUI's **Web assessment planner** action to plan 100 bounded, authorized web security assessment capabilities. See [`WEB_ASSESSMENT.md`](beacon-hunt-kit/WEB_ASSESSMENT.md).
+- Review the sanitized authorized domain intelligence and red-operations perspective in [`RED_OPS_DOMAIN_FINDINGS.md`](beacon-hunt-kit/RED_OPS_DOMAIN_FINDINGS.md).
+- Read the complete sanitized evidence dossier in [`RED_OPS_DOMAIN_DOSSIER.txt`](beacon-hunt-kit/RED_OPS_DOMAIN_DOSSIER.txt).
 
 The tools do not execute input files or make network connections. Token reports include raw values for the authorized personal-file recovery workflow; keep generated output folders private.

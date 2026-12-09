@@ -51,3 +51,7 @@ The registry provides 100 selectable capabilities across governance, identity, e
 ## Engagement telemetry
 
 Use the dashboard's **Engagement telemetry** action or run `python3 engagement_telemetry.py engagements --out engagement-report` to create local HTML, JSON, and CSV reports. The report tracks delivery, reporting, verification, detection, escalation, containment, stop events, evidence completeness, and control improvements without requiring participant names.
+
+## Domain intelligence findings
+
+The concise sanitized authorized red-operations perspective is recorded in [`RED_OPS_DOMAIN_FINDINGS.md`](RED_OPS_DOMAIN_FINDINGS.md). The complete sanitized evidence dossier is recorded in [`RED_OPS_DOMAIN_DOSSIER.txt`](RED_OPS_DOMAIN_DOSSIER.txt). Both documents exclude raw session values, credentials, private keys, and suspected secret-like values.
