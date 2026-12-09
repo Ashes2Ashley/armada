@@ -1,0 +1,500 @@
+ARMADA THIRD-PARTY PROVIDER ANALYSIS
+====================================
+
+Collection basis: static review of the public rh420.xyz JavaScript and HTML evidence collected on 2026-12-09 UTC.
+Assessment mode: offline, read-only, dependency and trust-boundary analysis.
+Active third-party testing: none.
+
+PURPOSE
+-------
+
+This report classifies third-party providers referenced by the public client, identifies possible browser-side data flows, records supply-chain and trust-boundary findings, and prioritizes defensive follow-up.
+
+The third-party hosts in this report were not treated as authorized assessment targets. The report does not claim that any provider is vulnerable or misconfigured. It records what the public client references and what the application owner should verify through contracts, browser telemetry, build manifests, and approved staging tests.
+
+EXECUTIVE FINDINGS
+==================
+
+1. The public client references third parties for bot protection, analytics, fonts, support chat, media, QR rendering, avatars, real-time libraries, external verification, staging sports functionality, and social distribution.
+
+2. The highest-priority dependency review concerns stage.sportbook.work and runefair.com because they appear in production-facing client code while their ownership and environment classification were not confirmed.
+
+3. The QuickChart reference includes a QR endpoint whose text parameter is built from an address value in the client. The owner should confirm whether wallet, payment, or account-related addresses are sent to a third party.
+
+4. The public page loads nprogress CSS and JavaScript from unpkg. The owner should verify version pinning, integrity controls, CSP policy, and whether a local bundle is preferable.
+
+5. Intercom, Klipy, Google challenge services, Gravatar, analytics, fonts, and social integrations each create separate data, privacy, availability, or browser trust boundaries.
+
+6. Pusher and Socket.IO references appear in the bundle and should be correlated with the actual WebSocket implementation. The observed ws.rh420.xyz service paths require origin, channel, message, and revocation review.
+
+7. Static JavaScript keyword matches for API keys, secrets, passwords, authorization, and bearer tokens did not establish a third-party credential exposure.
+
+OBSERVED PROVIDER INVENTORY
+===========================
+
+Cloudflare Turnstile
+
+Observed references:
+
+  https://challenges.cloudflare.com/turnstile/v0/api.js
+  https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit
+
+Observed role:
+
+  Browser bot-management or challenge integration.
+
+Potential browser data flow:
+
+  Challenge state, browser signals, site identifier, and a challenge token may cross the browser boundary.
+
+Defensive review:
+
+  Confirm the token is verified server-side.
+  Confirm the token is bound to the intended hostname and action.
+  Confirm failed or expired tokens cannot be replayed.
+  Confirm production and staging site keys are separated.
+  Confirm challenge failures are visible in telemetry without logging full tokens.
+  Confirm CSP allows only the required Cloudflare resources.
+
+Google reCAPTCHA
+
+Observed reference:
+
+  https://www.google.com/recaptcha/api.js?render=<public-site-key>
+
+The site key is a public client identifier. It is not a private credential and the exact value is excluded from this report.
+
+Observed role:
+
+  Browser challenge or abuse-control integration.
+
+Potential browser data flow:
+
+  Challenge signals and action tokens may cross to Google.
+
+Defensive review:
+
+  Verify tokens server-side.
+  Bind tokens to action and hostname.
+  Reject stale, replayed, or cross-environment tokens.
+  Keep private verification credentials server-side.
+  Avoid logging full tokens.
+  Document the provider in the privacy and data-flow register.
+
+Google Tag Manager and analytics
+
+Observed reference:
+
+  https://www.googletagmanager.com/gtag/js?id=G-ZP8QBZE390
+
+Observed role:
+
+  Analytics and tag loading.
+
+Potential browser data flow:
+
+  Page location, referrer, device and browser metadata, interaction events, and application-specific analytics identifiers may be sent.
+
+Defensive review:
+
+  Inventory every tag loaded by the container.
+  Enforce an approved event schema.
+  Prevent account, wallet, payment, session, and secret values from entering analytics parameters.
+  Review consent behavior.
+  Separate production and staging measurement identifiers.
+  Monitor container changes as production code changes.
+
+Google Fonts
+
+Observed references:
+
+  https://fonts.googleapis.com
+  https://fonts.googleapis.com/css2?family=Kanit...
+  https://fonts.gstatic.com
+
+Observed role:
+
+  Browser font CSS and font files.
+
+Potential browser data flow:
+
+  Browser requests disclose page-level network metadata to a font provider. Font availability also becomes an external availability dependency.
+
+Defensive review:
+
+  Consider self-hosting fonts for privacy and availability control.
+  Pin the selected families and weights.
+  Restrict font-src and style-src in CSP.
+  Review referrer behavior.
+  Confirm staging and production use the intended font policy.
+
+unpkg nprogress
+
+Observed references:
+
+  https://unpkg.com/nprogress@0.2.0/nprogress.css
+  https://unpkg.com/nprogress@0.2.0/nprogress.js
+
+Observed role:
+
+  Page-load progress UI.
+
+Finding:
+
+  The public HTML loads executable JavaScript from a third-party package CDN.
+
+Defensive review:
+
+  Pin the exact package version, which the client currently does.
+  Add Subresource Integrity if the delivery pattern supports it.
+  Record the package checksum in the build manifest.
+  Review CSP script-src and style-src.
+  Prefer a locally built asset when availability, integrity, or privacy requirements are strict.
+  Alert when the package version or host changes.
+
+Intercom
+
+Observed references:
+
+  https://api-iam.intercom.io
+  https://widget.intercom.io/widget/hjxzxj4i
+
+Observed role:
+
+  Support chat, visitor identity, or customer messaging integration.
+
+Potential browser data flow:
+
+  Visitor identifiers, support conversation metadata, page context, browser metadata, and any explicitly configured user attributes may cross the trust boundary.
+
+Defensive review:
+
+  Confirm no session cookie, bearer token, password, payment data, wallet address, or private profile field is sent to the widget.
+  Use a dedicated anonymous visitor identifier where possible.
+  Review identity verification and logout behavior.
+  Confirm production and staging workspaces are separated.
+  Verify the widget cannot make privileged application API calls using ambient credentials.
+  Record retention, deletion, and access-control responsibilities.
+
+Klipy
+
+Observed reference:
+
+  https://api.klipy.com/api/v1
+
+Observed role:
+
+  Media, GIF, sticker, or content lookup integration.
+
+Potential browser data flow:
+
+  Search text, selected media identifiers, user interaction metadata, or API-key material may cross the boundary.
+
+Defensive review:
+
+  Confirm the API key is not embedded as a privileged secret in the client.
+  Apply a restricted public key or proxy requests through an approved backend if required.
+  Review search terms for personal or sensitive data.
+  Restrict returned media types and content origins.
+  Review response sanitization before rendering media or HTML.
+  Monitor quota, abuse, and provider availability.
+
+QuickChart
+
+Observed reference:
+
+  https://quickchart.io/qr
+  https://quickchart.io/qr?text=${this.address.address}
+
+Observed role:
+
+  QR-code rendering.
+
+Priority finding:
+
+  The static bundle contains a QR URL whose text parameter is built from an address value. The address may be a public cryptocurrency or payment address, but the application owner must confirm its sensitivity and whether sending it to QuickChart is intended.
+
+Defensive review:
+
+  Confirm the address contains no private key, session token, account identifier, or personal data.
+  Prefer local QR rendering for sensitive or regulated values.
+  URL-encode the value and enforce a length limit.
+  Prevent query-string logging from exposing the value in browser history, proxy logs, analytics, or provider logs.
+  Apply a documented privacy classification to the address.
+  Validate the rendered output as an image and do not inject provider-returned HTML.
+
+Gravatar
+
+Observed reference:
+
+  https://gravatar.com/profile
+
+Observed role:
+
+  Avatar or profile-image lookup.
+
+Potential browser data flow:
+
+  An email-derived identifier, profile identifier, or avatar request may cross the boundary.
+
+Defensive review:
+
+  Confirm the lookup does not disclose raw email addresses.
+  Prefer a one-way normalized identifier where compatible with the provider.
+  Review caching and privacy expectations.
+  Prevent user-controlled URLs from becoming arbitrary image or script sources.
+  Enforce image MIME and size restrictions.
+
+Pusher and Socket.IO ecosystem
+
+Observed references:
+
+  http://js.pusher.com
+  https://js.pusher.com
+  https://pusher.com
+  https://github.com/pusher/pusher-js/...
+  https://socket.io/docs/v3/migrating-from-2-x-to-3-0/
+
+Observed role:
+
+  Client libraries or documentation references for real-time messaging.
+
+Related first-party surface:
+
+  ws.rh420.xyz/chest-battles
+  ws.rh420.xyz/crash
+  ws.rh420.xyz/slide
+
+Defensive review:
+
+  Identify the actual runtime transport and provider.
+  Remove or upgrade any cleartext HTTP library reference if it is active rather than documentation text.
+  Confirm WebSocket origin checks.
+  Confirm channel membership and message authorization.
+  Confirm token audience, expiry, logout revocation, and replay handling.
+  Confirm connection and message rate limits.
+  Do not log full authorization tokens or message payloads.
+  Correlate browser library version changes with WebSocket server changes.
+
+stage.sportbook.work
+
+Observed references:
+
+  https://stage.sportbook.work
+  https://stage.sportbook.work/assets/sdk/init.js
+
+Observed role:
+
+  Sportsbook or widget SDK staging dependency.
+
+Priority finding:
+
+  A staging-looking host appears in public-facing application code. The public bundle may allow visitors to discover and potentially contact it through normal browser behavior.
+
+Defensive review:
+
+  Confirm ownership and separate authorization.
+  Determine whether the reference is required in production.
+  Remove the reference from production builds if it is legacy or test-only.
+  Confirm production cookies, tokens, personal data, and privileged headers cannot be sent to it.
+  Use separate SDK identifiers and credentials by environment.
+  Add build-time checks that fail production releases containing staging domains.
+
+No active requests were made to this host.
+
+runefair.com
+
+Observed references:
+
+  https://runefair.com
+  https://runefair.com/verify/runehall/<client-generated-values>
+
+The static code referenced client seed, server seed, nonce, and related generated verification values in a verification URL pattern. The exact runtime values are not included here.
+
+Observed role:
+
+  External verification, fairness, or game-integrity service.
+
+Priority finding:
+
+  The URL pattern may transmit game-verification metadata to an external domain. The owner should confirm that no session token, account identifier, private seed, or secret material is included.
+
+Defensive review:
+
+  Confirm the provider and domain are approved.
+  Confirm the verification URL contains only intended public verification inputs.
+  Keep private server-side seeds server-side.
+  Use short-lived, signed, audience-bound verification references if needed.
+  Prevent referrer leakage from pages containing verification values.
+  Avoid putting sensitive values in query strings.
+  Separate production and test verification systems.
+
+No active requests were made to this host.
+
+cdn.runehall.com and blog.runehall.com
+
+Observed references:
+
+  https://cdn.runehall.com/gallery%2Fsports-common-2026-1.png
+  https://cdn.runehall.com/gallery%2Fsportsbook-widget.css
+  https://blog.runehall.com/
+
+Observed role:
+
+  Same-ecosystem asset and content services.
+
+Observed edge behavior:
+
+  Both hosts shared the runehall.com Cloudflare edge group.
+  Both root requests returned Cloudflare HTTP 403 challenge responses during collection.
+  cdn.runehall.com used its own certificate.
+
+Defensive review:
+
+  Confirm the CDN permits only intended asset types and methods.
+  Prevent HTML or JavaScript uploads in asset paths.
+  Review cache keys and cache invalidation.
+  Apply immutable versioned assets.
+  Set correct MIME types.
+  Use CSP and SRI for executable resources.
+  Review blog links and redirects for open-redirect or trust-boundary effects.
+
+Social properties
+
+Observed references:
+
+  https://discord.gg/CheapGP
+  https://discord.gg/sEVPmVgx7r
+  https://t.me/runehallgames
+  https://twitter.com/RuneHall
+  https://x.com/RuneHall
+  https://www.instagram.com/runehall_official/
+  https://www.youtube.com/embed/dQw4w9WgXcQ
+
+Observed role:
+
+  Community, social, or promotional links.
+
+Defensive review:
+
+  Use rel=noopener on external links.
+  Confirm link destinations are owner-controlled.
+  Monitor for account takeover, impersonation, and changed invite destinations.
+  Do not include authentication state in social redirects.
+  Separate community moderation from application identity systems.
+
+Static library and documentation references
+
+The bundle also contained references to Vue, Pinia, Vue Router, Lodash, GSAP, emoji assets, OpenJS, MDN, and package documentation. These references may be embedded comments, documentation strings, or library metadata rather than active browser requests.
+
+Defensive review:
+
+  Use the lockfile and build manifest to identify active versions.
+  Generate a software bill of materials from the build pipeline.
+  Compare shipped JavaScript against source-controlled dependencies.
+  Track advisories and end-of-life status.
+  Remove documentation URLs from production output only if they create noise or disclosure risk.
+
+CROSS-PROVIDER DATA-FLOW RISKS
+==============================
+
+Browser challenge data:
+
+  Turnstile and reCAPTCHA may receive browser and challenge signals. Keep tokens out of logs and analytics.
+
+Support identity data:
+
+  Intercom may receive visitor or account metadata. Prevent ambient session credentials from crossing the widget boundary.
+
+Analytics data:
+
+  Google Tag Manager may load additional tags. Control the container and block sensitive event fields.
+
+Media and QR data:
+
+  Klipy and QuickChart may receive search terms, identifiers, addresses, or generated content. Classify each field before transmission.
+
+Verification data:
+
+  runefair.com may receive client-generated fairness values. Keep private seeds and authentication data off the client and out of URLs.
+
+Staging data:
+
+  stage.sportbook.work may become an accidental production data sink. Enforce environment-aware URL and header policies.
+
+Asset data:
+
+  unpkg, Google Fonts, CDN, and social resources create availability, integrity, and privacy dependencies. Prefer controlled local assets for high-assurance pages.
+
+SUPPLY-CHAIN FINDINGS
+=====================
+
+Third-party executable JavaScript was referenced from unpkg and challenge providers. The current evidence does not establish whether every script is protected by Subresource Integrity or CSP.
+
+The public bundle contains a large client application. The owner should generate an SBOM, pin transitive dependencies, record checksums, review lockfiles, and monitor build output for new external hosts.
+
+The owner should fail production builds when they contain stage, preview, or development domains unless an allowlisted exception exists.
+
+The owner should scan JavaScript, CSS, source maps, HTML, and generated configuration for credentials before publication. The existing static scan found no confirmed hardcoded secret.
+
+The owner should review whether any third-party provider is loaded before consent, before authentication, or on pages that display financial, account, or wallet information.
+
+DEFENSIVE DETECTION OPPORTUNITIES
+==================================
+
+  Alert when a production bundle introduces a new third-party hostname.
+  Alert when a third-party hostname changes from HTTPS to HTTP.
+  Alert when a staging or preview domain appears in a production build.
+  Alert when a public bundle adds a new query parameter containing address, seed, nonce, token, or identifier markers.
+  Alert when production cookies or authorization headers target a third-party host.
+  Alert when an external script is added without an approved owner and checksum.
+  Alert when CSP allows a new script, connect, image, font, frame, or style source.
+  Alert when analytics events contain account, wallet, payment, session, or secret-like fields.
+  Alert when QuickChart or verification URLs contain unexpected query-string fields.
+  Alert when Intercom identity attributes change or include sensitive fields.
+  Alert when WebSocket provider libraries or first-party channel URLs change.
+  Alert when a CDN asset changes MIME type or becomes executable.
+  Alert when external social links change destination or invite code.
+
+RECOMMENDED REVIEW ORDER
+========================
+
+P0: Confirm third-party ownership and data-processing agreements for stage.sportbook.work, runefair.com, Intercom, Klipy, QuickChart, challenge providers, analytics, and any active real-time provider.
+
+P1: Remove or isolate staging references from production bundles. Add a release gate for stage, preview, and development hostnames.
+
+P1: Review QuickChart QR data. Confirm that the address parameter is public, intended, and free of account or secret material. Prefer local rendering for sensitive values.
+
+P1: Validate WebSocket provider and server controls for ws.rh420.xyz.
+
+P1: Inventory every Google Tag Manager tag and block sensitive event fields.
+
+P1: Review Intercom identity and data minimization behavior.
+
+P2: Replace or integrity-protect unpkg JavaScript and CSS.
+
+P2: Generate an SBOM and compare shipped assets with the lockfile.
+
+P2: Review CDN and blog content types, cache policy, redirects, and upload controls.
+
+P2: Add browser egress monitoring for production cookies, authorization headers, seeds, nonces, and account identifiers.
+
+P3: Review social, font, documentation, and image-only dependencies for availability and privacy impact.
+
+LIMITATIONS
+===========
+
+This report is based on static URL and string evidence from the captured public bundle. It does not prove that every referenced URL was requested at runtime.
+
+Third-party domains were not actively scanned, fuzzed, authenticated to, or tested for vulnerabilities.
+
+No credentials, tokens, private seeds, private keys, session values, or raw personal data are included.
+
+The report does not establish provider ownership, contractual status, data residency, or application vulnerability status.
+
+FINAL FINDING
+=============
+
+The most urgent third-party dependency risks are environment leakage through stage.sportbook.work, possible verification-data leakage through runefair.com, possible address disclosure through QuickChart, and uncontrolled executable dependency loading through unpkg or other browser-loaded providers. Resolve ownership, data classification, credential boundaries, CSP, integrity, and production-build allowlists before performing any active third-party assessment.
+
+END OF THIRD-PARTY PROVIDER ANALYSIS

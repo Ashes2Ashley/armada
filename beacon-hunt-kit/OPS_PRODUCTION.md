@@ -63,3 +63,5 @@ python3 dependency_lateral_map.py --static-json /path/to/rh420-vulnerability-sta
 ```
 
 The mapper makes no network requests and does not execute JavaScript or test access. See [`RED_OPS_DEPENDENCY_LATERAL_MAP.txt`](RED_OPS_DEPENDENCY_LATERAL_MAP.txt) for the generated route map.
+
+The third-party provider, browser data-flow, supply-chain, and external dependency review is recorded in [`THIRD_PARTY_PROVIDER_ANALYSIS.txt`](THIRD_PARTY_PROVIDER_ANALYSIS.txt). It is based on offline static evidence and does not actively test unconfirmed third-party hosts.
